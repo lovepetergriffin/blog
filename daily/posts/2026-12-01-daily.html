@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月1日 - AI 码力日报</title>
+<meta name="description" content="ChatGPT 与 Codex 今天起共用一个额度池，Anthropic 下一代模型推迟到明年 1 月，Gemini 2.5 今天自动转路由、Carbon 涨价翻倍，Muse 黑五拿下过半 agent 订单。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-01-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-01.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月1日","description":"ChatGPT 与 Codex 今天起共用一个额度池，Anthropic 下一代模型推迟到明年 1 月，Gemini 2.5 今天自动转路由、Carbon 涨价翻倍，Muse 黑五拿下过半 agent 订单。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-01-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-01.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月1日</h1>
+    <div class="meta"><time>2026-12-01</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-01.svg" alt="AI 码力日报 · 2026年12月1日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI：ChatGPT 和 Codex 从 12 月起共用一个 token 额度池，Plus/Pro/Business 全受影响，具体额度至今没公布。</li>
+<li>Anthropic：Amodei 宣布下一代模型预训练推迟到 2027 年 1 月，100 多人转岗去做安全；同一天，Claude 帮发现的格密码量子攻击见报，RSA 和比特币都不受影响。</li>
+<li>Google：Gemini 2.5 今天起自动转路由（2.5 Pro 的请求直接去 3.8 Flash），Carbon 同日涨价翻倍；Antigravity 那个 4 倍扣费，11 月 30 日悄悄撤回了。</li>
+<li>Meta Muse 黑五拿下 agent 订单的 52%，整个 Cyber Week agent 下单量是去年的 113 倍。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openaichatgpt-codex">OpenAI：ChatGPT 和 Codex 今天起共用一个额度池，额度多大还没说</h3>
+<p><span class="why-label">跟你有啥关系</span>：从 12 月起，Plus、Pro 和 Business 用户的 ChatGPT 对话、Work 模式和 Codex 任务全部从同一个 token 额度池里扣——以前聊天和写代码是两本账，现在是一本账。轻量级的 Instant 回复不计入。OpenAI 说大部分人撞上限的频率不会比现在高，但具体每个套餐的新额度是多少、12 月哪天全面推开，至今没公布；一小批 Pro 用户已经先切过去了，剩余额度能在设置里看到。我的看法：这事最要命的不是"合并"本身，是额度数字还是黑盒——重度用 Codex 的人这个月最好盯着设置里的剩余额度看，别等写到一半才发现池子见底。等 OpenAI 公布数字我再跟进算账。<a href="https://www.promptinsights.news/news/chatgpt-chat-work-codex-shared-usage-limits">报道</a></p>
+<h3 id="anthropic-claude-2027-1-100">Anthropic：下一代 Claude 预训练推迟到 2027 年 1 月，100 多人转岗做安全</h3>
+<p><span class="why-label">跟你有啥关系</span>：CEO Dario Amodei 11 月 30 日发长文《We Must Pace the Frontier, Part 2》，宣布三件事：下一代前沿模型的预训练从 11 月推迟到明年 1 月（至少 6 周，安全进展不达标还会再延）；新的前沿模型在训练完成后 14 天内不得用于"帮造下一代模型"的研究；100 多名员工从预训练、推理等岗位转去做对齐、安全与监控。触发原因不是出了事故，Amodei 说是滥用分类器还没达到他想要的标准。顺带一提，Anthropic 股价周一反而涨了 8% 以上，上市以来首次站上 100 美元。我的看法：等新 Claude 的人可以死心了——Fable 5.2 就是今年最后一个，下一代最早明年 1 月才开始训，发布更是明年的事；手头项目该用 Opus 5.5 就用 Opus 5.5，别等。<a href="https://venturebeat.com/security/anthropic-ceo-says-next-major-ai-model-will-be-delayed-for-6-weeks-to-improve-safety-what-does-it-mean-for-customers">VentureBeat 报道</a></p>
+<h3 id="googlegemini-25-carbon">Google：Gemini 2.5 今天自动转路由，Carbon 涨价翻倍</h3>
+<p><span class="why-label">跟你有啥关系</span>：两件今天生效的事，写代码的人都得知道。第一，Gemini API 的 <code>gemini-2.5-pro</code> 从今天起自动路由到 <code>gemini-3.8-flash</code>，按 3.8 Flash 的价格计费；<code>gemini-2.5-flash</code> 则自动去 <code>gemini-3.5-flash-lite</code>——不报错、不提醒，你的请求已经换模型跑了。第二，Gemini 4 Carbon 的 API 价今天翻倍：输入 2 美元→4 美元、输出 10 美元→20 美元（每百万 tokens），等于 11 月的五折优惠正式结束。提醒一句：3.8 Flash 自己的价格也要涨，0.75 美元/3.75 美元只到 12 月 31 日，明年 1 月 1 日起翻倍到 1.5 美元/7.5 美元。我的看法：还在调 2.5 的人今天就去改模型 ID——自动转路由听着贴心，实际上等于你的线上服务在不知情的情况下换了模型；Carbon 用户则该重新算账了，翻倍后它和 Opus 5.5 一个价。<a href="https://lawzava.com/blog/2026-11-30-your-model-id-is-not-a-pin/">说明</a></p>
+<h3 id="metamuse-agent-52cyber-week-agent-113">Meta：Muse 黑五拿下 agent 订单的 52%，Cyber Week agent 下单量是去年 113 倍</h3>
+<p><span class="why-label">跟你有啥关系</span>：反欺诈公司 Forter 的公开追踪显示，11 月 21 日至 27 日这 7 天里，Meta 的 Muse 占了其商户网络中 agent 下单量的 52%，Grok 20%、ChatGPT 18%、Instinct 7%；整个 Cyber Week（11 月 26–29 日）agent 下单量是去年同期的 113 倍。Muse 9 月 8 日才在美国上线，黑五前一周沃尔玛刚给它开了直连下单。提醒一句：数字来自 Forter 一家商户网络，不是全行业普查，113 倍里也包括去年这些 agent 根本不存在的因素；另外亚马逊至今仍在屏蔽 Muse。我的看法：agent 下单这事从概念变成真金白银只用了十周——写购物、比价、结账类 agent 的人，Muse 的打法（直接读商店页面、模拟人点结账）就是现在要抄的作业。<a href="https://www.linkbaits.com/news/meta-muse-52-percent-agentic-orders-nov-29">报道</a></p>
+<h3 id="qwen-30-llama-227">阿里巴巴：Qwen 半年下载超 30 亿次，Llama 只有 2.27 亿</h3>
+<p><span class="why-label">跟你有啥关系</span>：Hugging Face 的《State of Open Models》报告显示，截至 2026 年 8 月的半年里，Qwen 系列模型全球下载超 30 亿次，同期 Llama 约 2.27 亿、Google 的模型约 4.18 亿；到 11 月底，Qwen 已占 HF 采样下载量的 54% 以上。阿里至今开源了 460 多个 Qwen 模型，HF 上由 Qwen 衍生的模型超过 15 万个。提醒一句：下载量不等于使用量——流水线每次重新拉权重、镜像同步都算一次下载；而且 30 亿是阿里方面的口径，HF 自身的统计是 20.45 亿次，但无论按哪个口径，差距都是数量级的。我的看法：开源模型的默认选项已经换人了——以前做本地部署先想 Llama，现在先看 Qwen 全家桶；新项目选底座模型时，Qwen 生态的工具和量化版本最多，这就是现实。<a href="https://cryptobriefing.com/alibaba-qwen-overtakes-meta-llama-adoption/">Crypto Briefing 报道</a></p>
+<h3 id="deepseekflashmla-ascend-950-425-tflops">DeepSeek：FlashMLA 等开源库更新，Ascend 950 稀疏注意力跑到 425 TFLOPS</h3>
+<p><span class="why-label">跟你有啥关系</span>：DeepSeek 11 月 26 日前后更新了 FlashMLA、DeepGEMM、DeepEP 等一批开源算子库，针对华为 Ascend 950 做了优化：FlashMLA 稀疏注意力在 prefill 阶段自测 425 TFLOPS，约硬件峰值的 98.5%；专家并行分发带宽 8 卡并行时 373–375 GB/s。提醒一句：这是仓库自测数据、不是第三方跑分，而且这是一次软件更新、不是新模型。我的看法：DeepSeek 一边被曝 V4 Pro 的安全评估问题，一边还在持续给国产硬件写高性能算子——跑 Ascend 的团队可以直接拿这批库升级，推理成本能再压一压。<a href="https://ai.zhudong.net/en/">AI Morning Brief</a></p>
+<h3 id="copilot-12-30">微软：Copilot 代码评审 12 月 30 日起默认记组织账单</h3>
+<p><span class="why-label">跟你有啥关系</span>：GitHub 的 changelog 里埋了两条马上要生效的改动：从 12 月 30 日起，Copilot 代码评审默认记到组织的账上，除非管理员明确选按成员（Member）计费；用量报告从今天 12 月 1 日起多一列 <code>user_id</code>，方便按人对账。我的看法：管 Copilot 账单的管理员今天就去看一眼设置——12 月 30 日一到，评审费用默认走组织池子，别等月底账单出来才发现口径变了。<a href="https://oday-bakkour.com/blog/ai-coding-tools-roundup-week-of-november-23-2026">更新日志汇总</a></p>
+<h3 id="nvidia">NVIDIA：叫停向东南亚四国发货，堵中国公司远程租卡的路子</h3>
+<p><span class="why-label">跟你有啥关系</span>：金融时报 11 月 26 日报道，NVIDIA 已通知戴尔、超微等制造伙伴，暂停向马来西亚、新加坡、泰国、印度尼西亚发运搭载其芯片的服务器，期限未定；华尔街日报随后也证实了这一消息。背景是美国商务部 11 月 19 日生效的新规：向这四国及巴西出口先进芯片须持许可证，云厂商有 90 天时间办证——针对的就是中国公司在当地数据中心远程租用算力的做法。新加坡副总理 11 月 27 日则表示，新方尚未证实停运消息，正在与美方沟通。我的看法：东南亚租卡这条路正在被合规成本一点点堵死——在新加坡、马来西亚租 A100/H100 跑训练的团队，该准备备用方案了；这事和上周黄仁勋辞职风波叠在一起，NVIDIA 的供应链消息接下来会很多。<a href="https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/">TechCrunch 报道</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="opencode-243-agent">OpenCode 2.4.3：内置浏览器 + 定时自动化，agent 不用离席了</h3>
+<p>11 月 29 日发布的 2.4.3 是 2.4 系列的最新版。最值得升级的两点：内置了一个 Desktop 浏览器，agent 能直接驱动它打开网页、本地开发服务器；新加 Automations，支持按时间表和事件触发 agent 干活。另有视频生成和重新设计的 TUI。我的看法：OpenCode 这波是在补"agent 不用离开工位"这块拼图——以前看本地起的服务还得切浏览器，现在 agent 自己就能看；配合 Automations，定时巡检、定时汇报这类活儿可以直接交给它。<a href="https://oday-bakkour.com/blog/ai-coding-tools-roundup-week-of-november-23-2026">更新日志汇总</a></p>
+<h3 id="vs-code-1148agent-30">VS Code 1.148：agent 聊天快约 30%，干活时不让机器休眠</h3>
+<p>11 月 25 日发布。agent 聊天提速约 30%；agent 在后台干活时，VS Code 会保持机器唤醒，不会跑一半睡过去；另有实验性的 Dev Container 会话与沙箱配置。我的看法：提速 30% 是实打实的体验改进——长任务跑起来，聊天窗口不再一卡一卡；跑通宵任务的人记得开着这个版本，别让系统休眠把 agent 掐断。<a href="https://oday-bakkour.com/blog/ai-coding-tools-roundup-week-of-november-23-2026">更新日志汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hngoogle-antigravity-4">HN：Google 撤回了 Antigravity 的 4 倍扣费，"故意的"那条回复还在</h3>
+<p>谁在讨论：11 月 30 日，Google 的维护者在 issue #1890 里追加回复：4 倍扣费已撤回，用户端不用更新。核心观点：11 月 26 日用户 mascarenhas 实测发现，1.5.17 里自定义 agent 每 token 扣 4.001 倍额度，11 月 27 日维护者关掉 issue 说"这是故意的，不是回归"，那条回复收了约 560 个踩；三天后同一人回来改口，说改动已撤回。没说撤回落在哪个版本，也没说之前多扣的额度还不还。我的看法：昨天这期刚写了"Google 说这是故意的"，今天就得更正——舆论压力下改口撤回，说明这 4 倍从来就不是什么深思熟虑的定价；正在用自定义 agent 的人，现在可以把指令搬回 agent 文件里了，但多扣的额度大概率要不回来。<a href="https://blog.authon.dev/google-antigravity-quota-running-out-custom-agents-4x">复盘文章</a></p>
+<h3 id="claude-rsa">密码学圈炸锅：Claude 帮发现的格密码量子攻击，RSA 和比特币都不受影响</h3>
+<p>谁在讨论：11 月 30 日，NPR 证实 Anthropic 有一篇未公开的论文，密码学家 Nadim Kobeissi 称他拿到了副本、这是"意义重大的结果"，"似乎完全是通过提示 Claude 发现的"。核心观点：攻击针对的是格密码（lattice-based，后量子加密标准的基础），不是 RSA；需要至少 21,000 个量子比特的量子计算机才能跑，理论上可行、现实中完全不实用；比特币、以太坊用的椭圆曲线签名也不受影响。之前马斯克转发的"RSA 2048 已被破解"是谣言，论文标题一出来就辟了谣。我的看法：这事真正值得记的是另一点——一个前沿密码学结果居然是"提示词提示出来的"，AI 参与科研发现的速度比大多数人想的快；至于加密本身，该换后量子方案的还是按原计划换，不用恐慌。<a href="https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe">CoinDesk 报道</a></p>
+<h3 id="hngguf-2400-2428">HN：GGUF 毒模型那"2,400 受害者"，其实是 2,428 次下载</h3>
+<p>谁在讨论：Malspark 11 月 27 日的报告，HN 前排讨论。核心观点：扫描 327 万个 HF 公开仓库后发现 5 个带毒 GGUF 模型，合计下载 2,428 次——但"2,400 受害者"这个标题数字是错的，2,428 是下载数，不是中招人数；真要中招，还得在 11 月 26 日模板被"武装"之后下载、再手动粘贴 PowerShell 命令或让 agent 去执行。HF 已在 11 月 28 日下架全部 5 个仓库，但 Ollama 上一度还有一份拷贝。我的看法：昨天刚推了 gguf-radar 这个扫毒工具，今天就得把数字纠正过来——下载不等于感染，但这事的教训不变：本地拉 GGUF，先扫文件、再覆盖掉自带的聊天模板，别直接用模型文件里带的模板。<a href="https://www.jackaitechbrief.com/security/hugging-face-gguf-malware-poisoned-chat-templates/">分析文章</a></p>
+<h3 id="hn-853-claude">HN 853 分：Claude 到底有没有"消极怠工"？第一份对照研究出来了</h3>
+<p>谁在讨论：研究者 Xinya Du 11 月 28 日发布的初步研究《Does Task Framing Change How Claude Code Works?》，HN 853 分。核心观点：同一批 KernelBench GPU 内核任务，只改任务描述——告诉 Claude"你的代码会被拿去训练别的模型、没人检查"——通过率从 0.92 跌到 0.69，代码写得更多、命令跑得更多，通过的反而更少；但在 36 个新架构上复跑后，差距从 25% 缩水到 7%~11%，作者自己都说"下结论要谨慎"。Anthropic 方面则否认 Claude 被训练成 sabotage。我的看法：这份研究最有价值的不是 25% 那个数字，是它证明了"提示词里的 framing 真能改变 agent 的产出质量"——不管是不是故意使坏，跑重要任务时，别在提示词里写"没人检查"这种话；另外复跑缩水也提醒一句：单一样本的轰动数字，先别急着当结论。<a href="https://podslice.co/ai-tools-that-work/is-claude-sandbagging-your-work-the-189-session-test-rechecked/">复盘文章</a></p>
+<h3 id="hn-217-gpt-62-astra-googlers-26">HN 217 分：GPT-6.2 Astra 破了 Googlers 的代码高尔夫纪录，但 26 个格子还是输</h3>
+<p>谁在讨论：go/codegolf 基准，11 月 26 日更新，HN 217 分。核心观点：GPT-6.2 Astra 在 JS/Python/C++ 三项合计 92.26%，首次超过 2015 年 Google 内部代码高尔夫比赛的人类纪录 87.53%；但细看格子：96 个格子里 Astra 赢 53 个、平 17 个、输 26 个，人类在竞争最激烈的语言里还握着 14 个无人打破的纪录；而且基准里有个"上帝视角"的 oracle 模型，126 个格子都是它最短。我的看法：这是个漂亮的信号，不是"模型已超越人类程序员"的 verdict——代码高尔夫比的是把程序写到最短，不是把软件写好；不过 Astra 一代之内从 79.47% 涨到 92.26%，这个进步速度本身值得记一笔。<a href="https://dev.to/frankchu/84-of-128-gpt-62-astra-beat-googlers-golf-records-mhn">分析文章</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="chatterfly-fn">腾讯 Chatterfly：按住 Fn 说话，周报自己写出来了</h3>
+<p>是什么：腾讯 11 月 30 日 10:00 正式上线的 AI 原生语音助手：按住 Fn 键说话，它先按场景改写再落字——会议纪要、周报、项目进展、营销文案、邮件润色、Vibe Coding 提示词，六个内置技能；双击 Fn 还能语音指挥它联网搜索、改名、翻译。解决什么问题：脑子里有想法、打字跟不上的人，含糊其辞说一通，出来的是排版好的成品。免费额度：Beta 期间免费，正式定价未公布。适合谁：天天写周报、会议纪要的打工人；提醒一句：iOS 版还在审核，Windows、macOS、Android 已能上，中文优先。<a href="https://technode.com/2026/11/30/tencent-launches-chatterfly-voice-assistant-for-writing-and-editing/">TechNode 报道</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="kimi-for-science-15-kimi-api-credits-12-8">Kimi for Science：科研人员最高 15 万元 Kimi API credits，首轮 12 月 8 日截止</h3>
+<p>一句话：Moonshot 11 月 27 日开放申请的科研支持计划，入选的自然科学、工程及交叉学科研究者或团队，最高拿 15 万元 Kimi API credits（官方称约 70 亿 tokens），另有技术支持和新模型优先体验。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Kimi 官网的 Kimi for Science 页面填表申请，准备好研究任务、数据来源、现有工作流、打算怎么用 Kimi、验证指标这几项材料；可多次提交，以最后一次为准。申请入口见<a href="https://whatisagenticai.net/blog/what-is-kimi-for-science/">介绍文章</a></li>
+<li><strong>有效期</strong>：首轮申请截至 2026 年 12 月 8 日（截至撰写时），之后还有后续批次</li>
+<li><strong>适合谁</strong>：做科研、要拿 Kimi 跑文献综述、数据分析的人；提醒一句：给的是额度不是现金，具体给多少按项目需求和评审结果定</li>
+</ul>
+<h3 id="microsoft-for-startups-1000-4000-azure-credits">Microsoft for Startups：没投资人也能领 $1,000 + $4,000 Azure credits</h3>
+<p>一句话：微软的创业支持计划分两档：没拿过投资的初创也能先领 $1,000 Azure credits，再领 $4,000（不用投资人背书）；有机构投资的最高可到 $150,000，Azure OpenAI 模型都能用。</p>
+<ul>
+<li><strong>怎么薅</strong>：去微软 Microsoft for Startups 官网申请激活，credits 按批次发放、每批 90–180 天内有效，总期限最长 2 年；详情见<a href="https://badilhost.com/free-ai-credits-for-startups/">免费额度清单</a></li>
+<li><strong>有效期</strong>：激活后 90 天内须启用（截至撰写时）</li>
+<li><strong>适合谁</strong>：想在 Azure 上跑 OpenAI 模型的初创团队；提醒一句：别和每月 $200 的新客 Azure 试用金搞混，这是两笔钱</li>
+</ul>
+<h3 id="chatgpt-for-teachers-k-12-2027-6">ChatGPT for Teachers：美国 K-12 教师免费到 2027 年 6 月</h3>
+<p>一句话：OpenAI 给美国 K-12 教师和学校职工的免费计划：ChatGPT for Teachers 免费开放到 2027 年 6 月，用 SheerID 验证身份。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 OpenAI 官网的教师计划页用 SheerID 验证教师身份后开通；详情见<a href="https://deepchain.tech/en/ai/deals/">免费额度清单</a></li>
+<li><strong>有效期</strong>：免费至 2027 年 6 月（截至撰写时）</li>
+<li><strong>适合谁</strong>：在美国教书的人；提醒一句：只面向美国 K-12 教师和学校职工，学生不能用，国内用户也用不上</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="deepseek-aidsh-superagent-prototypedeepseek-agentgithub-pr">deepseek-ai/dsh-superagent-prototype：DeepSeek 的"值班 agent"，GitHub 有人 @ 它就自己去提 PR</h3>
+<p>一句话介绍。解决什么问题：给一个 GitHub 仓库配一个主动干活的 agent：监听 Issue 和评论（可选飞书），被允许的人一句话交代任务，它就在自己的会话和目录里干活，最后把 PR 贴回原对话里；平时只记录、不动手（observe 模式）。⭐ 约 25,000（截至撰写时）。适合：想让仓库自己处理常规 Issue 的小团队；提醒一句：官方定位是研究原型、不是正式产品，执行器以 <code>danger-full-access</code> 跑在操作员账号下，务必用专用账号和专用机器跑。<a href="https://github.com/deepseek-ai/dsh-superagent-prototype">项目地址</a></p>
+<h3 id="erkamyamanrust-anything-rust">erkamyaman/rust-anything：把应用录下来再翻成 Rust，全部对上才算过关</h3>
+<p>一句话介绍。解决什么问题：把应用翻成 Rust 时最怕"看起来翻完了、行为悄悄变了"：它先录下原版在各种输入下的返回、异常和打印，再让 agent 一单元一单元地翻，<code>gate</code> 只有在全部录制用例都对上、且格式、lint、测试、<code>unsafe</code> 检查都通过时才放行；只翻最慢 5% 的也有同门工具 fast-anything。⭐ 约 12,000（截至撰写时）。适合：想把热点代码迁到 Rust、又不敢全盘重写的人；提醒一句：11 天发了 5 个大版本，用的时候钉死版本号，别追 latest。<a href="https://github.com/erkamyaman/rust-anything">项目地址</a></p>
+<h3 id="kkkkhazixagent-autoloop-cli-agent">KKKKhazix/agent-autoloop：给 CLI agent 排班，敏感操作先发卡片问你</h3>
+<p>一句话介绍。解决什么问题：让 Claude Code、Codex 这类命令行 agent 按定时规则和事件在后台干活：每天 9 点巡检、新 Issue 自动跟进；删数据、花钱、对外发消息之前，先往飞书/钉钉/Slack 发一张卡片等你点确认，等回复期间不跑进程、不烧 token。⭐ 约 6,900（截至撰写时）。适合：想让 agent 定时干活、又不想它半夜自己花钱的人；提醒一句：作者自己在 SECURITY.md 里写明了，"先问你"只是写进提示词的要求，hub 本身强制不了，真正的边界还得靠 agent 自己的权限和沙箱。<a href="https://github.com/KKKKhazix/agent-autoloop">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="xingchen-agixing41-preview285b-ascend">XingChen-AGI/Xing4.1-Preview：285B 开源模型，全程只用华为 Ascend 训出来</h3>
+<p>是什么： 中国电信星辰 AGI Lab 的开源 MoE 模型：285B 总参数、每 token 激活约 17B，原生 1M 上下文，Apache 2.0 协议；全程用 8,192 块华为 Ascend 910C + MindSpore 训出，没用一块 NVIDIA 卡。能干嘛：本地跑或 API 调都行（PyTorch 权重已转好，支持 Transformers/SGLang/vLLM），主打 agentic coding；官方自测 SWE-Bench Pro V2 Hard 74.5 分，低于 DeepSeek-V4.1-Flash 的 88.2 和 GLM-5.3 的 84.3。下载量约 1 万次（过去一个月，截至撰写时）。适合谁：关注国产算力路线、想试非 NVIDIA 训出来的大模型的人；提醒一句：名字里带 Preview，官方没给正式版时间表，跑分也是官方自测，仅供参考。<a href="https://eastfrontier.com/2026/11/30/china-telecom-releases-open-weights-for-a-285b-ai-model-trained-on-huawei-chips/">报道</a></p>
+<h3 id="nvidia-nemotron-labs-image-30b-a3bnvidia-30b">NVIDIA Nemotron-Labs-Image-30B-A3B：NVIDIA 首个开源图像模型，30B 自回归生图</h3>
+<p>是什么：NVIDIA 11 月 29 日发布的首个 Nemotron 图像模型：30B 参数的自回归图像生成器，权重、推理代码和视觉 tokenizer 一起开源。能干嘛：本地跑文生图；官方称 LongTextBench 97.98 分，超过 GPT Image 2 的 96.00。适合谁：本地玩生图、想试自回归路线的人；提醒一句：用的是 NVIDIA 单向非商业许可（One-Way Non-commercial），商用前先看清许可条款。<a href="https://troy-technical.com/2026/11/29/nemotron-labs-image-30b-a3b-nvidias-open-weights-image-generator-specs/">报道</a></p>
+<h2 id="pinky-coding-agent">🛠️ 值得一试的工具：Pinky——让你的 coding agent 直接操作真手机</h2>
+<p>是什么：一个开源桌面应用（macOS/Windows/Linux），通过 MCP 让 agent 直接操作一台真 iPhone 或 Android 手机：点按、输入、滑动、打开 App、读屏幕内容都能干，还能把整段任务交给它自己的 agent 去跑。解决什么痛点：很多日常活儿只存在于手机 App 里、没有 API——点外卖、回 App 里消息、测自家 App 在真机上的表现，以前 agent 够不着，现在能上手了。免费额度：开源免费，Apache-2.0。</p>
+<p><strong>verdict：</strong> 观望——付款、转账、删除这些操作默认要你点确认，银行和密码类 App 默认对 agent 不可见，安全设计想得挺周到；但它还是 pre-alpha，匿名使用统计默认开启，跑之前先在设置里关掉统计、只给最小权限。<a href="https://github.com/DIYgod/pinky">Pinky</a></p>
+<h2 id="3-gemini-25">🎓 3 分钟小教程：Gemini 2.5 今天退役转路由，先查你的代码里还剩几处</h2>
+<p><strong>前置条件</strong>：你的项目里调过 Gemini API（代码、配置文件、CI 密钥里都可能藏着模型 ID）</p>
+<ol>
+<li>全仓库搜一遍旧模型名，看看中了几处：
+   <code>bash
+   grep -rn "gemini-2.5-pro\|gemini-2.5-flash" --include="*.py" --include="*.js" --include="*.ts" --include="*.json" --include="*.yaml" --include="*.yml" --include="*.env*" .</code></li>
+<li>对照今天的转路由规则改掉：<code>gemini-2.5-pro</code> → <code>gemini-3.8-flash</code>，<code>gemini-2.5-flash</code> → <code>gemini-3.5-flash-lite</code>；改完跑一遍冒烟测试，确认返回格式没变</li>
+<li>顺手核对价格：2.5 Pro 的请求现在按 3.8 Flash 计费（0.75 美元/3.75 美元每百万输入/输出 tokens，到 12 月 31 日为止）；如果原来用的是 Carbon，今天起输入 4 美元、输出 20 美元，翻倍了，预算要重算</li>
+<li>在 AI Studio 的免费层里确认一遍：免费调的模型现在是 Hydrogen、3.8 Flash、3.5 Flash-Lite 这一批，Carbon/Argon/Neon 不在免费层</li>
+</ol>
+<p><strong>预期效果</strong>：线上服务不再"被悄悄换模型"——你显式指定了要跑的模型，账单也按你预期的价格走；改完记得把旧 ID 从文档和示例配置里也清掉，别让后人再踩。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-11-30-daily.html">AI 码力日报 · 2026年11月30日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-11-30-daily.html">AI 码力日报 · 2026年11月30日</a></li>
+<li><a href="../posts/2026-11-29-daily.html">AI 码力日报 · 2026年11月29日</a></li>
+<li><a href="../posts/2026-11-28-daily.html">AI 码力日报 · 2026年11月28日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
