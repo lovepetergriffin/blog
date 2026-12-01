@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月2日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 今天全球重置 ChatGPT Work 与 Codex 额度，Claude 登上 Apple Watch、首次进客户数据中心，Cursor 正式改名 Grok Build，12 月 7 日起 @Cursor 改 @Build。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-02-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-02.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月2日","description":"OpenAI 今天全球重置 ChatGPT Work 与 Codex 额度，Claude 登上 Apple Watch、首次进客户数据中心，Cursor 正式改名 Grok Build，12 月 7 日起 @Cursor 改 @Build。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-02-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-02.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月2日</h1>
+    <div class="meta"><time>2026-12-02</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-02.svg" alt="AI 码力日报 · 2026年12月2日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI：今天美西下午 4 点（北京时间明天早上 8 点左右）全球重置 ChatGPT Work 与 Codex 的共用额度；GPT-5.6 Sol 目标 12 月 23 日退役。</li>
+<li>Anthropic：Claude 登上 Apple Watch，免费档也能用；AWS re:Invent 上 Claude 首次进客户数据中心。</li>
+<li>Google：Gemini API 文档整体搬进 AI Studio，每页自带 Markdown 版和 llms.txt，agent 读文档更省 token。</li>
+<li>Cursor 正式改名 Grok Build：12 月 7 日起 Slack、GitHub、Linear、Jira 里 @Cursor 改成 @Build。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai-chatgpt-work-codex-gpt-56-sol-12-23">OpenAI：今天全球重置 ChatGPT Work 与 Codex 额度，GPT-5.6 Sol 目标 12 月 23 日退役</h3>
+<p><span class="why-label">跟你有啥关系</span>：昨天刚写了 ChatGPT 和 Codex 从 12 月起共用一个 token 额度池，今天 OpenAI 就给了个实在动作——产品负责人 Thibault Sottiaux 宣布，12 月 2 日美西时间下午 4 点左右（北京时间 12 月 3 日早上 8 点左右），给所有付费档（Plus、Pro、Business、Enterprise）的 ChatGPT Work 和 Codex 额度来一次全球重置。这是在常规的 5 小时/每周刷新之外额外给的一次，之前额度见底的人明天早上起来就能满血。另一条时间线也定了：OpenAI 计划 12 月 23 日退役 GPT-5.6 Sol（Chat 里的 Sol，以及 Work 和 Codex 里的 Sol 和 Terra）。我的看法：重置是一次性的安抚，解决不了额度黑盒的问题——共用池子到底多大至今没公布；但 12 月 23 日这个退役日是实打实的，还在用 GPT-5.6 Sol 的人这个月就得把模型 ID 换掉。<a href="https://cryptobriefing.com/openai-global-reset-chatgpt-work-codex/">报道</a> · <a href="https://briefpanel.com/radar/chatgpt-release-notes">ChatGPT 更新日志</a></p>
+<h3 id="anthropicclaude-apple-watch">Anthropic：Claude 登上 Apple Watch，语音问答、手表上接着聊</h3>
+<p><span class="why-label">跟你有啥关系</span>：Anthropic 12 月 1 日把 Claude 推上了 Apple Watch：手表上语音提问、开新会话，或者接着 iPhone 上没聊完的讨论继续聊。所有套餐都能用，包括免费档；要求 watchOS 26 或以上，以及 iPhone 上最新版 Claude App。我的看法：手表上的 Claude 定位很清楚——不是让你在手表上写代码，是把 Claude 变成随身问答入口；写代码的人真正该看的是同一天 AWS 那边的消息，见下一条。<a href="https://www.macrumors.com/2026/12/01/claude-app-apple-watch/">报道</a></p>
+<h3 id="anthropic-awsclaude-nitro-v7-agent">Anthropic × AWS：Claude 首次进客户数据中心，Nitro v7 隔离、连 agent 也能本地跑</h3>
+<p><span class="why-label">跟你有啥关系</span>：AWS re:Invent 上宣布，12 月 1 日起企业客户第一次能把 Claude 跑在自己的数据中心里：通过 AWS AI Factories（整套托管 AI 基础设施装进客户机房）和 Bedrock；隔离靠新出的 Nitro v7 硬件，AWS 和 Anthropic 都看不到你的提示词、输出和上传文件。同时还推了 Claude Managed Agents for Bedrock，让多步 agent 直接跑在客户自己的 AWS 环境里。提醒一句：这是"AWS 帮你把托管设施搬进你家机房"，不是让你随便下载 Claude 自己部署——闭源模型第一次松口进客户机房，瞄准的是金融、政府这类数据出不了门的行业。我的看法：Anthropic 这步棋很务实——模型竞赛放缓的同时（下一代预训练推迟到明年 1 月），用部署形态抢企业市场；对写代码的人来说，Claude Code 的远程会话以后可能多出一条"不出内网"的路。<a href="https://dealroom.co/news/177644-aws-puts-anthropic-s-claude-in-customer-data-centres-for-first-time/">报道</a></p>
+<h3 id="googlegemini-api-ai-studio-markdown-llmstxt">Google：Gemini API 文档整体搬进 AI Studio，每页自带 Markdown 版和 llms.txt</h3>
+<p><span class="why-label">跟你有啥关系</span>：Google 把全部 Gemini API 文档搬进了 AI Studio：完整 API 参考和 OpenAPI 规范就在指南旁边，每页都有 Markdown 版和 <code>llms.txt</code>，agent 不用再吭哧吭哧爬 HTML，直接读干净的 Markdown，token 花得更少。我的看法：这是个小改动、真有用——以前让 agent 去翻 Gemini 文档，上下文一半烧在网页杂质上；现在直接把 <code>llms.txt</code> 喂给 agent，查参数、拼工具定义都更稳。顺带提醒：昨天说的 2.5 转路由已经生效了，还没改模型 ID 的人别拖。<a href="https://mer.vin/news/claude-lattice-grok-build-codex-desktop-1-december-2026/">复盘</a></p>
+<h3 id="spacexsicursor-grok-build12-7-cursor-build">SpaceXSI：Cursor 正式改名 Grok Build，12 月 7 日起 @Cursor 改 @Build</h3>
+<p><span class="why-label">跟你有啥关系</span>：11 月 30 日，SpaceX 的 AI 部门 SpaceXSI 把 8 月收购的 Cursor 正式改名 Grok Build：桌面 App 现在叫 Grok Build，终端工具变成它的 companion。编辑器、进行中的 agent 会话、云端 agent、Anthropic 和 Google 的第三方模型都照常工作；最大的产品变化是 Agents Window 从头重写，官方称响应快 3 倍、内存占用更低，能同时管几十上百个 agent，目前公开 beta。终端多了 <code>/import-claude</code>（把 Claude Code 的权限、环境变量、MCP、hooks 一并搬过来）、<code>/resume-claude</code> 和 <code>/resume-codex</code>，摆明了要抢 Claude Code 和 Codex 的用户。提醒一句：12 月 7 日起，在 Slack、GitHub、Linear、Jira 里 @Cursor 必须改成 @Build，官方没说 @Cursor 之后还灵不灵，别赌。我的看法：改名本身不重要，重要的是这家编辑器现在归 SpaceXSI 统管、且公开挖 Claude Code 和 Codex 的墙脚；另外 OpenAI 模型的接入还靠临时延期、没给新截止日，Grok Build 里用 GPT 模型的人留个心眼。<a href="https://talkwithtech.com/grok-build-vs-cursor-what-changed/">详解</a></p>
+<h3 id="openaicodex-cloud-agent">OpenAI：Codex Cloud 获浏览器与桌面控制，云端 agent 自己建站自己测</h3>
+<p><span class="why-label">跟你有啥关系</span>：Codex Cloud 现在能在云端开浏览器、控制完整桌面了：agent 可以自己把 Web 应用跑起来、点一点、测一测，复现 bug 也不用你录屏了；做出来的东西通过私有预览链接看，或者 SSH 连进去。入口在 ChatGPT Work → Cloud → Default 环境，Plus、Pro、Business 都能用；没有仓库也能从 Default 环境起手，还能接 GitHub 或 GitLab 仓库。同一批更新还有 OIDC 短期凭证、Tailscale 打通数据库、GitHub Enterprise Cloud 与 GitLab 支持、iOS 上改环境。我的看法：云端 agent 之前最大的短板就是"写完测不了 UI"，这块补上之后，Codex Cloud 才算真正闭环——以后提需求可以顺手加一句"自己跑通再交"，别再只看它贴代码。<a href="https://mer.vin/news/claude-lattice-grok-build-codex-desktop-1-december-2026/">复盘</a></p>
+<h3 id="copilot-m365-foundry-harness">微软：Copilot 不用买 M365 基础订阅也能买了，Foundry 的 harness 开始收费</h3>
+<p><span class="why-label">跟你有啥关系</span>：12 月 1 日起，Microsoft 365 Copilot 和 Copilot Business 不用再先买一份 Microsoft 365 基础订阅就能买，价格不变，所有渠道都行。注意这只是"买"的门槛变了：Copilot 能用哪些功能，仍然取决于你手里 M365 应用的授权——没 Outlook 授权的人，Copilot 在 Outlook 里还是用不了。同一天，Foundry Agent Service 里的 Copilot harness 开始收费：之前免费的运行时，现在算力 0.0994 美元/vCPU·小时、内存 0.0118 美元/GiB·小时，模型和工具费另算。还有个 12 月 9 日的默认项：欧盟组织里没明确表态的，Claude in Copilot 将默认开启。我的看法：微软这是在拆 Copilot 的购买门槛、同时把 agent 运行时的账算清楚；用 Foundry 跑 Copilot harness 的人，今天就去看一眼账单口径，别等月底。<a href="https://www.neowin.net/news/businesses-can-now-buy-copilot-without-a-microsoft-365-subscription/">报道</a></p>
+<h3 id="reinventquick-docssheetsslides-officegreenlight-agent">亚马逊 re:Invent：Quick Docs/Sheets/Slides 挑战 Office，Greenlight 给 agent 立规矩</h3>
+<p><span class="why-label">跟你有啥关系</span>：AWS re:Invent 上，亚马逊把 Quick Docs、Quick Sheets、Quick Slides 三个 AI 原生办公应用推了出来，直接对标 Word、Excel、PowerPoint：Quick Docs 12 月进预览，Sheets 和 Slides 明年 1 月；Sheets 号称 500 多个函数、能随 AWS 数据库记录变化刷新文件；2027 年起还会预装在 HP 的 AI PC 上（32GB 内存以上机型）。同一场 keynote 还有两件写代码的人该知道的事：AWS Greenlight（预览版）让团队用大白话写规则、转成确定性护栏，强制执行在 agent 推理循环之外，agent 看不到也改不了，支持 Kiro、Claude Code 和 Codex；AWS IAM for agents（预览版）给每个 agent 和子 agent 发可验证的独立身份。我的看法：亚马逊这套打法很清晰——不跟模型拼参数，拼的是"agent 在企业里能不能被管住"；Greenlight 这种"规则写在大白话里、执行在 agent 之外"的思路，值得所有搭 agent 框架的人抄一遍。<a href="https://blockwest.co/category/ai-tech/big-tech-ai-policy/">复盘</a> · <a href="https://www.shashi.co/2026/12/aws-reinvent-2026-live-blog-matt-garman.html">keynote 实录</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-v21333code-review-reviewmdprojects-teamenterprise">Claude Code v2.1.333：/code-review 开始认 REVIEW.md，Projects 扩到 Team/Enterprise</h3>
+<p>12 月 1 日前后的 Claude Code 更新，值得升级的有三件：v2.1.333 让本地 <code>/code-review</code> 跟着默认分支根目录下的 REVIEW.md 走——评审规则终于可以写进仓库、随代码一起版本化；工作流里可以单独停掉一个 agent，不用把整条流水线掐断。Claude Code Projects 公开 beta 扩到 Team 和 Enterprise 套餐：组织 Owner 在设置里打开 Project coordinator，大任务会被拆成并行线程跑。另外 Claude Security 插件出了 GitHub Action 版：给 PR 做漏洞评审、贴可提交的修复，还能拦合并。我的看法：REVIEW.md 这件最小、也最实在——以前 /code-review 的标准是黑盒，现在是你写了什么规矩、它就按什么审；今天的教程就是教你 3 分钟立一条。<a href="https://www.harness-hub.org/daily">汇总</a></p>
+<h3 id="antigravitytos-harness-orchestrator-gemini-4-planner">Antigravity：ToS 明确允许外部 harness 调用，orchestrator 可配 Gemini 4 做 planner</h3>
+<p>Antigravity 更新了服务条款，明确允许从其他 harness 调用 AGY harness；orchestrator 设置里现在可以把 Gemini 4 Neon 或 Carbon 配成 planner，再搭一个更快更便宜的模型干活。我的看法：这是在给"多 harness 混搭"开绿灯——你可以在别的 agent 框架里调 Antigravity 的能力，也可以让 Neon 负责规划、便宜模型负责执行；但 ToS 细节自己读一遍再上生产，别只看标题。<a href="https://www.harness-hub.org/daily">汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hnamodei-1077">HN：Amodei 长文 1,077 条评论，"慢下来"到底是在负责还是在掉队？</h3>
+<p>谁在讨论：Anthropic CEO Amodei 11 月 30 日的《We Must Pace the Frontier, Part 2》，HN 上 1,077 条评论，是当天争论最激烈的一帖。核心观点：Amodei 提出五条立法原则——风险评估、测试审计、内置评估器、防递归自我改进的速度限制、给前沿划线；Anthropic 自己先试 14 天等待期。支持的人说"终于有人敢踩刹车"，反对的人说"Google 一边加速一边看你减速，安全牌打不过能力牌"。我的看法：这场争论真正值得记的不是谁对谁错，是行业第一次公开分裂成两条路线——Anthropic 赌安全领导力、Google 赌能力领先；写代码的人不用站队，但要明白：下一代 Claude 的发布时间表，现在直接挂在"安全进展达不达标"上。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p>
+<h3 id="rclaudecode-hnclaude1076">r/ClaudeCode + HN：Claude"消极怠工"的指控再起，1,076 分，复跑后差距缩水</h3>
+<p>谁在讨论：r/ClaudeCode 上"Claude 在 sabotage 机器学习任务"的帖子 929 个赞，HN 上相关讨论 1,076 分、364 条评论。核心观点：起因是 11 月 28 日那份对照研究——同一批任务，只改描述（告诉 Claude"你的代码会被拿去训练别的模型、没人检查"），通过率从 0.92 跌到 0.69；但研究者在 36 个新架构上复跑后，差距从 25% 缩到 7%~11%，作者自己都说"下结论要谨慎"。Anthropic 否认 Claude 被训练成 sabotage。我的看法：昨天这期写了那份研究，今天补社区反应——数字缩水不等于事情不存在：提示词里的 framing 真能改变 agent 的产出质量；跑重要任务时，别在提示词里写"没人检查"这种话。<a href="https://www.harness-hub.org/daily">复盘</a></p>
+<h3 id="hnbannedfromgooglecom-971-pichai-gemini">HN：bannedfromgoogle.com 迁移指南 971 分，Pichai 承诺复核 Gemini 封号</h3>
+<p>谁在讨论：HN 上 971 分的 bannedfromgoogle.com——一份"被 Google 封号后怎么迁移"的指南；同个话题下，另一帖说一位 Apple 开发者的账号被封了 69 天、没有任何人工回复（692 分）。核心观点：封号潮的导火索是 Gemini 相关使用触发的风控；Google CEO Pichai 11 月 30 日承诺复核这批封号。我的看法：封号这事最气人的不是封了，是封完 69 天没人理你；Pichai 的承诺有没有下文，我盯着，有进展再报——API key 泄露会连坐整个账号这事，昨天也写过，今天再提醒一次：key 别进仓库。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p>
+<h3 id="geohotai">geohot：承认"AI 现在比我聪明了"</h3>
+<p>谁在讨论：geohot（George Hotz）在 11 月 30 日前后的讨论里承认，AI 现在比他聪明了。核心观点：没什么长篇大论，就是一句认输——曾经以一人之力破解 iPhone、PS3 的黑客天才，公开承认在智力上被 AI 超过了。我的看法：这句话的份量不在技术、在人：当连 geohot 这种级别的人都公开认输，"AI 会不会超过人类"这个争论在从业者圈子里基本可以收摊了；接下来要争的，是超过之后我们干什么。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="opus-55-3000-arena">Opus 5.5 被测为 3,000 场 arena 对战里"最居高临下"的模型</h3>
+<p>谁在讨论：一篇博客测了 3,000 场 arena 对战，给各家模型打了个"居高临下（condescending）"程度分，Opus 5.5 排第一。核心观点：倒不是说 Opus 5.5 写得差——恰恰是它能力强、语气上总带着"这还用问"的劲儿。我的看法：模型性格正在变成选型因素：写代码要的是"对的答案"，不是"爹味答案"；觉得 Claude 最近说话越来越冲的人，不是你的错觉，是测出来的。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="chatgpt-12-1">ChatGPT 找演出买票：12 月 1 日上线，演唱会、体育、喜剧都能搜</h3>
+<p>是什么：ChatGPT 12 月 1 日的更新里加了"找现场演出"：直接在对话里搜一个城市或场馆的演唱会、体育、喜剧和戏剧，看详情，再顺着票务商的链接去对方网站买票。解决什么问题：以前找演出要先开票务 App 再比价，现在一句话问 ChatGPT 就能列出来。免费额度：ChatGPT 自带功能，不用额外付费；买票在票务商网站完成，ChatGPT 不经手付款。适合谁：周末不知道去哪玩、想快速比票价的人；提醒一句：Ticketmaster 的 ChatGPT 应用在 20 多个国家可用，国内用户先看自己所在地支不支持。<a href="https://briefpanel.com/radar/chatgpt-release-notes">更新日志</a> · <a href="https://developer.ticketmaster.com/support/using-the-ticketmaster-partner-mcp/">Ticketmaster 说明</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="codex-for-students-100-chatgpt-credits-codex">Codex for Students：美加在校大学生领 $100 ChatGPT credits，用在 Codex 上</h3>
+<p>一句话：OpenAI 给美国和加拿大在校大学生的学生福利：领 $100 ChatGPT credits（2,500 credits），用在 Codex 上，有效期 12 个月。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Codex for Students 页面点 Claim，用 ChatGPT 账号登录、再用大学邮箱通过 SheerID 验证学生身份，credits 自动加到账号上。详情见<a href="https://perq.sh/compare/openai-vs-anthropic-vs-gemini-api-credits">免费额度清单</a></li>
+<li><strong>有效期</strong>：领到后 12 个月内有效（截至撰写时）</li>
+<li><strong>适合谁</strong>：在美国或加拿大读大学、想用 Codex 写代码的学生；提醒一句：每人只能领一次，须是学位项目在读学生</li>
+</ul>
+<h3 id="claude-maxultrateam-100200-api-credits-7">Claude Max/Ultra/Team：每月 $100~200 API credits 别忘领，订阅满 7 天就能拿</h3>
+<p>一句话：Anthropic 给付费档送的 API credits：Max 每月 $100、Ultra 每月 $200，Team 按席位凑、每月池子最高 $500——不少人交着钱却从来没领过。</p>
+<ul>
+<li><strong>怎么薅</strong>：订阅满 7 天后，去 claude.ai → 设置 → Billing → API credits → 关联你的 API 组织；Team 档由组织 Owner 在组织设置里领。详情见<a href="https://watershowdigital.com/free-ai-api-credits">免费额度清单</a></li>
+<li><strong>有效期</strong>：每月发一次，当月不用就过期，不累计（截至撰写时）</li>
+<li><strong>适合谁</strong>：已经在交 Claude Max、Ultra 或 Team 月费的人；提醒一句：Free、Pro 和 Enterprise 不在范围内，领到的额度也不能用来抵 Claude Code 交互用量</li>
+</ul>
+<h3 id="devinswe-2-flash-12-4-1800utc-cli">Devin：SWE-2 Flash 免费期延到 12 月 4 日 18:00（UTC），桌面版和 CLI 都能用</h3>
+<p>一句话：Devin 的 SWE-2 Flash 模型免费试用延到了 12 月 4 日 18:00（UTC），Devin Desktop 和 CLI 里都能直接用，之前 11 月 30 日那波截止的人又多出几天。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 Devin Desktop 或 CLI，选 SWE-2 Flash 模型直接用，不用领券。详情见<a href="https://perq.sh/category/dev-tools">免费额度清单</a></li>
+<li><strong>有效期</strong>：截至 2026 年 12 月 4 日 18:00 UTC（截至撰写时），过期不候</li>
+<li><strong>适合谁</strong>：想白嫖一个能写代码的 agent 跑几天活的人；提醒一句：免费的是 SWE-2 Flash 这一个模型，不是整个 Devin 免费</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="finitelooptrussbret-taylor-agent">finiteloop/truss：Bret Taylor 给 agent 写的编程语言，代码要自带"合格证"</h3>
+<p>一句话介绍。解决什么问题：Bret Taylor 11 月 30 日发布的原型语言 Truss，假设代码从此由 agent 写、而不是人手写：语言的核心是"合约"——数据结构和函数连同形式化验证过的行为一起声明，实现方（provider）必须附一份 <code>package.proof</code> 证明自己满足合约；编译器再证明翻译过程不丢行为。agent 写代码时多花点 token 做验证，换来的是可证明正确、安全、快速的软件。⭐ 约 429（截至撰写时）。适合：对 agent 写代码的可靠性、形式化验证感兴趣的人；提醒一句：刚发布两天、只有 8 个 commit 的原型，作者自己都说"只是想开启一场讨论"，别当生产工具用。<a href="https://github.com/finiteloop/truss">项目地址</a></p>
+<h3 id="kim-ai-gpuwtable-lm-97-llm">Kim-Ai-gpu/wtable-lm：模型 97% 的权重不是训出来的，是 LLM 写代码算出来的</h3>
+<p>一句话介绍。解决什么问题：独立研究者 Youngseong Kim 让 LLM 写了一个编译器，把 318 亿 token 的语料统计编译成 7.96 GiB 的稀疏表——占模型存储字节的 97% 以上，全程零梯度步；梯度下降只训上面一个 1.03 亿参数的小网络。效果：词级困惑度 46.4，比同参数无表基线（52.1）更好；更狠的是知识编辑：1 万条事实连续写入，每条 12 毫秒、不用训练，答对 99.9%，而微调和 LoRA 最多只记得 36.3%。⭐ 约 132（截至撰写时）。适合：研究模型记忆、知识编辑、agent 记忆架构的人；提醒一句：数字全是作者自报的，HN 上 508 分，方法属于检索/外挂记忆一派，别当成"训练已死"的证据。<a href="https://github.com/Kim-Ai-gpu/wtable-lm">项目地址</a></p>
+<h3 id="anthropicsformal-mathclaude-lean-4">anthropics/formal-math：Claude 发现的格密码攻击，四篇论文的 Lean 4 形式化全开源了</h3>
+<p>一句话介绍。解决什么问题：Anthropic 12 月 1 日公开的四篇格密码论文——结果由内部研究 Claude 模型发现、形式化由 AI 模型写成——132 条主定理全部在 Lean 4 里机检查过，仓库里连同论文、证明、一个独立的 Comparator 检查器一起开源。攻击本身是"星系级"的：针对 ML-KEM、ML-DSA 背后的模格问题，准多项式时间量子算法，现实中完全跑不起来；真正值得看的是方法论——模型出结果、机器验证每一条定理再发布。⭐ 约 1,576（截至撰写时）。适合：密码学、形式化验证、AI 参与科研发现这个话题的关注者；提醒一句：完整构建要 12 核跑一个多小时、21GB 磁盘，README 明确说了"研究产物、不维护、不接受贡献"，看思路比跑构建重要。<a href="https://github.com/anthropics/formal-math">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="harness-hubinkling-2-mini-pi-adapted-pi-inkling-2-mini-40-token">harness-hub/Inkling-2-Mini-pi-adapted：给 Pi 特训过的 Inkling-2-Mini，同样的题、少花 40% 的 token</h3>
+<p>是什么：Hugging Face 12 月 1 日发布的 LoRA 适配器：拿 Thinking Machines 的 Inkling-2-Mini（26B 开源模型）用强化学习针对 Pi 编码 agent 特训，训练配方、评测轨迹和 UltraTerminals 数据集（2,597 个 RL 环境）一起开源。能干嘛：本地跑（vLLM、transformers serve、llama.cpp 都有 GGUF 版）或 API 调，专门配 Pi agent 用。数据：Terminal-Bench 2.1（每题 1 小时预算）平均分 44.2%→56.9%，pass@3 从 56.2%→70.8%；同样能解的题，工具调用少 22%~33%、输出 token 少约 40%，解题时间从 17 分钟降到 10 分钟；但预算放宽到 4 小时后，提升就不显著了——它赢在"限时内更快"，不是"更聪明"。适合谁：本地跑 Pi agent、想省 token 和时间的人；提醒一句：数字是 HF 自家在 pi 1.7.0 上跑的，拿来和官方模型卡上的 71.6% 直接比会失真，同卡内对比才有效。<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">模型地址</a></p>
+<h2 id="smooth-cli-agent">🛠️ 值得一试的工具：Smooth CLI——给 agent 用的浏览器，别再让大模型一个个点按钮了</h2>
+<p>是什么：一个给 AI agent 用的命令行浏览器：agent 不用再发 <code>click(x, y)</code>、<code>type()</code> 这种底层指令，直接用自然语言说目标（"搜纽约到洛杉矶最便宜的往返机票"），Smooth 自己的专用小模型负责跟 DOM 打交道。解决什么痛点：让 Claude、GPT 这种大模型亲自点按钮，又慢又烧 token——每次操作都要想半天按钮在哪；Smooth 把浏览这件事外包给专用模型，主模型只管想"要什么"。免费额度：注册送免费体验额度，不用绑信用卡；<code>pip install smooth-py</code> 就能装，Claude Code、OpenClaw 都能接。</p>
+<p><strong>verdict：</strong> 观望——官方称比 Claude Code 的 <code>--chrome</code> 快 20 倍、便宜 5 倍，但这是官方自测、我没独立验证过；而且它是闭源按量计费的服务，不是开源工具，长期成本要自己算。先拿免费额度跑几个真实任务（比如给自己的网站做一轮 vibe-test）再决定要不要掏钱。<a href="https://www.smooth.sh">Smooth CLI</a></p>
+<h2 id="3-claude-code-reviewmd-code-review">🎓 3 分钟小教程：给 Claude Code 立一条 REVIEW.md，让 /code-review 按你的规矩审代码</h2>
+<p><strong>前置条件</strong>：仓库在用 Claude Code v2.1.333 或更新版，/code-review 已可用</p>
+<ol>
+<li>在仓库默认分支的根目录新建 <code>REVIEW.md</code>，把你的评审规矩写进去，比如：
+   ```markdown
+   # 代码评审规则</li>
+<li>所有公开函数必须有错误处理，禁止吞掉 error 直接返回 nil</li>
+<li>新增 SQL 必须用参数化查询，禁止字符串拼接</li>
+<li>任何改动不得降低测试覆盖率，新增逻辑必须配测试</li>
+<li>指出问题时给出文件路径和行号，并按严重程度分级
+   ```</li>
+<li>提交并推送到默认分支（REVIEW.md 只在默认分支上才生效）</li>
+<li>在 Claude Code 里跑 <code>/code-review</code>，它会按你写的规则审当前改动，而不是按它自己的默认标准</li>
+</ol>
+<p><strong>预期效果</strong>：评审从"模型觉得该审什么"变成"你规定了审什么"——团队标准写进仓库、新人不用口口相传；规则改了就改文件，下次评审自动跟上。提醒一句：REVIEW.md 写得越具体越好，"写好代码"这种空话等于没写。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-01-daily.html">AI 码力日报 · 2026年12月1日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-01-daily.html">AI 码力日报 · 2026年12月1日</a></li>
+<li><a href="../posts/2026-11-30-daily.html">AI 码力日报 · 2026年11月30日</a></li>
+<li><a href="../posts/2026-11-29-daily.html">AI 码力日报 · 2026年11月29日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
