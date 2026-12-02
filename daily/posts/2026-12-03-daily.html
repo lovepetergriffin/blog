@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月3日 - AI 码力日报</title>
+<meta name="description" content="亚马逊开源权重 Ergo 发布，1.1T 参数专攻编码 agent；Google Gemini 4 Live 上线、Carbon 与 Argon 涨价翻倍生效；Claude Code 默认 400K 自动压缩；今早 8 点 ChatGPT Work 与 Codex 额度全球重置。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-03-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-03.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月3日","description":"亚马逊开源权重 Ergo 发布，1.1T 参数专攻编码 agent；Google Gemini 4 Live 上线、Carbon 与 Argon 涨价翻倍生效；Claude Code 默认 400K 自动压缩；今早 8 点 ChatGPT Work 与 Codex 额度全球重置。","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-03-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-03.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月3日</h1>
+    <div class="meta"><time>2026-12-03</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-03.svg" alt="AI 码力日报 · 2026年12月3日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>亚马逊发布首个开源权重模型 Ergo：1.1T 参数、专攻编码 agent，权重免费下载，Bedrock 上 $1/$3 每百万 token。</li>
+<li>Google：Gemini 4 Live 上线，语音对话更快、实时翻译 70 多种语言；同一天 Carbon 与 Argon 的 API 价翻倍生效，2.5 系列正式退役转路由。</li>
+<li>Claude Code v2.1.334 把 1M 模型的自动压缩默认改到 400K 就触发，长会话会提前"失忆"，一行命令能改回 1M。</li>
+<li>今天早上 8 点，ChatGPT Work 与 Codex 的额度全球重置一次，之前额度见底的人现在满血。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="ergo11t-agentbedrock-13">亚马逊发布 Ergo：1.1T 参数开源权重，专攻编码 agent，Bedrock 上 $1/$3</h3>
+<p><span class="why-label">跟你有啥关系</span>：亚马逊 12 月 1 日在 re:Invent 上发布了首个开源权重模型 Ergo，定位非常明确——不是通用聊天模型，是给编码和长程 agent 干活的。MoE 架构，1.1 万亿总参数、每次只激活 55B，1M 上下文、最长输出 128K；权重免费放在 Hugging Face 上（Amazon-FMR/Ergo），Bedrock 上 API 是 $1 输入 / $3 输出每百万 token，还进了 Kiro、Claude Code、Codex、OpenCode 这些编码工具。亚马逊自己的说法：在它报的 7 个编码基准上，Ergo 是美国开源权重模型里第一；但同一份材料也承认，DeepSWE 上它排在 Kimi K3.1 Pro 后面。我的看法：这是美国大厂第一次在开源权重上正面接中国厂商的招——价格只有 Claude Opus 5.5 的四分之一左右，Bedrock 上直接能用；但权重整整 626GB，本地跑要 4 块 GB300 起步，个人用户老老实实走 API 就好，别想着下载了。还有一句提醒：这是"开源权重"不是"开源模型"，训练数据和配方不公开，许可证对年收入超 2,000 万美元的模型即服务业务另有要求。<a href="https://www.coindesk.com/markets/2026/12/02/amazon-releases-free-coding-ai-tool-ergo-that-takes-on-anthropic-a-company-it-backs">报道</a> · <a href="https://dev.to/furqank729/amazon-ergo-is-open-weights-not-open-source-heres-what-that-lets-you-do-and-a-626-gb-reality-3ihg">详解</a></p>
+<h3 id="googlegemini-4-live-70">Google：Gemini 4 Live 上线，语音更快、实时翻译 70 多种语言</h3>
+<p><span class="why-label">跟你有啥关系</span>：Google 12 月 2 日上线 Gemini 4 Live 和 Gemini 4 Live Translate：语音对话延迟更低，Live Translate 能在通话里实时翻译 70 多种语言。写代码的人更该注意它的另一面——这是 Gemini 4 家族继续往"实时交互"方向走的信号，语音 agent、会议实时翻译这类场景不用再自己搭 pipeline。我的看法：单看功能不算炸裂，真正值得记的是节奏：Gemini 4 从 9 月底 Argon 到现在，Carbon、Neon、Hydrogen、Live 五个成员两个月内全齐了，Google 是在用"家族"打法覆盖每一个细分场景；选模型时别只盯着 Argon，Neon 和 Hydrogen 的性价比可能更高，见下一条。<a href="https://www.sideguysolutions.com/new-ai-models-this-week-who-can-use-them.html">新模型一览</a></p>
+<h3 id="googlegemini-4-carbon-argon-12-1-25">Google：Gemini 4 Carbon 与 Argon 涨价翻倍，12 月 1 日生效；2.5 系列正式退役</h3>
+<p><span class="why-label">跟你有啥关系</span>：12 月 1 日起，Gemini 4 Carbon 和 Argon 的 API 价从推广价 $2/$10 涨到 $4/$20 每百万输入/输出 token，直接翻倍；同一天起，调 <code>gemini-2.5-pro</code> 会被自动转到 Gemini 3.8 Flash，<code>gemini-2.5-flash</code> 转到 Gemini 3.5 Flash-Lite，按新模型的价格计费。独立评测机构 Artificial Analysis 的指数里，Argon 现在 51 分、Carbon 60 分、Neon 62 分——Argon 是全家最贵、分数最低的那个，同价位的 Claude Opus 5.5 是 59 分。我的看法：推广期结束就是照妖镜：还在用 Argon 的人，今天就去看一眼账单——同样 $4/$20，Neon（$3/$15）分数更高、Opus 5.5 也是同价；只有单次输出超 128K token 这种长解码场景，Argon 的 1M 输出上限才有不可替代的价值。还没改 2.5 模型 ID 的人，路由已经自动替你改了，但价格变了，别稀里糊涂地付新价。<a href="https://www.clawdbytes.com/article/2026-12-02-gemini-4-argons-price-doubling-tests-its-frontier-market-value">价格分析</a> · <a href="https://hellogrowth.ai/en/blog/ai-news-december-2026">12 月时间线</a></p>
+<h3 id="openaigpt-62-cyber-bedrock-50000-aws-credits">OpenAI：GPT-6.2 Cyber 登陆 Bedrock，关键基础设施客户每家最高拿 $50,000 AWS credits</h3>
+<p><span class="why-label">跟你有啥关系</span>：OpenAI 12 月 1 日宣布，新的网络安全模型 GPT-6.2 Cyber 即将上 Amazon Bedrock，同时 GPT-6 Cyber（Daybreak Red，授权安全测试用）和 GPT-6 Sol、GPT-6 Luna（Daybreak Blue，防御性工作用）已经能在 Bedrock 上用；摩根大通已经在用这套模型做红队测试。配套的还有钱：OpenAI 出最高 2,500 万美元 AWS credits，关键基础设施行业的合格客户每家最高 $50,000，用到 2027 年 3 月 31 日。我的看法：OpenAI 和 AWS 这次联手，等于把"安全模型"做成了一个合规产品——Bedrock 的零操作员访问（ZOA）从芯片层强制隔离，模型跑在客户自己的 AWS 环境里；但提醒一句：Daybreak 要申请、要过 OpenAI 的审核，不是注册就能用，个人开发者先别惦记这 $50,000。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/">AWS 公告</a> · <a href="https://cybersecuritynews.com/openai-releases-gpt-6-2-cyber/">报道</a></p>
+<h3 id="anthropicclaude-managed-agents-bedrock-14">Anthropic：Claude Managed Agents 上 Bedrock 公开预览，14 个区域可用</h3>
+<p><span class="why-label">跟你有啥关系</span>：配合昨天说的 Claude 进客户数据中心，Anthropic 和 AWS 12 月 2 日又把 Claude Managed Agents 推到了 Bedrock 上公开预览：一套可组合的 API，专门用来在云端大规模跑多步 Claude agent，现在 14 个 AWS 区域可用，早期客户包括 Above Security、Ripple 和野村综合研究所。我的看法：昨天那条是"模型进你家机房"，今天这条是"agent 跑在 AWS 的管辖里"——Anthropic 的打法很清楚：模型能力见顶放缓之后，用部署形态和 agent 编排抢企业市场；对写代码的人来说，Claude Code 的远程会话以后可能多出一条"不出内网、AWS 兜底"的路，但定价和国内可用性还没影，先记下这个名字。<a href="https://www.morningstar.com/news/dow-jones/202612025416/anthropics-claude-launches-suite-of-interfaces-to-build-ai-agents-with-amazon-bedrock">报道</a></p>
+<h3 id="ai-12-2-ai">欧盟 AI 法案新禁令 12 月 2 日生效，生成式 AI 也要打标识</h3>
+<p><span class="why-label">跟你有啥关系</span>：欧盟《人工智能法案》新增的两批禁令 12 月 2 日起生效，覆盖部分被禁的 AI 用途；同时，现有生成式 AI 系统也要按要求打标识。12 月是"宣布的事开始生效"的月份：同一天，Google 的 Gemini 2.5 转路由、Carbon/Argon 涨价、微软 Copilot 免基础订阅销售全都落地。我的看法：对国内开发者直接影响有限，但如果你做的产品要进欧洲市场、或者你的 agent 会替欧洲用户生成内容，标识义务这条现在就得进 checklist；更值得记的是这个月的节奏——很多 11 月宣布的变更都在 12 月 1 日这周集中生效，账单和默认项都值得逐项对一遍。<a href="https://hellogrowth.ai/en/blog/ai-news-december-2026">12 月时间线</a></p>
+<h3 id="12-qwen4-max-76-deepseek-v41-flash-23">国产开源双雄 12 月对决：Qwen4 Max 编程分 76 领跑，DeepSeek V4.1 Flash 便宜 2.3 倍</h3>
+<p><span class="why-label">跟你有啥关系</span>：第三方评测站 BenchLeader 12 月 2 日更新的对比：DeepSeek V4.1 Flash 和 Qwen3.8-Flash-Next 质量上基本打平（57.0 对 53.8，在误差范围内），但 Qwen 便宜 2.3 倍（混合价 $0.230 对 $0.525 每百万 token）；另一组对比里，Qwen4 Max 的编程类得分 76、对 DeepSeek V4 Pro 的 51，差距拉得很大，而 DeepSeek 在 agent 与工具调用、数学上反超。我的看法：选开源模型现在不是"谁更强"的问题，是"你的任务吃哪项"的问题——纯写代码、要上限，Qwen4 Max；跑量大、要便宜，DeepSeek V4.1 Flash 或者 Qwen3.8-Flash-Next；两家价格都只有闭源旗舰的零头，本地部署的成本账值得认真算一次。<a href="https://www.benchleader.com/compare/deepseek-v4-1-flash-1017-vs-qwen3-8-flash-next">对比</a> · <a href="https://www.benchleader.com/compare/deepseek-v4-pro-0424-vs-qwen4">对比</a></p>
+<h3 id="hetzner-api753b-glm-063-token">Hetzner 上线零留存推理 API：753B 的 GLM 模型，输入 €0.63 每百万 token</h3>
+<p><span class="why-label">跟你有啥关系</span>：以便宜 VPS 出名的 Hetzner 12 月 2 日上线了一个零留存推理 API：请求不留存，753B 参数的 GLM 模型输入价 €0.63 每百万 token——这个价位的大模型推理，之前基本是云大厂的游戏。我的看法：推理正在变成白菜价的基础设施，Hetzner、Cloudflare 这些"非 AI 出身"的厂商都在用低价和"不留你数据"抢市场；对个人开发者来说，跑开源大模型又多了一个便宜选项，尤其是欧洲节点合规要求严的场景，值得拿自己的任务实测一次速度和质量。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-v213341m-400k">Claude Code v2.1.334：1M 模型的自动压缩默认改到 400K 就触发</h3>
+<p>12 月 1 日发布的 Claude Code v2.1.334 改了一个很多人会踩的默认值：1M 上下文模型的自动压缩（auto-compact）从接近 967K 才触发，改成约 400K（实测约 367K）就触发；<code>-p</code> 模式和 SDK 任务也一样。好处是长会话不容易把上下文烧到极限，坏处是会话"失忆"提前了一大半——以前能扛 900K token 历史的流水线，现在 400K 不到就被压缩。同版还加了 <code>/model</code> 超过 25 个模型时的搜索框、<code>/config</code> 里的 Auto-compact window 设置项、文件夹级 REVIEW.md 支持（<code>/code-review</code> 会认上级目录的规则文件）、Windows Arm 的 <code>/desktop</code>。我的看法：这是今天最值得动手的一条更新——升级完先跑 <code>/autocompact</code> 看一眼当前值，需要完整上下文的任务就改回 1M，具体做法见今天的教程。<a href="https://aitoolranked.com/news/claude-code-autocompact-400k-default-how-to-keep-1m-context">详解</a> · <a href="https://getaidrops.com/claude/changelog/2.1.334">更新日志</a></p>
+<h3 id="astral-ty-10rust-python-openai">Astral ty 1.0：Rust 写的 Python 类型检查器，OpenAI 现在默认用它</h3>
+<p>12 月 1 日，Astral（uv、Ruff 背后的团队）发布 ty 1.0：Rust 写的 Python 类型检查器和语言服务器，正式宣布可用于生产。最有份量的背书是 OpenAI——ty 现在是 OpenAI 默认、部署最广的类型检查器，内部迁移后中位数快 24 倍、峰值内存降 73%；Astral 自己的基准里，18 个生态项目冷启动 16 个最快，比 Pyrefly 快 1.46 倍。我的看法：数字全是 Astral 自家的，独立复测还没跟上，别把 24 倍当成你自己项目的收益；但 ty 的真正价值不在跑分，在"agent 写代码-类型检查"这个循环里——检查越快，agent 自我纠错的成本越低，<code>uvx ty check</code> 零安装就能试，先跑一下自己的仓库再决定换不换。<a href="http://news.lavx.hu/article/astral-releases-ty-1-0-a-rust-based-python-type-checker-now-running-at-openai">报道</a> · <a href="https://blog.modimeet.com/blog/ty-vs-mypy-python-type-checker">迁移实测</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-agent">HN：孩子今天该学编程，还是直接学指挥 agent？</h3>
+<p>谁在讨论：HN 上的 Ask HN 帖，家长发问：10 年后很少有人再手写代码，孩子是不是该跳过手写代码、直接学指挥 agent（Codex、Claude）走设计-构建-测试全流程？核心观点：最高赞的回答说，学编程从来不是为了"会写软件"，就像学算术不是为了当数学家——它教的是逻辑、拆解问题和排错；另一派说，孩子对什么感兴趣比学什么重要，兴趣会决定一切。我的看法：这帖真正值得看的是它暴露的分歧——从业者自己都没统一答案；我的判断是：基础逻辑必须手写练出来，agent 是放大器不是替代品，不会拆解问题的人，指挥 agent 也只能指挥出糊涂代码。<a href="https://news.ycombinator.com/item?id=50734479">原帖</a></p>
+<h3 id="hnopencode-356">HN：OpenCode 被批"遥测默认开启、权限模型不兜底"，356 分</h3>
+<p>谁在讨论：一篇《OpenCode 令人恼火和担忧的地方》冲上 HN 热榜 356 分，作者逐条拆了这个开源终端 coding agent：遥测默认开启、认证流程不透明、权限模型不 fail-safe。核心观点：评论区的共识是——这些不是 UX 小毛病，是集中在开发者最信任的地方（写文件、跑 shell、联网）的结构性问题；拿它和 Claude Code（每次命令都弹权限确认）、Aider（显式 /run）、Cursor（编辑器沙箱）一比，OpenCode 的信任边界明显更松。我的看法：终端 agent 现在比拼的已经不是"谁写代码更强"，是"谁更值得把 shell 交给它"；选 agent 之前，先读一遍它的遥测和权限文档，比看 demo 重要。<a href="https://www.top10.dev/story/opencodes-rough-edges-what-a-critical-review-reveals-about-terminal-agents-2611">讨论</a></p>
+<h3 id="hnai-uber">HN：AI 对程序员，就像 Uber 对出租车司机</h3>
+<p>谁在讨论：HN 12 月 2 日的热帖，作者的论点是：AI coding agent 正在打破软件行业的"非正式牌照"——GitHub 一年推送 179 亿次，agent 开的 PR 超过 40%，软件岗位招聘比疫情前低约 18%。核心观点：评论区吵的是"这是效率革命还是去技能化"：一派说 agent 把初级工作自动化了，另一派说需求总量在涨，只是门槛变了。我的看法：数字本身比立场重要——40% 的 PR 出自 agent，这意味着"会 review agent 代码"已经是必备技能，不是加分项；招聘 -18% 那个数要结合整体市场看，别只盯着 AI 背锅。<a href="https://zeli.app/story/50735630">原帖</a></p>
+<h3 id="claude-5-231gpt-30-08">实测：Claude 的 5 分钟缓存税占编码账单 23.1%，GPT 的 30 分钟缓存只占 0.8%</h3>
+<p>谁在讨论：Requesty 的实测在 HN 上被反复引用：同样是中间停 5~30 分钟再回来继续，Claude 的 5 分钟缓存窗口让缓存成本占到账单的 15.2%~23.1%，而 GPT 的 30 分钟缓存窗口只占 0.8%。核心观点：缓存窗口不是账单脚注，是产品设计的一部分——会话里停顿越长，Claude 的缓存失效越贵；长会话、边想边改的工作流，用 Claude 比用 GPT 贵出一截是结构性的。我的看法：这条直接关系到钱包：如果你习惯开着 Claude Code、隔几分钟改一句需求，账单里有两成是"等你的时间"；要么保持连续输入、要么把长间隔的任务切到 GPT 那边，实测一次自己的账单结构就知道。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p>
+<h3 id="agentsmd-70-140">AGENTS.md 文件一年涨了 70 倍，全网已有 140 万份</h3>
+<p>谁在讨论：HN 12 月 2 日的日报里提到，AGENTS.md 文件数量一年内涨了 70 倍，达到 140 万份。核心观点：这文件本来是给 agent 的"仓库说明书"——项目怎么构建、测试怎么跑、代码风格是什么；一年 70 倍说明一件事：大家不再把 agent 当聊天框，而是当成要"入职"的同事，先写员工手册再开工。我的看法：这个数字比任何模型发布都更能说明 agent 的普及程度——基础设施先行，模型随后；你的仓库如果还没有 AGENTS.md，今天花 10 分钟写一份，agent 第一次干活的质量会明显不一样。<a href="https://thecontext.dev/en/topics/developer-tools/">复盘</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="ask-youtube">Ask YouTube 进直播：晚进直播间的人，不用再从头看</h3>
+<p>是什么：YouTube 11 月 30 日把 Ask YouTube 扩展到了部分直播：点分享按钮旁边的 Gemini 星标，就能问"刚才发生了什么"、追问某个话题，不用暂停直播。解决什么问题：晚进直播间的人以前只能拖进度条补看，现在直接问 AI 就能补上上下文。免费额度：YouTube 自带功能，不用额外付费；但只在部分直播上可用，官方没公布哪些直播有、什么时候扩到全部，没有就是没有，开关和订阅都打不开。适合谁：常看技术直播、发布会直播的人；提醒一句：答案只基于已经播过的内容，没播的它答不了，重要信息还是自己核对一下。<a href="https://www.gadgets360.com/ai/news/youtube-ask-youtube-ai-feature-expanded-to-live-streams-12401994">报道</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="8-chatgpt-work-codex">今天早上 8 点：ChatGPT Work 与 Codex 额度全球重置，见底的人满血了</h3>
+<p>一句话：OpenAI 12 月 2 日美西下午 4 点（北京时间今天早上 8 点）给所有付费档的 ChatGPT Work 和 Codex 额度做了一次全球重置，常规 5 小时/每周刷新之外的额外一次。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用领，重置自动生效；去设置里看一眼额度是不是满了，满了就把之前攒着的重活——大仓库重构、批量跑 GPT-6.2 Astra 的任务——趁现在跑了。<a href="https://thewincentral.com/openai-chatgpt-codex-global-reset-december-2/">报道</a></li>
+<li><strong>有效期</strong>：重置已生效（截至撰写时）；提醒一句：这是一次性的，12 月起 ChatGPT 和 Codex 共用一个 token 额度池，额度到底多大 OpenAI 至今没公布，别一次全烧光</li>
+<li><strong>适合谁</strong>：Plus、Pro、Business、Enterprise 付费用户；之前额度见底、憋着重活没干的人</li>
+</ul>
+<h3 id="devinswe-21-12-8-cli">Devin：SWE-2.1 免费到 12 月 8 日，桌面版和 CLI 都能用</h3>
+<p>一句话：Cognition 的 SWE-2.1 模型在 Devin Desktop 和 CLI 里免费，Devin Pro、Max、Teams 用户都能用。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 Devin Desktop 或 CLI，直接选 SWE-2.1 模型用，不用领券。详情见<a href="https://whichaicoder.com/shipped/">更新汇总</a></li>
+<li><strong>有效期</strong>：截至 2026 年 12 月 8 日（截至撰写时），之后 $0.50/$2.50 每百万 token；提醒一句：免费的是 SWE-2.1 这一档，Ultrafast 版（$5/$25）不包含</li>
+<li><strong>适合谁</strong>：想白嫖一个能写代码的 agent 跑几天活的人；12 月 4 日到期的 SWE-2 Flash 那波错过了的人，这波是新的</li>
+</ul>
+<h3 id="chatgpt-probusiness-100500-api-credits-7">ChatGPT Pro/Business：每月 $100~$500 API credits 别忘领，订阅满 7 天就能拿</h3>
+<p>一句话：OpenAI 给付费档送的 API credits：Pro 每月 $100、$200 或 $500（看 Pro 档位），Business 每席位 $20~$100、每工作区每月池子最高 $500——不少人交着钱却从来没领过。</p>
+<ul>
+<li><strong>怎么薅</strong>：订阅满 7 天后，ChatGPT → 设置 → Billing → API credits，关联你的 API 账号；Business 由 Owner 在组织设置里领。详情见<a href="https://watershowdigital.com/free-ai-api-credits">免费额度清单</a></li>
+<li><strong>有效期</strong>：每月发一次，当月不用就过期，不累计（截至撰写时）</li>
+<li><strong>适合谁</strong>：已经在交 ChatGPT Pro 或 Business 月费的人；提醒一句：Plus、Go、Free 不在范围内，第一次发的额度按比例折算</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="elementalsoulsclaude-bughunter-claude-code-85">elementalsouls/Claude-BugHunter：给 Claude Code 装了 85 个挖洞技能</h3>
+<p>一句话介绍。解决什么问题：一个 Claude Code 技能包，专门做授权漏洞挖掘和红队工作：85 个技能按目标自动加载，16 个斜杠命令，681 个已披露漏洞报告模式、覆盖 24 类核心漏洞，外加企业身份与基础设施攻击矩阵。⭐ 约 31,700（截至撰写时），12 月 2 日单日涨约 1,590。适合：做安全测试、想让 Claude Code 系统性地挖漏洞的人；提醒一句：只用于授权测试，技能包本身不管你的测试有没有授权，别拿去扫别人的系统。<a href="https://github.com/elementalsouls/Claude-BugHunter">项目地址</a></p>
+<h3 id="pingdotggt3code-coding-agent">pingdotgg/t3code：一个面板管你机器上所有 coding agent</h3>
+<p>一句话介绍。解决什么问题：T3 团队出的开源控制面板，把你机器上装着的 coding agent——Claude Code、Codex、Cursor、Grok Build、OpenCode、Antigravity、fx——全接到一个界面，从手机 App、网页或桌面端统一指挥，用你自己的订阅。⭐ 约 86,000（截至撰写时），12 月 1 日单日涨约 1,150。适合：同时用好几个 agent、切来切去切烦了的人；提醒一句：它只是个控制面，模型账单还是各家自己算，别指望它帮你省订阅钱。<a href="https://github.com/pingdotgg/t3code">项目地址</a></p>
+<h3 id="obrasuperpowers-agent-330k-star">obra/superpowers：给 agent 的多步任务加检查点，330K star 的方法论</h3>
+<p>一句话介绍。解决什么问题：一套 agent 技能与软件开发方法论：把多步编码任务拆成需求、规划、实现、测试、评审，每步都有能检查的检查点，agent 不再一口气写完才让你看。⭐ 约 330,600（截至撰写时），12 月 2 日单日涨约 1,020。适合：已经被 agent"一口气写完一堆错代码"坑过的人；提醒一句：它是我自己也在用的那套方法论的出处之一——先 brainstorm、拆小任务、强制 TDD 和 code review，流程重但返工少。<a href="https://github.com/obra/superpowers">项目地址</a></p>
+<h3 id="hkudscli-anything-agent">HKUDS/CLI-Anything：让所有软件都对 agent 原生</h3>
+<p>一句话介绍。解决什么问题：港大团队的项目，目标是"让所有软件对 agent 原生"：给命令行工具套一层 agent 能直接用的接口，agent 不用再猜命令格式、解析乱七八糟的输出。⭐ 约 69,400（截至撰写时），12 月 2 日单日涨约 620。适合：想把自家 CLI 工具、内部脚本交给 agent 调用的开发者；提醒一句：还在早期，别指望它现在就覆盖你手头所有工具，先从一两个高频命令试起。<a href="https://github.com/HKUDS/CLI-Anything">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="googlecellgemma-e4bgoogle-8b">google/cellgemma-e4b：Google 的细胞响应预测小模型，8B、笔记本能跑</h3>
+<p>是什么：Google 12 月 1 日前后更新的 CellGemma（4B 档 cellgemma-e4b）：把细胞响应预测打包进一个 8B 左右的模型，Apache 2.0 开源，笔记本上用 Ollama 或 LM Studio 就能跑。能干嘛：本地跑或 API 调，输入图片、截图、文档，回答相关问题——生物医药背景的问答和读图场景。数据：约 1,544 次下载（截至撰写时），本周 HF 热榜前列。适合谁：做生物信息、医药相关开发，想在本地跑个专业小模型的人；提醒一句：这是专业领域模型，别拿它当通用聊天模型比效果。<a href="https://huggingface.co/google/cellgemma-e4b">模型地址</a></p>
+<h3 id="amazon-fmrergohf-626gb">Amazon-FMR/Ergo：HF 本周热榜第一，但 626GB 权重先劝退本地党</h3>
+<p>是什么：亚马逊 Ergo 的权重 12 月 1 日上了 Hugging Face（Amazon-FMR/Ergo），本周 HF 热榜第一，约 919 次下载、987 个赞（截至撰写时）。能干嘛：本地跑要 4 块 GB300 起步（MXFP4 最小也要 626GB 权重），对个人用户基本不现实；现实的路是 Bedrock API，$1/$3 每百万 token，或者 Kiro、Claude Code 里直接调。适合谁：有算力集群、想微调或私有化部署 Ergo 的团队；提醒一句：别为了"免费下载"四个字去下 626GB——先在 Bedrock 上跑几个真实任务，确认效果再谈部署。<a href="https://huggingface.co/Amazon-FMR/Ergo">模型地址</a></p>
+<h2 id="stablyaiorca-agent-worktree">🛠️ 值得一试的工具：stablyai/orca——同时开几个 agent 干同一活儿，放在不同 worktree 里比结果</h2>
+<p>是什么：Stability AI 的开源桌面应用：把终端 coding agent（Claude Code、Codex、Grok、Agy 等）放进独立的 Git worktree 里并行跑，同一个任务让几个 agent 各做一份，你逐个看 diff、挑最好的合进来；桌面、手机、远程运行时都有。解决什么痛点：以前想对比几个 agent 的方案，要手动开一堆终端、建一堆目录，还容易互相污染工作区；Orca 把"分 worktree、并行跑、对比结果"做成了一个界面。免费额度：开源免费，用你自己的各家订阅跑，没有额外模型费。</p>
+<p><strong>verdict：</strong> 值得试——12 月 1 日单日涨 2,150 star、全站第一，约 149,100 star（截至撰写时），势头不是虚的；多 agent 并行对比这个场景是真实痛点，worktree 隔离也确实解决了污染问题。先拿一个小重构任务试一次，看看并行结果的对比值不值你多花的那份 token。<a href="https://github.com/stablyai/orca">项目地址</a></p>
+<h2 id="3-claude-code-1m-1m">🎓 3 分钟小教程：拿回 Claude Code 的 1M 上下文，把自动压缩改回 1M</h2>
+<p><strong>前置条件</strong>：Claude Code v2.1.334 或更新版，用的模型是 1M 上下文版本（Fable、Sonnet 5 及之后、Haiku 5.5、Opus 4.7 及之后）</p>
+<ol>
+<li>先看当前值：在 Claude Code 里跑 <code>/autocompact</code>（不带参数），或打开 <code>/config</code> 看新增的 Auto-compact window 一行——升级到 2.1.334 后，默认应该是 400K 左右</li>
+<li>当前模型改回 1M：跑 <code>/autocompact 1M</code>，这次压缩会回到约 967K 才触发</li>
+<li>只改一次启动：启动时加 <code>claude --autocompact 1m</code></li>
+<li>脚本和云端任务：设环境变量 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000</code></li>
+</ol>
+<p><strong>预期效果</strong>：长会话、长流水线重新扛得住 900K token 的历史，不会聊到一半突然"失忆"；但提醒一句：400K 默认值是 Anthropic 故意设的——压缩越晚，单次推理越贵、越慢，1M 适合"我要它记住一切"的长任务，日常短任务留在 400K 更划算。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-02-daily.html">AI 码力日报 · 2026年12月2日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-02-daily.html">AI 码力日报 · 2026年12月2日</a></li>
+<li><a href="../posts/2026-12-01-daily.html">AI 码力日报 · 2026年12月1日</a></li>
+<li><a href="../posts/2026-11-30-daily.html">AI 码力日报 · 2026年11月30日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
