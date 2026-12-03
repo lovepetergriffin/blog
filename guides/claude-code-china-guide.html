@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解 - 互联网指南</title>
+<meta name="description" content="Claude Code 国内使用全攻略：官方订阅、API 中转、国产模型三条路怎么选，安装与两个环境变量配置，国产 GLM、DeepSeek 接入方法，网络与支付避坑，以及高频命令速览。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/claude-code-china-guide.html">
+<meta property="og:title" content="Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解 - 互联网指南"><meta property="og:description" content="Claude Code 国内使用全攻略：官方订阅、API 中转、国产模型三条路怎么选，安装与两个环境变量配置，国产 GLM、DeepSeek 接入方法，网络与支付避坑，以及高频命令速览。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 上手教程</div>
+    <h1>Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解</h1>
+    <div class="meta"><time>发布于 2026-12-03</time><span class="difficulty">进阶</span><a class="tag" href="/guides/">Claude Code</a><a class="tag" href="/guides/">国内使用</a><a class="tag" href="/guides/">国产模型</a><a class="tag" href="/guides/">安装配置</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>国内用 Claude Code 一共三条路——官方订阅、API 中转、换国产模型——三条路不冲突，同一台机器上随时可以切换，区别只是你要准备什么、每月花多少钱、以及能接受多大的能力折损。</strong> 最省事的是 API 中转，改两个环境变量、十来分钟就能跑通；最省心的是国产模型，国内直连、不用折腾网络和海外支付，但模型不是 Claude 本尊，能力有差距。</p>
+<p>跟你有啥关系：Claude Code 是目前终端 AI 编程的标杆，但 Anthropic 不支持中国大陆地区，官网订阅、安装、登录、付费每一步都可能在国内卡住。网上教程要么只讲其中一步，要么拿着半年前的旧信息（比如早就停了的免费额度）当现状。这篇把三条路一次讲透，每一步都给了验证方法，出问题能定位到具体哪一环。</p>
+<h2 id="claude-code">国内用 Claude Code 有哪几条路，哪条适合你</h2>
+<p>先看全景，再决定走哪条：</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>要准备什么</th>
+<th>月成本量级</th>
+<th>卡在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方订阅</td>
+<td>海外信用卡 + 稳定网络</td>
+<td>Pro $20 / Max $100 / $200</td>
+<td>风控严，机房 IP 容易触发限制</td>
+</tr>
+<tr>
+<td>API 中转</td>
+<td>一个 Key，改两个环境变量</td>
+<td>按用量或包月</td>
+<td>多一层中转方，要自己甄别</td>
+</tr>
+<tr>
+<td>换国产模型</td>
+<td>对应厂商的 API Key</td>
+<td>通常更低</td>
+<td>Claude Code 是按 Claude 调优的，换模型有能力差异</td>
+</tr>
+</tbody>
+</table>
+<p>怎么选：<strong>只想赶紧跑起来、不想碰网络问题</strong> → API 中转，就是下面重点讲的那条路；<strong>预算敏感、能接受能力差异</strong> → 换国产模型，CLI 还是 Claude Code，只换模型层；<strong>人在海外或已有稳定海外环境、想用原汁原味的 Claude</strong> → 官方订阅，但要把防封号那套做全（见文末相关指南）。</p>
+<p>三条路共用同一套安装，装一次就行，切换只是改几个环境变量。</p>
+<h2 id="claude-code_1">Claude Code 怎么安装</h2>
+<p>只需要两步，Node.js 18 以上就能装：</p>
+<p><strong>第一步：确认 Node.js 版本。</strong></p>
+<pre><code class="language-bash">node -v
+</code></pre>
+<p>没有或者版本太低：macOS 用 <code>brew install node</code>；Ubuntu / WSL 用 NodeSource 装 20.x；Windows 建议先装 WSL2 再按 Ubuntu 走，原生 Windows 也能跑，但后面遇到路径和编码问题会比 WSL 多。</p>
+<p><strong>第二步：全局安装。</strong></p>
+<pre><code class="language-bash">npm install -g @anthropic-ai/claude-code
+claude --version
+</code></pre>
+<p>国内装 npm 包慢的话，先换淘宝镜像再装：</p>
+<pre><code class="language-bash">npm config set registry https://registry.npmmirror.com
+</code></pre>
+<p>装完 <code>claude --version</code> 能打出版本号，安装这一步就算过了。后面跑不起来，问题基本都在配置和网络，不在安装本身。</p>
+<h2 id="_1">官方订阅这条路怎么走</h2>
+<p>官方订阅是最正统的用法，但对国内用户门槛最高，三个条件缺一不可：</p>
+<p><strong>第一，网络。</strong> Claude Code 要直连 Anthropic 的服务，国内直连不通，需要一条稳定的网络。注意是「稳定」不是「快」——频繁跳国家的 IP、机房 IP 段，都是风控重点关注的对象。10 月那波封号潮里，反复出现的组合信号就是数据中心 IP + 一国发行的卡配另一国的登录 IP。选定一个 IP 之后就别换了，长期固定用同一个。</p>
+<p><strong>第二，支付。</strong> Pro $20/月、Max $100 或 $200/月，需要海外信用卡。卡、手机号、登录 IP 的国家最好一致，至少不要出现明显的国家跳变。刚开始别急着按年付，先按月跑几个月，账号稳定了再说——封号后退款政策通常不覆盖违规封号，年费追回很麻烦。</p>
+<p><strong>第三，账号本身。</strong> Anthropic 要求本人实际位于支持地区、年满 18 岁、用真实准确的信息。如果你确实不在支持地区，官方订阅这条路从根上就是违规的，封号风险不在「会不会」，而在「什么时候」。这种情况下更理性的选择是后面两条路，而不是找更贵的绕过方法。</p>
+<p>官方订阅的完整风控细节，我在另一篇里写透了，见文末《Claude 防封号完全指南》。</p>
+<h2 id="api">API 中转怎么配：两个环境变量</h2>
+<p>这是国内最常用的路。Claude Code 只认两个变量：请求发去哪（<code>ANTHROPIC_BASE_URL</code>）、用什么身份（<code>ANTHROPIC_AUTH_TOKEN</code>）。</p>
+<p>临时生效（只在当前终端窗口）：</p>
+<pre><code class="language-bash">export ANTHROPIC_BASE_URL=&quot;你的端点地址&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;你的 API Key&quot;
+</code></pre>
+<p>Windows PowerShell：</p>
+<pre><code class="language-powershell">$env:ANTHROPIC_BASE_URL = &quot;你的端点地址&quot;
+$env:ANTHROPIC_AUTH_TOKEN = &quot;你的 API Key&quot;
+</code></pre>
+<p>永久生效，写进 shell 配置文件（bash 是 <code>~/.bashrc</code>，zsh 是 <code>~/.zshrc</code>）：</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<pre><code class="language-bash">echo 'export ANTHROPIC_BASE_URL=&quot;你的端点地址&quot;' &gt;&gt; ~/.zshrc
+echo 'export ANTHROPIC_AUTH_TOKEN=&quot;你的 API Key&quot;' &gt;&gt; ~/.zshrc
+source ~/.zshrc
+</code></pre>
+<p>两个可选变量，能省流量和 token：</p>
+<pre><code class="language-bash"># 关掉非必要遥测流量
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=&quot;1&quot;
+</code></pre>
+<p><strong>最常见的配错，没有之一：<code>ANTHROPIC_BASE_URL</code> 只写到域名，不要带 <code>/v1</code>。</strong> Claude Code 会自己补 <code>/v1/messages</code>，你多写一层就变成 <code>/v1/v1/messages</code>，请求直接被拒。</p>
+<p>中转方怎么挑，我不点名推荐任何一家——延迟、并发、可用性只有真跑业务才知道，付款前任何人给的数字你都验不了。但付款前有两条自查命令是通用的，任何一家都能跑：</p>
+<p><strong>第一条：模型清单免 Key 可查吗？</strong> 有些中转把 <code>/v1/models</code> 放在鉴权前面，不用 Key 就能返回模型列表。你可以先确认它到底支持哪些模型、模型 ID 是不是你想要的，再决定付不付钱。返回 401 也正常，只说明这一项要 Key 才能查。</p>
+<p><strong>第二条：Key 认不认？</strong> 拿一条最小的 <code>/v1/messages</code> 请求试一下，返回 200 且有正常内容，Key 就是活的；返回 401 是 Key 不对，返回 429 是被限流，返回 404 大概率是 Base URL 写错了（先检查是不是多了 <code>/v1</code>）。</p>
+<p>这两条自查的意义是：<strong>付款前能验的先验，别只信官网文案。</strong></p>
+<h2 id="claude-code_2">国产模型怎么接进 Claude Code</h2>
+<p>这条路的本质是：CLI 还是 Claude Code，只把模型层换成国产模型。配置方法和中转完全一样，也是两个环境变量，区别是 Base URL 和 Key 来自国产厂商的官方开放平台——比如智谱开放平台（GLM 系列）、DeepSeek 开放平台。只走官方渠道拿 Key，别用来源不明的所谓「免费 Key」。</p>
+<pre><code class="language-bash">export ANTHROPIC_BASE_URL=&quot;https://open.bigmodel.cn/api/anthropic&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;你的智谱 API Key&quot;
+</code></pre>
+<p>上面是 GLM 的 Anthropic 兼容端点写法，各家端点地址以官方文档为准。DeepSeek 同理，用它官方开放平台的 Key 和兼容端点。</p>
+<p>有三点要先想清楚：</p>
+<p><strong>第一，能力有差异。</strong> Claude Code 是按 Claude 调优的，工具调用、长上下文、多步任务的编排都是照着 Claude 的脾气写的。换成 GLM 或 DeepSeek，日常改代码、写测试、修 bug 大多能胜任，但复杂重构和长链路任务的成功率会打折扣。这不是模型「好不好」的问题，是适配程度的问题。</p>
+<p><strong>第二，成本确实低。</strong> 国产 API 按量计费，日常用量一个月几十块人民币是常见水平，比 Pro $20/月便宜，而且不用海外支付、不用折腾网络。对预算敏感、或者只是想先体验终端 AI 编程的人来说，这是性价比最高的一条路。</p>
+<p><strong>第三，切换成本为零。</strong> 三条路共用同一套安装和配置方法，今天用 GLM 跑通，明天换回官方订阅或中转，就是改两个环境变量的事。先拿国产模型把流程跑熟，再决定要不要升级，是很稳妥的顺序。</p>
+<h2 id="_2">网络不通怎么排查</h2>
+<p>按这个顺序查，基本能定位到哪一环：</p>
+<ol>
+<li><strong>先确认安装本身没问题</strong>：<code>claude --version</code> 能打出版本号。</li>
+<li><strong>再确认环境变量生效</strong>：<code>echo $ANTHROPIC_BASE_URL</code> 看看是不是你填的地址，有没有多写 <code>/v1</code>。</li>
+<li><strong>再确认网络通不通</strong>：<code>curl -I 你的端点地址</code>，看能不能连上。连不上先检查代理设置，Claude Code 走系统代理，终端代理没配好是常见原因。</li>
+<li><strong>最后看报错码</strong>：401 是 Key 不对，429 是被限流，404 先查 Base URL，超时先查网络。</li>
+</ol>
+<p>还有一个背景值得知道：2026 年 3 月到 7 月，Claude Code 曾内置过一套隐蔽的地区检测机制——当用户通过环境变量改用非官方代理时，系统会检查本机时区是不是 Asia/Shanghai 或 Asia/Urumqi，并比对代理域名是否属于中国 AI 实验室或转售商清单。Anthropic 工程师后来在 X 上承认这是防范未授权转售商和模型蒸馏的实验措施，并称已在 7 月 2 日的 2.1.197 版完全回滚。这件事说明一点：走非官方渠道时，时区、代理域名这些信号都可能被综合判断。把本机时区改成目标地区的时区、或者用奇怪的代理域名，都不是好主意。</p>
+<h2 id="_3">高频命令速览：先会这几个就能干活</h2>
+<p>命令手册我写在另外两篇里（自定义命令全解析、高效工作流），这里只列刚上手最常用的几个，知道它们存在就行：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>干嘛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>看所有可用命令</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>清空对话，换新任务（CLAUDE.md 还在）</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>压缩上下文，省 token，长会话必备</td>
+</tr>
+<tr>
+<td><code>/model</code></td>
+<td>切换模型</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>看会话与认证状态</td>
+</tr>
+<tr>
+<td><code>/config</code></td>
+<td>看当前配置</td>
+</tr>
+<tr>
+<td><code>/review</code></td>
+<td>让它审查当前改动</td>
+</tr>
+<tr>
+<td><code>/exit</code> 或 <code>/quit</code></td>
+<td>退出 Claude Code</td>
+</tr>
+</tbody>
+</table>
+<p>工作流上记住一条：<strong>一个任务开一个会话，任务换了就 <code>/clear</code>，别把十几个不相干的任务塞进同一个长对话。</strong> 上下文越长，模型越容易跑偏，token 烧得也越快。长会话中途用 <code>/compact</code> 压一次，能省不少钱。</p>
+<p>CLAUDE.md 是另一个值得第一天就建的东西：在项目根目录放一个 CLAUDE.md，写清项目规范（用什么语言、测试怎么跑、代码风格），Claude Code 每次会话都会先读它。怎么写、写多细，见文末《Claude Code 记忆管理》。</p>
+<h2 id="_4">哪些坑最容易踩</h2>
+<ul>
+<li><strong>Base URL 多写 <code>/v1</code></strong>：上面讲过，最常见的配错，没有之一。</li>
+<li><strong>用来源不明的「免费 Key」和第三方安装包</strong>：打着「防封号」「免费额度」旗号让你装来路不明的软件，目的要么是偷凭证，要么是收智商税。只用官方客户端和官方 API 渠道。</li>
+<li><strong>账号、IP、支付三国跳变</strong>：一国发行的卡配另一国的 IP、再加一个跳来跳去的节点，是封号潮里反复出现的组合信号。</li>
+<li><strong>把全部希望押在一条路上</strong>：支持多模型的工具可以在一个账号出问题时马上切到别的模型接着干活。代码一律走 Git，别让唯一副本只活在某个对话里。</li>
+</ul>
+<h2 id="_5">一句话总结</h2>
+<p>国内用 Claude Code 没有「一键搞定」的魔法，选路比折腾细节重要：想最快跑起来就走 API 中转，想最省钱就换国产模型，想原汁原味就走官方订阅但把风控做全。三条路装一次、随时切换，先跑通、再优化，别在第一步就追求完美配置。</p>
+<h2 id="_6">相关指南</h2>
+<ul>
+<li><a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南：12 款主流工具横评</a></li>
+<li><a href="/guides/claude-anti-ban-guide.html">Claude 防封号完全指南：2026 年最新封号原因、预防方法与申诉流程</a></li>
+<li><a href="/guides/claude-unban-guide.html">Claude 账号被封了怎么办：申诉解封与防再封全流程</a></li>
+<li><a href="/guides/claude-code-slash-commands.html">Claude Code 自定义命令：Slash Commands 全解析</a></li>
+<li><a href="/guides/claude-code-workflow.html">Claude Code 高效工作流：从安装到第一个 PR</a></li>
+<li><a href="/guides/claude-code-memory.html">Claude Code 记忆管理：CLAUDE.md 怎么写，AI 才能记住你的项目规范</a></li>
+<li><a href="/guides/claude-code-mcp.html">Claude Code + MCP：接数据库、接 API，让 Claude 能动手干活</a></li>
+<li><a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程：一年几十块的 AI 编程方案</a></li>
+</ul>
+<p>信息口径截至 2026-12-03，订阅价格与端点地址以 Anthropic 及各模型厂商官方页面为准，个案结果因人而异。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/claude-unban-guide.html">Claude 账号被封了怎么办：申诉解封与防再封全流程</a></li><li><a href="/guides/qwen-kimi-cli-guide.html">国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程</a></li><li><a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程：一年几十块的 AI 编程方案，从配置到省钱一次讲透</a></li><li><a href="/guides/gpt-61-terra-guide.html">GPT-6.1 Terra 实战指南：中端模型怎么用最划算，什么时候该升级 Sol</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

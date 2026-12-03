@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程 - 互联网指南</title>
+<meta name="description" content="国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 安装、登录、免费额度与价格全对比，Qwen OAuth 免费额度已停的最新变化，Kimi 会员 Plus 起可用，以及两款到底选哪个。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/qwen-kimi-cli-guide.html">
+<meta property="og:title" content="国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程 - 互联网指南"><meta property="og:description" content="国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 安装、登录、免费额度与价格全对比，Qwen OAuth 免费额度已停的最新变化，Kimi 会员 Plus 起可用，以及两款到底选哪个。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 上手教程</div>
+    <h1>国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程</h1>
+    <div class="meta"><time>发布于 2026-12-03</time><span class="difficulty">进阶</span><a class="tag" href="/guides/">Qwen Code</a><a class="tag" href="/guides/">Kimi Code</a><a class="tag" href="/guides/">终端编程</a><a class="tag" href="/guides/">国产模型</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>Qwen Code 和 Kimi Code 都已经成熟到可以日常使用，但收费方式完全不同——Qwen Code 本身开源免费，模型额度要单独买；Kimi Code 是 Kimi 会员的一部分，Plus 档及以上才能用。</strong> 如果只能选一个，想要多模型切换和固定月费选 Qwen Code，已经是 Kimi 会员选 Kimi Code。还有一个必须先知道的变化：网上流传的「Qwen Code 登录即送每天 2000 次免费额度」已经过时，官方的 Qwen OAuth 免费服务在 2026 年 4 月 15 日就停止了，照着旧教程走会在登录那一步直接卡住。</p>
+<p>跟你有啥关系：Claude Code 要海外网络和海外支付，Cursor 一个月 20 美元，对国内开发者来说，这两款国产终端助手是门槛最低的替代品——国内直连、人民币支付、中文支持都是原生。但两款工具在 2026 年都经历了大改：Qwen Code 的免费政策半年内从下调到取消，Kimi Code 从 Python 重写成 TypeScript、会员档位也刚更名。旧教程里的很多信息已经失效，这篇按 2026 年 12 月的最新情况重写。</p>
+<h2 id="qwen-code-kimi-code">Qwen Code 和 Kimi Code 是什么关系</h2>
+<p>先说清楚这两款工具的来头，免得被各种「平替」说法绕晕：</p>
+<p><strong>Qwen Code</strong> 是阿里通义千问团队在 GitHub 开源的终端 AI 编程助手，Apache 2.0 协议，fork 自 Google 的 Gemini CLI，再针对自家的 Qwen3-Coder 模型做了深度适配。它最大的特点是开放：工具本身免费开源，还能接第三方模型、接本地模型（Ollama、vLLM），不想被任何一家厂商锁死的人会喜欢它。</p>
+<p><strong>Kimi Code CLI</strong> 是月之暗面（Kimi）的原厂配套终端助手，基于 Kimi 最新的旗舰模型。它在 2026 年 5 月发布了全新的 0.1.0 版本，底层从 Python 完整重写为 TypeScript / Node.js，安装方式也从 <code>uv tool install</code> 改为一行脚本或 npm；7 月上线了速度约为普通版 5 到 6 倍的高速版；9 月 17 日又正式发布了 Kimi Code Desktop 桌面端。</p>
+<p>一句话区分：<strong>Qwen Code 是「开源工具 + 自选模型」，Kimi Code 是「原厂服务 + 会员权益」。</strong> 前者自由度高、要自己配，后者开箱即用、但得持续付会员费。</p>
+<h2 id="qwen-code">Qwen Code 怎么安装</h2>
+<p>Qwen Code 的安装很简单，Node.js 22 以上，一条命令：</p>
+<pre><code class="language-bash">npm install -g @qwen-code/qwen-code@latest
+</code></pre>
+<p>官方也提供不依赖 npm 的一键安装脚本：</p>
+<pre><code class="language-bash">bash -c &quot;$(curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen.sh)&quot;
+</code></pre>
+<p>装完之后进交互界面，认证方式决定了你走哪条付费路线：</p>
+<p><strong>第一种：阿里云百炼 Coding Plan（最省心）。</strong> 在阿里云百炼控制台开通 Coding Plan，拿到 API Key 后填入配置。Pro 高级套餐每月约 200 元，限额为每 5 小时 6000 次、每周 45000 次、每月 90000 次请求，支持千问、Kimi、GLM、MiniMax 等多家模型的指定版本。它的好处是多模型打包价——一个套餐里能切换不同厂商的模型，不用每个都单独买。</p>
+<p><strong>第二种：自带 API Key 按量付费。</strong> 在 <code>~/.qwen/settings.json</code> 里配你自己的 Key，可以是百炼的 DashScope Key，也可以是 OpenRouter、Fireworks 等第三方平台的 Key。用多少付多少，适合用量不大或者想精确控制成本的人。</p>
+<p><strong>第三种：本地模型，完全免费。</strong> Qwen Code 支持 Ollama 和 vLLM，跑开源权重的 Qwen 模型，不用账号、不用联网计费，唯一的成本是你自己的显卡和电费。适合对隐私敏感、或者就是想零成本跑起来的场景。</p>
+<p><strong>已经停掉的第四种：Qwen OAuth 免费登录。</strong> 早期最大的卖点是 Qwen OAuth 登录即用，免费额度先从每天 1000 次下调到 100 次，2026 年 4 月 15 日正式停止。现在再进到交互界面敲 <code>/auth</code> 选 Qwen OAuth，是走不通的。看到任何还在讲「每天 2000 次免费」的教程，直接判定为过期内容。</p>
+<p>截至撰写时，实测安装到的 Qwen Code 版本是 0.24.7，工具本身迭代很快，安装后以官方文档为准。</p>
+<h2 id="kimi-code">Kimi Code 怎么安装</h2>
+<p>Kimi Code CLI 的安装同样一行命令，需要 Node.js 22.19.0 以上：</p>
+<pre><code class="language-bash">npm install -g @kimi-code/kimi-code
+</code></pre>
+<p>官方也提供一行安装脚本。Windows 用户需要先装 Git for Windows。装完进交互界面敲 <code>/login</code>，两种登录方式：用 Kimi 会员账号登录，或者填 API Key。</p>
+<p>注意：Kimi Code CLI 和老版的 kimi-cli 不是同一个东西。老版是 Python 写的，新版是 2026 年 5 月重写后的 TypeScript 版本，旧版用户可以通过迁移命令把配置和会话搬到新版。如果你搜到的教程还在讲 <code>uv tool install</code>，那是老版的内容，别照着走。</p>
+<p>截至撰写时，实测安装到的 Kimi Code 版本是 2.1.1。</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="qwen-code_1">Qwen Code 免费额度还在吗</h2>
+<p>直接回答：<strong>官方免费额度已经没有了。</strong> 这是 Qwen Code 半年内最大的变化，值得单独讲清楚，免得你照着旧教程白折腾：</p>
+<ul>
+<li>最早：Qwen OAuth 登录，每天 2000 次免费请求（也有说法是 1000 次，不同渠道口径略有出入）。</li>
+<li>2026 年 4 月 13 日：免费额度先从每天 1000 次下调到 100 次。</li>
+<li>2026 年 4 月 15 日：免费层正式停止，以官方文档为准。</li>
+</ul>
+<p>现在的免费路径只剩本地模型：用 Ollama 或 vLLM 跑开源权重的 Qwen 模型，完全免费。托管服务（百炼 Coding Plan 或按量 API）都要付费。这也是为什么我说 Qwen Code 现在是「工具免费、额度另买」——工具本身一分钱不要，模型用量是要花钱的。</p>
+<h2 id="kimi-code_1">Kimi Code 怎么付费：会员档位是关键</h2>
+<p>Kimi Code 没有独立售价，它随 Kimi 会员订阅提供，与会员共享同一个月度额度池。国内新会员套餐是 Go、Plus、Pro、Max、Ultra，连续包月价格（截至撰写时，以会员购买页为准）：</p>
+<table>
+<thead>
+<tr>
+<th>套餐</th>
+<th>连续包月</th>
+<th>Kimi Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go</td>
+<td>¥49/月</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>Plus</td>
+<td>¥99/月</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>¥199/月</td>
+<td>支持，K3 1M 上下文 + 高速版</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>¥699/月</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>¥1,399/月</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<p>关键分界线有三条：<strong>Go 不含 Kimi Code；Plus 起可用；Pro 起解锁 K3 的 1M 上下文和高速版。</strong> 旧套餐（Andante 及以上）仍可使用 Kimi Code，保留滚动 5 小时限额和周限额；新套餐取消了周限额，只保留滚动 5 小时的频率窗口。</p>
+<p>有三个计费细节容易踩坑：</p>
+<p><strong>第一，所有会员功能共享一个额度池。</strong> Kimi Code、深度研究、PPT、Kimi Work、Kimi Claw 这些功能按实际 token 消耗从同一个月度池子里扣。某个功能把额度用完，会影响其他功能的使用。Kimi Code 另有滚动 5 小时限额，只作用于 Kimi Code 本身。</p>
+<p><strong>第二，月额度用尽会冻结。</strong> 月度共享额度用尽时 Kimi Code 会冻结，需要等待重置或升级；开启加油包后会自动按量扣费，建议同时设置每月消费上限，免得账单失控。</p>
+<p><strong>第三，海外美元价是另一套。</strong> 海外版 Kimi 会员 Plus $19/月起，数字和国内人民币价不一样，别拿美元价去套国内套餐。国内用户以 kimi.com 会员购买页为准。</p>
+<h2 id="_1">两款实际用起来差在哪</h2>
+<p>安装和价格讲完，说说实际体验的差异：</p>
+<p><strong>模型与上下文。</strong> Qwen Code 默认走 Qwen3-Coder 系列，Coding Plan 里还能切换 Kimi、GLM、MiniMax 的模型；Kimi Code 基于 Kimi 最新的旗舰模型，Plus 档 K3 上下文 256K，Pro 档起解锁 1M 上下文。长上下文是 Kimi 的强项，读大代码库、啃长文档时占优势。</p>
+<p><strong>速度。</strong> Kimi Code 的高速版输出速度约为普通版 5 到 6 倍，Pro 档及以上可用，代价是消耗 3 倍额度。Qwen Code 的速度取决于你选的模型和服务商，没有统一的「高速版」概念。</p>
+<p><strong>生态与扩展。</strong> Qwen Code 开源，能接 MCP、能接本地模型、能自己改，极客向的自由度更高；Kimi Code 是原厂配套，和 Kimi 网页、Kimi Work、Kimi Code Desktop 桌面端是一套，适合已经在 Kimi 生态里的人。</p>
+<p><strong>桌面端。</strong> Kimi Code Desktop 在 2026 年 9 月 17 日正式发布，不想待在终端里的人可以多一个选择。Qwen Code 目前还是以终端为主。</p>
+<h2 id="_2">到底选哪个：按你的情况对号入座</h2>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已经是 Kimi 会员（Plus 及以上）</td>
+<td>直接用 Kimi Code，不用再花钱</td>
+</tr>
+<tr>
+<td>想多模型切换、固定月费</td>
+<td>Qwen Code + 百炼 Coding Plan</td>
+</tr>
+<tr>
+<td>预算极低、能接受本地部署</td>
+<td>Qwen Code + Ollama/vLLM 本地模型</td>
+</tr>
+<tr>
+<td>经常读超大代码库、啃长文档</td>
+<td>Kimi Code Pro 起，1M 上下文</td>
+</tr>
+<tr>
+<td>不想被任何一家厂商锁死</td>
+<td>Qwen Code，Apache 2.0 开源</td>
+</tr>
+</tbody>
+</table>
+<p>还有一条通用建议：<strong>订阅前务必以官方页面为准，不要依赖任何教程（包括这篇）里的价格。</strong> Qwen Code 的免费政策半年内经历了下调和取消，Kimi 的会员档位也刚刚更名，Coding Plan 支持的模型列表会随版本更新。价格、额度、支持模型这三样，变化最快。</p>
+<h2 id="_3">上手后先试这几件事</h2>
+<p>装好登录之后，别急着上大项目，先用小任务验证整条链路是通的：</p>
+<ol>
+<li><strong>让它读代码库</strong>：进一个你熟悉的小项目，让它总结项目结构、说说核心模块是干什么的。能答对，说明模型和上下文都没问题。</li>
+<li><strong>改一个小 bug</strong>：找一个明确的小问题，让它定位、改、跑测试。看它改完会不会主动跑测试验证，这是区分「能写代码」和「能交付」的关键。</li>
+<li><strong>试试多文件任务</strong>：让它做一次跨两三个文件的小重构，观察它会不会漏改、会不会把不相关的文件也动了。</li>
+</ol>
+<p>这三步跑下来，你对这款工具的能力边界就有数了，再决定是主力用还是备用。</p>
+<h2 id="_4">常见坑</h2>
+<ul>
+<li><strong>照着旧教程找免费额度</strong>：Qwen OAuth 已停，任何还在讲「每天 2000 次免费」的教程都是过期内容。</li>
+<li><strong>Kimi Go 档没有 Kimi Code</strong>：¥49 的 Go 看着便宜，但不含 Kimi Code，想写代码至少要 Plus ¥99/月。</li>
+<li><strong>额度池是共享的</strong>：Kimi 会员的其他功能（深度研究、PPT、Kimi Work）会和 Kimi Code 抢同一个月度池子，重度使用前先看控制台余额。</li>
+<li><strong>别把价格当固定值</strong>：两家都在快速迭代，订阅前去官方页面核对一次价格和模型列表，花一分钟，能省很多麻烦。</li>
+</ul>
+<h2 id="_5">一句话总结</h2>
+<p>Qwen Code 和 Kimi Code 都值得装，选哪个主要取决于你想怎么付费、已经在用哪个生态：想要多模型和固定月费选 Qwen Code，已经是 Kimi 会员选 Kimi Code。两款工具最近都有重要变化，旧教程里的很多信息已经失效，订阅和配置之前，先以官方页面为准核对一次。</p>
+<h2 id="_6">相关指南</h2>
+<ul>
+<li><a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南：12 款主流工具横评</a></li>
+<li><a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程：一年几十块的 AI 编程方案</a></li>
+<li><a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解</a></li>
+<li><a href="/guides/gemini-cli-free-guide.html">Gemini CLI 免费额度变天了：1000 次/天已停</a></li>
+<li><a href="/guides/cursor-vs-windsurf.html">Cursor vs Windsurf 深度对比：2026 年到底选哪个 AI 编程工具？</a></li>
+</ul>
+<p>信息口径截至 2026-12-03，价格与额度以阿里云百炼、Kimi 官方页面为准；工具版本号为 2026 年 9–10 月实测值，当前版本可能已有更新，安装时以官方文档为准。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解</a></li><li><a href="/guides/claude-unban-guide.html">Claude 账号被封了怎么办：申诉解封与防再封全流程</a></li><li><a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程：一年几十块的 AI 编程方案，从配置到省钱一次讲透</a></li><li><a href="/guides/gpt-61-terra-guide.html">GPT-6.1 Terra 实战指南：中端模型怎么用最划算，什么时候该升级 Sol</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
