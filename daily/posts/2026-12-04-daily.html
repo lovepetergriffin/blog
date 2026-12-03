@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月4日 - AI 码力日报</title>
+<meta name="description" content="MiniMax M4 来了：2.74T 参数开源旗舰，30 项评测 27 项开源最强；Mistral Large 4 开权重拿下开源编码榜首；Google MedGemma 2 让手机离线跑医疗模型。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-04-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-04.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月4日","description":"MiniMax M4 来了：2.74T 参数开源旗舰，30 项评测 27 项开源最强；Mistral Large 4 开权重拿下开源编码榜首；Google MedGemma 2 让手机离线跑医疗模型。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-04-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-04.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月4日</h1>
+    <div class="meta"><time>2026-12-04</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-04.svg" alt="AI 码力日报 · 2026年12月4日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>MiniMax M4 发布：2.74T 参数、66B 激活、1M 上下文，30 项评测 27 项开源最强，API 已开、权重随后放出</li>
+<li>Mistral Large 4 开权重：FrontierCode 2.0 19.7% 开源第一，Terminal-Bench 4.0 冲到 41%</li>
+<li>Google MedGemma 2：开源医疗模型，26B MoE 只激活 4B，E4B 版手机完全离线跑</li>
+<li>Anthropic Opus 5.6 传闻查无实据：截至 12 月 3 日官方页面没有任何 5.6 的影子，Amodei 早就确认新模型推迟到 2027 年 1 月</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="minimax-m4274t-30-27">MiniMax M4：2.74T 参数开源旗舰，30 项评测 27 项开源最强</h3>
+<p><span class="why-label">跟你有啥关系</span>：又一个能白嫖的顶级开源大模型，API 今天就能调，权重随后放出。MiniMax 12 月 3 日官宣 M4：原生多模态 MoE，2.74T 总参数、每 token 只激活 66B，1M 上下文，API 价 $0.80 输入 / $3.10 输出每百万 token。自家技术报告说，30 项评测里 27 项拿了开源最高分，长程编码和 agent 任务是强项；但也老实承认，编码等测试上仍落后 Claude Fable 5.2。技术上有两手绝活：MSA2 稀疏注意力 + KV 缓存能直接卸载到 SSD，缓解显存压力；在华为 Ascend 950DT 上的吞吐甚至比 GB300 上跑的小模型还高。GitHub 仓库已建，截至撰写时约 300 star，权重写明"soon"。<a href="https://github.com/MiniMax-AI/MiniMax-M4">原文链接</a></p>
+<h3 id="openaialtman">OpenAI：Altman 发文，给超智能上"限速器"</h3>
+<p><span class="why-label">跟你有啥关系</span>：这决定了下一代模型什么时候能到你手里。11 月 30 日，Sam Altman 和 Greg Brockman 联名发文《People must remain in control of the future》，提出两条行业原则：超智能相对人类的聪明程度要有"可演进的上限"，上限随安全技术进步再放宽；跨过每个能力阈值之前，必须先证明安全措施到位。衡量标尺他们提议用 perplexity，称之为"最接近模型 IQ 的近似值"，并说会定期公布自己的 perplexity 进展。背景是 OpenAI 9 月曾暂停前沿训练做安全工作。实话实说：全文 570 词左右，没给任何数字、时间表，也没说谁来执行——更像表态，不是路线图。<a href="https://openai.com/index/people-must-remain-in-control-of-the-future">原文链接</a></p>
+<h3 id="anthropicopus-56">Anthropic：Opus 5.6 传闻，我帮你查了，查无此人</h3>
+<p><span class="why-label">跟你有啥关系</span>：别再刷"5.6 是不是偷偷上了"了，答案是没有。11 月 24–25 日有用户称 Claude Code 里出现了"Opus 5.5 Extra"路由，晒出纯代码 3D 场景和 SVG 动画，传闻越传越真。但截至 12 月 3 日多方核查：官方模型目录、定价页、Claude Code 更新日志里没有任何 5.6 的模型 ID、价格或跑分，最新仍是 9 月的 Opus 5.5 和 11 月 9 日的 Fable 5.2。更重要的是，Amodei 11 月 30 日长文已经确认：新一代预训练推迟到 2027 年 1 月，100 多人转岗做安全。结论：5.5 和 Fable 5.2 该用用，别等一个不存在的版本号。<a href="https://aiprimetech.io/blog/claude-opus-5-6-sonnet-5-6-leaks-release-date/">原文链接</a></p>
+<h3 id="googlemedgemma-2">Google：MedGemma 2，开源医疗模型，手机能离线跑</h3>
+<p><span class="why-label">跟你有啥关系</span>：做医疗、健康类应用的开发者，又多了一个能本地部署的开源底座。Google 12 月 3 日发布 MedGemma 2，基于 Gemma 4，号称"最强的开源医疗模型"。两个尺寸：26B MoE 版给医院服务器，推理时只激活 4B 参数；E4B 版只有 4–5GB 内存占用，手机、平板、笔记本完全离线跑。跟上一代只会问答不同，这代原生支持工具调用：查授权病历（FHIR）、按临床指南算分、引用医院自己的诊疗规范。跑分上，E4B 在 MedCalc-Bench 拿了 59.1%，比上代 37.9% 大涨；HF、Ollama、llama.cpp、Google Cloud 都有。提醒一句：Google 明确说了这不是医疗器械，输出不能直接用于诊断，须人工核验。<a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/">原文链接</a></p>
+<h3 id="mistral-large-4-token">Mistral Large 4 开权重：开源编码榜首，每任务还少用一半 token</h3>
+<p><span class="why-label">跟你有啥关系</span>：开源阵营终于有了一个能在编码上跟闭源掰手腕的旗舰，而且更便宜。Mistral 12 月 3 日放出 Large 4（Le Chonk，1T 参数原生多模态）的权重：公开预览后又加训 3 周强化学习，Cognition 的 FrontierCode 2.0 拿了 19.7%，开源第一；Terminal-Bench 4.0 从 28% 涨到 41%，同样开源第一；Artificial Analysis Coding Agent Index 48%，与 GLM-5.3 并列开源第一，但每任务平均少用 47% 的 token；网络安全指数 Cyber Index 51%。还给了三档推理模式（Low/Medium/High）让你自己权衡效果和成本。以上均为官方公布数据。<a href="https://releasebot.io/updates/mistral">原文链接</a></p>
+<h3 id="mai-transcribe-251-6">微软：MAI-Transcribe-2.5，1 小时音频 6 秒转完，还更准</h3>
+<p><span class="why-label">跟你有啥关系</span>：会议记录、播客转写、语音 agent 的转写成本又降了。微软 12 月 3 日发布 MAI-Transcribe-2.5，公开预览：65 种语言，1 小时音频不到 6 秒转完，比上一代快 2 倍；FLEURS 64 语言平均词错率 4.5%，排第一，领先 Scribe v3、Gemini 3.5 Transcribe 和 GPT-Transcribe；速度上比 Scribe v3 快 7.5 倍；支持 1 万个自定义关键词（竞品一般 1 千）。价格 $0.10 每音频小时，年底前都是这个促销价；Azure Speech、OpenRouter、Vercel AI Gateway 都能调。注意：还是公开预览，没有 SLA。<a href="https://microsoft.ai/news/mai-transcribe-2-5/">原文链接</a></p>
+<h3 id="glm-54-api-53">智谱：GLM-5.4 API 开放，价格跟 5.3 持平</h3>
+<p><span class="why-label">跟你有啥关系</span>：国产旗舰编码模型又多一个能直接调的 API，而且 OpenRouter 上有人报价更低。Z.ai 12 月 2 日开放 GLM-5.4 的 API：1M 上下文、最大输出 128K token，价格与 GLM-5.3 持平，$1.40 输入 / $4.40 输出每百万 token；OpenRouter 上线当天就有 6 家供应商，最便宜的 PrimeIntellect 只要 $0.40 / $2.46。提醒一句：官方跑分和开源权重都还没出，着急换主力之前先小规模测一下。<a href="https://cellcog.ai/blog/glm-5-4/">原文链接</a></p>
+<h3 id="mistral-crashtralai">Mistral Crashtral：撞车不用真撞了，AI 几秒钟算出车怎么变形</h3>
+<p><span class="why-label">跟你有啥关系</span>：不是写代码的模型，但它是"基础模型进物理世界"最硬核的一例。Mistral 12 月 3 日发布 Crashtral，物理基础模型：预测整车正面碰撞时车身怎么变形，几秒钟出结果，而传统有限元仿真一次要几小时到 24 小时、占几百上千核。4 万次碰撞仿真、8 款车预训练，29M–1.5B 三档；适配新车只要 44 次仿真（单车模型要 108 次），毫米级精度；Stellantis 已经在拿自家数据验证。权重 2027 年 1 月上 Hugging Face，目前只是正面碰撞预览版。<a href="https://mistral.ai/news/mistral-crash-dynamics/">原文链接</a></p>
+<h3 id="prelude-9b">Prelude 9B：欧洲第一个全开源大模型，训练数据都公开</h3>
+<p><span class="why-label">跟你有啥关系</span>：想研究模型是怎么训出来的，这是今年最透明的一份作业。OpenEuroLLM 12 月 3 日发布 Prelude 9B：欧洲 Leonardo 超算 1024 卡、约 10T token、35 种语言训出来的稠密 base 模型，Qwen 3 架构，Apache 2.0。透明程度拉满：权重、训练数据、代码、训练日志、评测结果全公开。多语言基准上在同规模开源模型里排前列。注意：这只是 base 模型，没经过指令微调，不能直接当聊天机器人用，指令版几周后出。<a href="https://openeurollm.eu/blog/prelude-announcement">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-v21335-mcp">Claude Code v2.1.335：终端里直接加远程 MCP，不用再开浏览器</h3>
+<p>12 月 3 日的版本，最实用的是 <code>claude mcp add --web</code>：在终端里一条命令就能把远程 MCP 服务器注册成 claude.ai 连接器，付费档可用。还有 6 个斜杠命令（/model、/effort、/mcp、/advisor、/tui、/color）支持 Tab 补全；新增 <code>/access</code> 查账号进了哪些验证计划；Interrupt hook 会在回合被打断时触发并说明是谁打断的；Linux 也能用 <code>/desktop</code> 了。升级方式照旧，<code>claude update</code> 即可。<a href="https://code.claude.com/docs/en/changelog">更新日志</a></p>
+<h3 id="kimi-code-290-canary-desktop-160-canary-ui">Kimi Code 2.9.0-canary + Desktop 1.6.0-canary：全屏终端 UI 变默认</h3>
+<p>Moonshot 12 月 1 日发 CLI 预览版 2.9.0-canary，12 月 2 日跟进桌面版 1.6.0-canary：全屏终端 UI 在这个构建里成了默认。都是 canary 通道的预览版，求稳的等正式版再升。<a href="https://aiprimetech.io/blog/ai-model-news-week-december-1-2026/">更新日志</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-423-26">HN 423 分：开源模型到底落后前沿几个月？答案是 2–6 个月</h3>
+<p>Sebastian Raschka 用 Artificial Analysis 的 Progress Index 算了一笔账：Kimi K3.1 Pro 发布时落后 64 天，到 12 月 3 日是 93 天（约 3 个月）；亚马逊 Ergo 落后 177 天（约 6 个月）；回看历史，Llama 3.1 405B 当年 71 天，DeepSeek-R1 130 天。评论区 345 条的共识是：开源不是追不上，而是永远差"几个月"，而且中美开源领头羊之间也差了约 3 个月。想看原图去原文，横轴是时间、纵轴是分数，很直观。<a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">原帖链接</a></p>
+<h3 id="hn-699-cloudflare-deadline-2029-2027">HN 699 分：Cloudflare 把全面后量子密码的 deadline 从 2029 提前到 2027</h3>
+<p>导火索有两个：NSA/CISA 刚发的联合声明说新发现"影响部分在用密码学的安全"，以及 AI 加速的研究让威胁来得更快。Cloudflare 说目前 73% 的浏览器连接已经是后量子加密，2027 年 Q1 开始发后量子 MTC 证书，年底前全站切完。评论区 390 条吵的点是：加密可以先上（现在录下来、以后破解），认证可以后上——但 AI 把"以后"提前了，所以认证也得赶工。<a href="https://blog.cloudflare.com/project-quantum-leap/">原帖链接</a></p>
+<h3 id="hn-420-17-agent-9-4">HN 420 分：自由职业者 17 年，用 agent 9 天上线 4 个网站，然后宣布关门</h3>
+<p>一个干了 17 年自由职业的开发者写道：客户现在花几个 token 就能拿到比他更好的结果，于是他决定关掉自己的开发业务。帖子 370 条评论吵成两派：一派说这是"开发已死"的实证，另一派说死掉的只是"写样板代码"这门生意，真正值钱的是判断需求、兜底质量和背责任——而这三样 agent 现在都干不了。我站后一派，但前一派的焦虑也是真的。<a href="https://medium.com/@_junaidkhalid/i-got-4-websites-live-in-9-days-without-hiring-a-developer-heres-the-workflow-5d862a6f8076">原帖链接</a></p>
+<h3 id="hn-67-rtx-4090-748b-deepseek-v41-flash">HN 67 分：一台 RTX 4090，跑 748B 的 DeepSeek-V4.1-Flash</h3>
+<p>Axel Labs 实测：官方 510.3GB 权重原样不动（FP8+MXFP4），单张 24GB 的 4090 加一颗 EPYC 9534、468GB 内存，解码 78.76 token/秒，首 token 4.5 秒；12.8 万 token 的日志里找 3 个值也全找对了，不过首 token 等了 197 秒。想复现的先准备半 TB 内存——显卡不是瓶颈，内存才是。<a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090">原帖链接</a></p>
+<h3 id="hn-66-flux-31-3-nano-banana-21">HN 66 分：FLUX 3.1 出图只要 3 秒，还宣称质量超过 Nano Banana 2.1</h3>
+<p>Black Forest Labs 12 月 3 日发布 FLUX 3.1：1MP 的图 3 秒生成，16MP 不到 15 秒；第三方 Elo 榜上比 Nano Banana 2.1 分高；fast 档 $0.015/张、quality 档 $0.030/张；新增蒙版编辑，刷哪里改哪里，其余像素不动。HN 评论区的质疑很实在：Elo 榜是 BFL 自己挑的口径，Nano Banana 在真实修图工作流里未必输——先当参考，等独立评测。<a href="https://bfl.ai/blog/flux-3-1">原帖链接</a></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="google-12-android-dropgemini-notebooklm">Google 12 月 Android Drop：Gemini 进车里，NotebookLM 改名了</h3>
+<p>12 月的 Android 功能更新里，Gemini 正式进 Android Auto：开车时让它查收件箱、总结长邮件，还能按邮件内容帮你改日程；NotebookLM 改名 Gemini Notebook；Tap to Share 碰一碰传照片视频；Gboard 能把美式手语转成文字（Android 17 指定机型）。都是手机上直接能用的更新，不用装新应用。<a href="https://www.gadgets360.com/mobiles/news/google-december-2026-android-drop-adds-tap-to-share-gemini-features-and-more-12406034?from=gea">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="rex-agent">Rex 全面开放：手机上盯着你的 agent 干活，不用邀请码了</h3>
+<p>Rex 是个"神奇终端"：macOS 原生应用 + iPhone/iPad 客户端 + Linux/Windows/FreeBSD 服务器，会话断线重连不丢，手机上能回 agent 的等待提问。两个月公测发了近 14 万个邀请，现在直接开放，不用账号、免费、零遥测。最对我胃口的是 CLI：agent 和脚本能直接驱动终端，<code>rex run</code> 开任务、<code>rex wait</code> 等结果、<code>rex capture</code> 抓屏——等于给 agent 一个能编程的终端。Windows 版还在 alpha，预计 2027 年初公开。<a href="https://www.superlogical.com/updates/rex-available-to-everyone">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="trae-kuka-t-50">TRAE 神秘新模型 Kuka-T：全部用户限免两周，每天 50 次</h3>
+<p>一句话：字节 TRAE 国内版独家上线了一个连开发者都不具名的神秘新模型 Kuka-T，官方文档暗示它是 Seed 的新模型，限免两周随便薅。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 TRAE 国内版，模型列表里选 Kuka-T 直接用，每天 50 次以内不耗积分。<a href="https://linux.do/t/topic/3292408">直达链接</a></li>
+<li><strong>有效期</strong>：12 月 3 日 12:00 至 12 月 17 日 12:00（北京时间），过期不候</li>
+<li><strong>适合谁</strong>：TRAE 国内版个人用户；注意海外版没有、企业版也没有，付费用户不加量、只排队优先</li>
+</ul>
+<h3 id="recursive-flint-11398b-openrouter">Recursive Flint 1.1：39.8B 开源编码模型，免费版上 OpenRouter 了</h3>
+<p>一句话：Recursive 12 月 3 日发布 Flint 1.1，Apache 2.0 开源，SWE-bench Verified 76.6%、Terminal-Bench 2.1 64.5%，免费版已上 OpenRouter。</p>
+<ul>
+<li><strong>怎么薅</strong>：上 OpenRouter 搜 <code>recursive/flint-1.1:free</code> 直接调，不用绑卡。<a href="https://crosswalk.to/crosswalk/ai-models">直达链接</a></li>
+<li><strong>有效期</strong>：免费版刚上线，未注明截止，先到先用</li>
+<li><strong>适合谁</strong>：想白嫖一个能打的开源编码模型、又不想自己搭推理服务的人</li>
+</ul>
+<h3 id="perplexity-perplexityrtx-asus-rtx-spark-2-pro">Perplexity PERPLEXITYRTX：买 ASUS RTX Spark 本，送 2 个月 Pro</h3>
+<p>一句话：买符合条件的 ASUS RTX Spark 笔记本（ProArt P16/P14/GR1X），送 2 个月 Perplexity Pro 免费 + 3,000 Computer credits。</p>
+<ul>
+<li><strong>怎么薅</strong>：在新本上装 Perplexity Windows 应用，注册新账号，设置 → 账号 → 兑换优惠码，输入 <code>PERPLEXITYRTX</code>，设备验证通过即开通。<a href="https://aicredits.tech/blog/perplexity-pro-free-routes-compared">直达链接</a></li>
+<li><strong>有效期</strong>：2026 年 10 月 16 日至 2027 年 3 月 31 日；3,000 credits 30 天不用就过期</li>
+<li><strong>适合谁</strong>：正好要买这类本的人；注意只认符合条件的 RTX Spark 配置，不用绑卡、不自动续费</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="wrong-nebulaforma12mb-rust-blender-ai-agent">wrong-nebula/forma：1.2MB 的纯 Rust 版"无头 Blender"，给 AI agent 用的</h3>
+<p>一句话介绍。给 AI agent 用的 3D B-rep 建模引擎，带 CLI 和 MCP server，1.2MB 一个二进制文件。解决什么问题：agent 想建 3D 模型不用再拖着整个 Blender 跑，轻量、可编程、能直接嵌进 agent 工作流。⭐ 约 3.3k（截至撰写时），单日涨约 3,889。适合：搞 3D 生成、CAD 自动化、想让 agent 直接出模型文件的人。<a href="https://github.com/wrong-nebula/forma">项目地址</a></p>
+<h3 id="deadinternetstudios100x-engineer-skill-cursor-skill">DeadInternetStudios/100x-engineer-skill：前 Cursor 工程师的 skill，让提示词变成"验过"的代码</h3>
+<p>一句话介绍。一个 skill，把提示词变成形式化验证过的生产级代码。解决什么问题：agent 写出的代码能不能上生产，全靠人肉 review 兜底；这个 skill 把验证步骤做进流程里。⭐ 约 3.9k（截至撰写时）。适合：对 agent 产出代码质量不放心、想在流程里加一道验证关的人。<a href="https://github.com/DeadInternetStudios/100x-engineer-skill">项目地址</a></p>
+<h3 id="alesha-prollmasmqwen3-06b-12kb">alesha-pro/llm.asm：纯汇编跑大模型，Qwen3-0.6B 推理只要 12KB</h3>
+<p>一句话介绍。100% 纯 x86-64 NASM 汇编：Qwen3-0.6B 推理 12KB、可启动的裸机 OS 22KB、从零写的 Mini-GPT 训练器带盲文 TUI 32KB。解决什么问题：证明"跑模型到底需要多少依赖"——答案是零 C、零 libc、零依赖。⭐ 约 5.4k（截至撰写时）。适合：喜欢极致抠体积、想学模型推理底层实现的人。<a href="https://github.com/alesha-pro/llm.asm">项目地址</a></p>
+<h3 id="kasonyebrowser-pilot-ai-coding-agent-qa">kasonye/browser-pilot：给 AI coding agent 的原生浏览器 QA 引擎</h3>
+<p>一句话介绍。基于原生 CDP 的交互式浏览器 QA 引擎 + MCP server，专给 AI coding agent 用。解决什么问题：agent 写完前端自己测不了、测不准——browser-pilot 让 agent 直接开浏览器点一点、看渲染结果再改。⭐ 约 153（截至撰写时），刚起步。适合：用 agent 写前端、想把"写完自测"接进工作流的人。<a href="https://github.com/kasonye/browser-pilot">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="baiduunlimited-svg-svg3b">baidu/Unlimited-SVG：照片变可编辑 SVG，3B 小模型笔记本就能跑</h3>
+<p>是什么：百度 3B 多模态模型，读照片、截图、文档，再重绘成结构化、可编辑的 SVG。能干嘛：本地跑还是 API 调都行，笔记本用 Ollama/LM Studio 就能跑；做图标、矢量化、设计稿还原很顺手。下载量 20,060、点赞 1,472（截至撰写时），MIT 协议。适合：前端、设计师、想把位图一键变矢量的人。<a href="https://huggingface.co/baidu/Unlimited-SVG">模型地址</a></p>
+<h3 id="prism-mlternary-bonsai-25-27b-gguf27b-59gbswe-bench-756">prism-ml/Ternary-Bonsai-2.5-27B-GGUF：27B 模型压到 5.9GB，SWE-bench 75.6</h3>
+<p>是什么：三元量化 27B 模型，整个模型只要 5.9GB。能干嘛：本地跑，SWE-bench 75.6 分（据报道），编码能力在同体积里很能打。下载量 962,541（截至撰写时），Apache 2.0。适合：本地党、显存紧张但又想要个能打的编码模型的人。<a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF">模型地址</a></p>
+<h2 id="perplexity-explainer">🛠️ 值得一试的工具：Perplexity Explainer——把工程概念做成带旁白的讲解视频</h2>
+<p>是什么：Perplexity Computer 即将上线的新 skill：调研一个主题、写带出处的脚本、产出带旁白、字幕和音乐的讲解视频，演示里拿飞机窗户底下那个小孔做例子。解决什么痛点：想给团队或观众讲清楚一个工程概念，以前要写稿、录音、剪辑一整套，现在一句话交给 agent。免费额度：CEO 帖子称所有用户都能试，另有转述称每人 15,000 credits 免费到 12 月 31 日——这个数字我没在官方页面上核实到，先打个问号。</p>
+<p><strong>verdict：</strong> 观望——概念很好，但下周才上线，免费额度也还没落到官方口径，等实测出来再决定要不要上车。</p>
+<h2 id="3-12-7-cursor">🎓 3 分钟小教程：赶在 12 月 7 日前，扫出全仓库的 @Cursor 引用</h2>
+<p><strong>前置条件</strong>：团队在 Slack、GitHub、Linear 或 Jira 里用 @Cursor 召唤过 Cursor agent；本地有 git 仓库。</p>
+<ol>
+<li>只扫不改，先看有多少处要动（可复制）：
+   <code>bash
+   git grep -n -I -i -E '@cursor([^[:alnum:]_-]|$)' -- .github docs</code></li>
+<li>把扫出来的引用逐条改成 <code>@Build</code>：Slack、GitHub 评论、Linear/Jira 模板里的都要改</li>
+<li>确认两件事不用动：CLI 和 API 里调 <code>agent</code> 的调用不用改；Slack 里应用会显示为 Build（fka Cursor），已有安装不用重新授权</li>
+</ol>
+<p><strong>预期效果</strong>：12 月 7 日之后 @Build 正常召唤 agent，旧的 @Cursor 不再响应，团队没人因为改名掉链子。</p>
+<h2 id="top-5">🏆 本周 Top 5</h2>
+<blockquote>
+<p>周五加更：从本周日报里挑 5 条最好的。</p>
+</blockquote>
+<ol>
+<li><strong>亚马逊 Ergo：1.1T 参数开源权重，编码 agent 专攻</strong>——今年开源编码模型最大的一颗，Bedrock 上 $1/$3 就能调。<a href="https://huggingface.co/Amazon-FMR/Ergo">原文</a></li>
+<li><strong>Google Gemini 4 Live：语音 0.39 秒开口，70+ 语种实时翻译</strong>——语音 agent 终于有了"随问随答"的体感。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">原文</a></li>
+<li><strong>Cursor 改名 Grok Build：12 月 7 日起 @Cursor 改 @Build</strong>——名字换了、模型全留，唯一要动手的是改引用。<a href="https://talkwithtech.com/grok-build-vs-cursor-what-changed/">原文</a></li>
+<li><strong>OpenAI Codex Cloud 重做：云端 agent 有了自己的浏览器和桌面</strong>——写完代码自己打开测，云端 agent 终于闭环了。<a href="https://dev.to/paullovelace/openai-rebuilt-codex-cloud-your-coding-agent-now-has-its-own-browser-and-desktop-107l">原文</a></li>
+<li><strong>MiniMax M4：2.74T 参数开源旗舰，30 项评测 27 项开源最强</strong>——今天刚出的新鲜货，API 已开、权重随后放出。<a href="https://github.com/MiniMax-AI/MiniMax-M4">原文</a></li>
+</ol>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-03-daily.html">AI 码力日报 · 2026年12月3日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-03-daily.html">AI 码力日报 · 2026年12月3日</a></li>
+<li><a href="../posts/2026-12-02-daily.html">AI 码力日报 · 2026年12月2日</a></li>
+<li><a href="../posts/2026-12-01-daily.html">AI 码力日报 · 2026年12月1日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
