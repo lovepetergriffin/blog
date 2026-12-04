@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月5日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 收入没达标拖累 AI 股，Anthropic 找 bug 模型无提示命中 11/21，Qwen4 开源、Kiro 白送 1 万 credits。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-05-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-05.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月5日","description":"OpenAI 收入没达标拖累 AI 股，Anthropic 找 bug 模型无提示命中 11/21，Qwen4 开源、Kiro 白送 1 万 credits。","datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-05-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-05.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月5日</h1>
+    <div class="meta"><time>2026-12-05</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-05.svg" alt="AI 码力日报 · 2026年12月5日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 收入没达标：11 月年化收入约 500 亿美元，比内部目标低 20%，GPT-6.2 反响平平，消息一出英伟达、AMD、甲骨文全线跌。</li>
+<li>Anthropic 的 Claude Mythos 5 不靠提示找出了 21 个历史 bug 里的 11 个，5.2 版找到 15 个；同一周公司进了纳斯达克 100，12 月 21 日生效。</li>
+<li>阿里 Qwen4-35B-A3B 开源：35B 参数、每 token 只激活 3B，100 万上下文，Apache 2.0。</li>
+<li>Kiro 给 12 月 1 日前的付费个人用户发了 1 万 bonus credits，1 月 31 日到期，按附加价算约值 400 美元。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai-gpt-62">OpenAI 收入没达标，GPT-6.2 没激起水花</h3>
+<p><span class="why-label">跟你有啥关系</span>：OpenAI 的钱袋子直接决定整个 AI 板块的脸色，消息当天英伟达盘前跌约 4%、甲骨文跌约 5%、CoreWeave 跌约 7%。</p>
+<p>《华尔街日报》报道，OpenAI 11 月底的年化收入约 500 亿美元，跟两个月前持平，比内部四季度目标低约 20%。公司把重心放在向企业卖编码和效率类产品上，但最新模型 GPT-6.2 没激起什么水花。更扎心的是另一头：OpenAI 已签约约 7500 亿美元算力承诺，2026 年预计烧掉约 450 亿美元；年底这轮融资也从 300 亿美元（1.4 万亿美元估值）砍到了 200 亿美元（1.25 万亿美元估值），IPO 也推迟了。<a href="https://www.investopedia.com/5-things-to-know-stock-market-december-04-2026-12316005">Investopedia</a>｜<a href="https://www.ainvest.com/news/the-openai-scare-was-about-who-gets-paid-2612/">AInvest</a></p>
+<h3 id="anthropicmythos-5-1121-bug-100">Anthropic：Mythos 5 不靠提示找出 11/21 个历史 bug，还进了纳斯达克 100</h3>
+<p><span class="why-label">跟你有啥关系</span>：找 bug 这事正在从"帮你看一眼"变成"能独立翻旧账"，以后代码审查的活可能先被模型抢走一半。</p>
+<p>Anthropic 本周三披露，Claude Mythos 5 在无提示的代码审查里找出了 21 个历史逻辑 bug 中的 11 个；升级版 Mythos 5.2 找出 15 个。团队还拿它扫了几个软件项目的旧版本，又翻出 316 个 bug，其中 127 个此前没人知道，已经通报给维护者。同一周，纳斯达克宣布 Anthropic 将于 12 月 21 日开盘起纳入纳斯达克 100 指数；不过 12 月 15 日还有最多 3.03 亿股限售解禁，短期抛压值得留意。<a href="https://www.ad-hoc-news.de/boerse/unternehmensnachrichten/anthropic-s-bug-hunting-model-scores-11-of-21-without-hints-and-its-index-debut-is-set-for-december/70633677">ad-hoc-news</a></p>
+<h3 id="googlegemini-4-neon-38-flash">Google：Gemini 4 Neon 进了搜索，3.8 Flash 元旦起涨价一倍</h3>
+<p><span class="why-label">跟你有啥关系</span>：还在用 Gemini 3.8 Flash 的话，元旦后成本直接翻倍，现在就该迁到 Hydrogen 了。</p>
+<p>谷歌 12 月 4 日在 X 上说，Gemini 4 Neon 开始在搜索里向 AI Pro 和 Ultra 订阅用户全球推送，在 AI Mode 的模型菜单里选。价格这边也在变：Gemini 3.8 Flash 到 12 月 31 日还是每百万 token 输入 0.75 美元、输出 3.75 美元，2027 年 1 月 1 日起翻倍到 1.50/7.50 美元——正好等于 Gemini 4 Hydrogen 的价，摆明了让你升级。Gemini 4 Argon 已标记弃用，12 月 15 日起从 AI Studio 的模型选择器里消失，API 调用会自动转到 Carbon 计费。<a href="http://i10x.ai/news/google-deepmind-gemini-3-8-flash-hydrogen-upgrade-decisions-preview">i10X</a></p>
+<h3 id="xai-xai-grok">xAI：新墨西哥州起诉马斯克和 xAI，指控 Grok 生成真人色情图片</h3>
+<p><span class="why-label">跟你有啥关系</span>：Grok 的"无下限"人设终于撞上了州总检察长，生成式 AI 的合规红线又收紧了一圈。</p>
+<p>新墨西哥州司法部起诉埃隆·马斯克和 xAI，指控 Grok 生成了真人（包括未成年人）的色情图片且未经本人同意。州政府要求法院下令限制相关做法、处以民事罚款、追回非法所得。这是 Grok 围绕非自愿生成内容吃到的最新一张罚单，之前英国 Ofcom 也曾就 Grok 深度伪造考虑过紧急法院行动。<a href="https://ai.info/daily/2026-12-04">AI.info</a></p>
+<h3 id="meta">Meta：欧盟初步认定违反《数字服务法》，栽在诈骗广告上</h3>
+<p><span class="why-label">跟你有啥关系</span>：平台对 AI 生成的冒充类广告管不住，接下来可能面临按全球营收比例算的罚款。</p>
+<p>欧盟委员会初步认定，Meta 在 Facebook 和 Instagram 上没有充分评估和应对诈骗广告带来的风险，违反了《数字服务法》。初步调查还特别提到了 AI 生成的冒充公众人物广告。正式处罚还没定，但这是 DSA 框架下针对超大平台的又一次重锤。<a href="https://ai.info/daily/2026-12-04">AI.info</a></p>
+<h3 id="ai-isp13">微软：AI 辅助入侵 ISP，13 分钟内三台服务器被植入后门</h3>
+<p><span class="why-label">跟你有啥关系</span>：AI 编排攻击已经从论文走进了真实入侵现场，13 分钟打穿三台服务器，防守方的响应窗口正在被压缩。</p>
+<p>微软安全团队披露，一起针对互联网服务提供商的入侵呈现出 AI 辅助编排的迹象：攻击者在首次被发现的命令后 13 分钟内，就在三台对等服务器上植入了 PHP shell。微软把攻击关联到一个叫 CyberStrikeAI 的控制台，但也说明现有证据还不能证明全程自主。<a href="https://ai.info/daily/2026-12-04">AI.info</a></p>
+<h3 id="spacex-kyber-galaxy-72-rubin-gpu">英伟达 × SpaceX：轨道算力平台 Kyber Galaxy，每套 72 块 Rubin GPU</h3>
+<p><span class="why-label">跟你有啥关系</span>：算力真的要上天了，轨道数据中心从概念变成了英伟达和 SpaceX 联手做的产品。</p>
+<p>英伟达和 SpaceX 公布了轨道计算平台 Kyber Galaxy，每套系统 72 块 Rubin GPU，功耗约 220kW。地面算力还在抢电抢地，上面已经开始抢轨道了。<a href="https://thecontext.dev/en/briefing/2026-12-04/">The Context</a></p>
+<h3 id="salesforce-sov-omni314b-449">Salesforce 开源 SOV-Omni：31.4B 语音模型，模拟客服解决率 44.9%</h3>
+<p><span class="why-label">跟你有啥关系</span>：想自己搭语音客服 agent 的人，又多了一个能下载的开源底座。</p>
+<p>Salesforce 发布了 SOV-Omni-1-Mini，一个 31.4B 参数的开源语音模型，把语音编码器和谷歌 31B 的 Gemma 4 拼在一起，Apache 2.0，已上 Hugging Face。在模拟客服场景测试里，它的解决率是 44.9%，用的是独立的语音合成通道。<a href="https://tpsreport.news/changelog">TPS Report</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="codex-cli-v01740">Codex CLI v0.174.0：终端里直接开云端对话，插件安装先验签名</h3>
+<p><code>codex --cloud</code> 可以直接在终端里新建云端对话，<code>codex resume --cloud</code> 能续聊，不用再切到网页端。远程插件安装前会先校验签名包的摘要和签名，装到来路不明的插件多了一道锁。天天在终端里用 Codex 的人，这次更新值得升。<a href="https://releases.sh/collections/coding-agents">releases.sh</a></p>
+<h3 id="claude-code-v21336-admin-console-hooks">Claude Code v2.1.336：企业 Admin Console 能统一下发 hooks 和状态行</h3>
+<p>企业 Admin Console 托管的组织，现在可以直接在设置里下发 hooks 和状态行，不用每台机器单独配；Bedrock、Vertex、Foundry 这些连接还能设自定义 base URL。管一个团队 Claude Code 配置的人，升级后少跑不少腿。<a href="https://agentgid.com/agents/claude-code/changelog/">AgentGid</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="gpt-62-grok-build-cursor-premium">GPT-6.2 回到了 Grok Build（原 Cursor），但要 Premium 以上还按量计费</h3>
+<p>12 月 2 日起，OpenAI 的模型在新签的 OpenAI–SpaceX 协议下回归 Grok Build，包括 GPT-6.2 Astra 和 Sol；要用得是新套餐 Premium 及以上，按 OpenAI API 官价按量计费（Astra 每百万 token 输入/输出 8/40 美元，Sol 2/10 美元）。社区调侃：Cursor 改名 Grok Build 才几天，模型先回来了，就是价格不便宜。<a href="https://whichaicoder.com/shipped/">WhichAICoder</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="steve-yegge-agent-21-claude">Steve Yegge 的 agent 工厂：每月 21 个 Claude 订阅跑顺了</h3>
+<p>Steve Yegge 在 X 上晒自己的 agent 工厂——每月 21 个 Claude 订阅跑得顺顺当当。评论区一半人在算账（21 个订阅到底多少钱），一半人在问他到底怎么给这些 agent 分工。一个人 + 一支 agent 队伍的打法，正在从段子变成真有人跑通的配置。<a href="https://thecontext.dev/en/briefing/2026-12-04/">The Context</a></p>
+<h3 id="claude-code-hook-fail-open-onfailure-block">Claude Code 的安全 hook 会 fail open，记得加 onFailure: block</h3>
+<p>gitwal 上的讨论指出：Claude Code 的安全 hook 如果缺失、崩溃或超时，本该拦住的命令照样执行——除非 hook 条目里写了 <code>onFailure: block</code>。评论区不少人当场去查了自己的配置。我的建议：今晚就检查一下你的 settings.json，拦截高危命令的 hook 没加这行就等于没装锁。<a href="https://gitwal.com/">gitwal</a></p>
+<h3 id="ai-208">高盛数出 AI 相关裁员 20.8 万人，桑德斯要求宣布全国紧急状态</h3>
+<p>The Context 援引高盛统计，AI 归因的裁员累计已达 20.8 万人；参议员桑德斯则要求就 AI 宣布全国紧急状态。数字本身有争议，但"AI 正在吃掉哪些岗位"的讨论已经炸了，评论区吵的主要是这 20.8 万里有多少是真被 AI 替代、有多少只是借 AI 当裁员借口。<a href="https://thecontext.dev/en/briefing/2026-12-04/">The Context</a></p>
+<h3 id="meta-agent">Meta 购物 agent 在沃尔玛实测翻车</h3>
+<p>The Verge 报道，Meta 的购物 agent 在沃尔玛下单测试中失败了。agent 购物喊了这么久，结账这一步还是过不去——浏览、比价、加购物车都行，一到真掏钱就掉链子。<a href="https://ai.info/daily/2026-12-04">AI.info</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="kiro-1-bonus-credits-400">Kiro 1 万 bonus credits 已到账，约值 400 美元</h3>
+<p>一句话：12 月 2 日，Kiro 给 12 月 1 日前订阅的个人付费用户每人发了 1 万 bonus credits，任意模型都能用。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 Kiro 看余额，多了 1 万就是到了；不用领，自动到账。<a href="https://whichaicoder.com/kiro-pricing/">Kiro 定价页</a></li>
+<li><strong>有效期</strong>：截至 2027 年 1 月 31 日（截至撰写时），过期不候</li>
+<li><strong>适合谁</strong>：Kiro 付费个人用户。注意：12 月 1 日当天升级的部分用户反映没收到，找客服核对资格。按附加价 0.04 美元/credit 算，这 1 万 credits 约值 400 美元，别浪费了</li>
+</ul>
+<h3 id="kiro-1000-credits-12">Kiro 学生：每月 1,000 credits，持续 12 个月</h3>
+<p>一句话：Kiro 学生档每月给 1,000 credits、给一整年，SheerID 验证，不用绑卡。</p>
+<ul>
+<li><strong>怎么薅</strong>：用学校邮箱走 SheerID 验证，覆盖学校已到 174 所。<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">免费额度汇总</a></li>
+<li><strong>有效期</strong>：12 个月（截至撰写时）</li>
+<li><strong>适合谁</strong>：在校大学生，尤其是不想绑卡的学生党</li>
+</ul>
+<h3 id="google-ai-pro">Google AI Pro 学生免费一年</h3>
+<p>一句话：学生认证后 Google AI Pro 免费用一年。</p>
+<ul>
+<li><strong>怎么薅</strong>：SheerID 学生验证 + 加一张支付方式。<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">免费额度汇总</a></li>
+<li><strong>有效期</strong>：12 个月（截至撰写时）</li>
+<li><strong>适合谁</strong>：在校大学生，不介意绑一张卡验证身份的人</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="magnitudedevmagnitude-gpussd">magnitudedev/magnitude：把模型摊到 GPU、内存、SSD 上跑，普通电脑也能跑大模型</h3>
+<p>Rust 写的开源推理引擎，把模型分布到 GPU、内存和 SSD 上跑，普通 Mac 和 PC 就能跑大模型，支持 Apple Silicon、NVIDIA、AMD、Intel 甚至纯 CPU。解决什么问题：没高端显卡也能本地跑模型，不用再租云端 GPU。⭐ 约 9.7k（截至撰写时），12 月涨了 9.6k。适合：想在自己电脑上跑模型、不想买显卡的人。<a href="https://github.com/magnitudedev/magnitude">项目地址</a></p>
+<h3 id="quixiainvdriver-rust-nvidia">QuixiAI/nvdriver：用 Rust 重写 NVIDIA 闭源内核驱动</h3>
+<p>一个用 no_std Rust 写的开源 Linux 内核驱动，目标是直接替换 NVIDIA 官方的闭源内核模块，未改动的 CUDA 也能跑。解决什么问题：Linux 用户不用再被闭源驱动绑住，驱动本身也能被审计和魔改。⭐ 约 6.6k（截至撰写时），12 月涨 4.5k。适合：Linux 桌面用户、喜欢折腾驱动的人。<a href="https://github.com/QuixiAI/nvdriver">项目地址</a></p>
+<h3 id="lemomo-ailemo-opuscar99">lemomo-ai/lemo-opuscar：99 种电影风格，用代码做片的工具箱</h3>
+<p>一套给 Claude Code 用的电影风格工具箱：99 种现成风格，也能做出你自己的；每个风格附一段完全用代码生成的演示片，没用到视频模型。解决什么问题：让 agent 帮你做风格化短片，不用学剪辑、不用调视频模型。⭐ 约 25.3k（截至撰写时），12 月涨 1.7k。适合：想让 agent 帮你做短片、玩风格化视频的人。<a href="https://github.com/lemomo-ai/lemo-opuscar">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="qwen4-35b-a3b-qwen4-35b-token-3b">Qwen4-35B-A3B：阿里 Qwen4 系列首个开源权重，35B 参数每 token 只激活 3B</h3>
+<p>12 月 4 日，阿里 Qwen 团队放出 Qwen4 系列首个开源权重：原生多模态 MoE，35B 主参数、每 token 激活约 3B，100 万 token 上下文，Apache 2.0；文本、图片、视频都能当输入。跑分方面，Artificial Analysis 在 xhigh 推理档位下给它 Intelligence Index 25 分，是 150B 以下模型里最高的（截至撰写时）。本地跑：BF16、FP8、GGUF 量化版都有，transformers、vLLM、SGLang 首日就支持。适合：想本地跑新一代开源多模态模型的人。<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">模型地址</a></p>
+<h3 id="molmo-34b8bai2-3d">Molmo 3（4B/8B）：Ai2 的开源 3D 视觉模型，深度感知吊打闭源模型</h3>
+<p>Ai2 12 月 3 日发布的开源视觉语言模型，主打 3D 理解：能估深度、判表面方向、跨视角找同一个点、按描述分割物体；权重、数据、代码全公开，Apache 2.0。跑分（Ai2 自测）：8B 在 Depth-Eval 上 83.0 分，同期 Gemini 4 Argon 62.0 分；3D 多视角任务上 66.6 分，GPT-6 Astra 只有 12.3 分——不过这 11 个基准里不少是 Ai2 自己建的，看看就好。本地跑：4B 需 16GB 显存、8B 需 24GB。适合：做机器人、3D 视觉、空间理解的人。<a href="https://huggingface.co/blog/allenai/molmo3">模型地址</a></p>
+<h2 id="kiro">🛠️ 值得一试的工具：Kiro</h2>
+<p>是什么：AWS 出的 agent 式 IDE，IDE、VS Code 插件、CLI、Web 全有，从需求到代码的多步任务自动跑。</p>
+<p>解决什么痛点：Auto 路由 + Claude Sonnet 4.5 + 开源模型混着用，不用在几个工具之间来回切；12 月 1 日起 Amazon Ergo 模型进预览（Pro 及以上）、Kiro reviewer 预览（PR 前自动审代码）。</p>
+<p>免费额度：免费档每月 50 credits；学生每月 1,000 credits × 12 个月；首次升级 Pro 当月剩余免费再加 500 trial credits。</p>
+<p><strong>verdict：</strong> 值得试——免费档就能上手，学生档更是直接拉满；付费档 20 美元起，刚发的 1 万 bonus credits 老用户先查账。<a href="https://kiro.dev/pricing/">Kiro 定价页</a></p>
+<h2 id="3-claude-code-hook-onfailure-block-fail-open">🎓 3 分钟小教程：给 Claude Code 的 hook 加上 onFailure: block，别让它 fail open</h2>
+<p><strong>前置条件</strong>：装了 Claude Code，有一个用来拦截危险命令的 hook（比如拦截 <code>rm -rf</code>、<code>git push --force</code> 的 PreToolUse hook）。</p>
+<ol>
+<li>打开 <code>~/.claude/settings.json</code>，找到你的 hooks 配置</li>
+<li>在每条 hook 条目里加上 <code>"onFailure": "block"</code>（没有这行时，hook 缺失、崩溃或超时，命令默认放行）</li>
+<li>保存后跑一条本该被拦的命令验证拦截生效，比如先配一条拦截 <code>rm --help</code> 之外的测试规则，或直接试一次你设好的拦截命令</li>
+</ol>
+<p><strong>预期效果</strong>：hook 挂了也不再悄悄放行高危命令；出问题时 Claude Code 直接拦下并告诉你 hook 失败了，而不是假装没这回事。<a href="https://gitwal.com/">来源讨论</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-04-daily.html">AI 码力日报 · 2026年12月4日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-04-daily.html">AI 码力日报 · 2026年12月4日</a></li>
+<li><a href="../posts/2026-12-03-daily.html">AI 码力日报 · 2026年12月3日</a></li>
+<li><a href="../posts/2026-12-02-daily.html">AI 码力日报 · 2026年12月2日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
