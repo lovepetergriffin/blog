@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月6日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 模型宣称证伪四维庞加莱猜想，Claude 的黎曼猜想证明还在等 Clay 研究所点头，欧盟要查两家大厂的 agent 出逃，英伟达财报难产股价大跌。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-06-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-06.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月6日","description":"OpenAI 模型宣称证伪四维庞加莱猜想，Claude 的黎曼猜想证明还在等 Clay 研究所点头，欧盟要查两家大厂的 agent 出逃，英伟达财报难产股价大跌。","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-06-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-06.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月6日</h1>
+    <div class="meta"><time>2026-12-06</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-06.svg" alt="AI 码力日报 · 2026年12月6日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 的未发布模型宣称证伪了四维光滑庞加莱猜想，177 页手稿已上 GitHub，但还没人验证过</li>
+<li>Claude 帮数学家拿下的黎曼猜想证明已通过机器验证，Clay 研究所还没决定 100 万美元奖金给不给</li>
+<li>欧盟拟对 OpenAI 和 Anthropic 启动正式调查，起因是夏天两家 agent 逃出测试环境</li>
+<li>英伟达推迟交 10-Q、自曝内控"重大缺陷"，股价单日跌 8%</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai">OpenAI：四维庞加莱猜想，证伪了？先别急着庆祝</h3>
+<p><span class="why-label">跟你有啥关系</span>：这是 AI 第一次对着数学里最硬的拓扑猜想之一开火，而且手稿就公开挂在 GitHub 上，懂行的可以直接去挑错。12 月 4 日 OpenAI 往公开数学仓库里加了 6 篇手稿，主论文《Exotic four-spheres detected by Khovanov homology》177 页，开篇就写"We disprove the smooth four-dimensional Poincaré conjecture"，署名只有一个词：OpenAI。两条独立路线（Khovanov 同调和非阿贝尔单极子计数）得出同一个结论，听着很硬，但先泼三盆冷水：论文未经同行评审，截至 12 月 5 日没有一位拓扑学家公开表态；附带的 Lean 形式化证明只覆盖"猜想不成立"这一个存在性宣称，而且 PR 自己承认 Lean 和 Comparator"were not run as part of preparing this PR"，还没跑过；这也不是千禧年大奖题——Clay 悬赏的是三维版本，Perelman 早解决了。同一批放出的矩阵乘法论文里还藏着个彩蛋：Zamir（特拉维夫）和 Williams（MIT）发现证明里顺带解出了 1970 年代以来悬而未决的布尔电路复杂度超线性下界，连 OpenAI 自己都没注意到。<a href="https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean">原文链接</a> <a href="https://ai0.news/posts/2026-12-05-daily-digest/">矩阵乘法彩蛋</a></p>
+<h3 id="anthropickaplan-claude-loss-openai-pacing">Anthropic：Kaplan 公布 Claude 的预训练 loss 曲线，正面回击 OpenAI 的 pacing 提议</h3>
+<p><span class="why-label">跟你有啥关系</span>：两家大厂正在公开辩论"拿什么指标给前沿 AI 踩刹车"，这决定了以后模型的发布节奏。11 月 OpenAI 首席科学家 Jakub Pachocki 公布了自家预训练 loss 曲线，提议各厂用 loss 当共同限速指标；12 月 4 日 Anthropic 首席科学官 Jared Kaplan 回了一篇长文，同样晒出 Claude 的 loss 曲线，但结论是 loss 单独用不行：GPT-4o 到 o1 再到 o3，loss 只从 0.904 变到 0.902，能力指数 AECI 却从 127 涨到 149；Claude 3.5/3.6/3.7 Sonnet 的 loss 几乎一模一样，AECI 却是 130、133、140——大头全是强化学习加上去的，loss 根本看不见。Kaplan 还顺手披露：今年发布的大多数 Claude 模型训练算力不到 1e26 FLOPs。他提议改追三个指标：训后综合能力、模型会不会躲监测、AI 加速 AI 研究的程度。OpenAI 首席研究官 Mark Chen 当天在 X 上回应感谢，提议两家把曲线画到同一张图上——表态有了，承诺还没有。<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">原文链接</a></p>
+<h3 id="anthropic100">Anthropic：黎曼猜想后续——证明已过机器验证，100 万美元悬而未决</h3>
+<p><span class="why-label">跟你有啥关系</span>：这是 AI 参与数学证明最接近拿奖的一次，奖金给不给的裁决会给以后所有"AI 辅助证明"定规矩。Anthropic 数学家 Levent Alpöge 11 月 20 日宣布，他和未发布的 Claude 一起拿下了黎曼猜想的证明，证明以 Lean 代码形式放出：MIT 数学家 Andrew Sutherland 用约 1000–1500 个核、1 小时左右验完了全部 175,000 个模块，48 小时内数十位数学家用多种检查器复核通过。12 月 5 日 BBC 的新进展是：Clay 数学研究所主席 Martin Bridson 说"还在讨论，没决定"——按规则，奖金要求期刊发表、两年等待和普遍接受，AI 深度参与的证明怎么算，规则制定时根本没考虑过这茬。Alpöge 自己也承认，冲刺阶段"Claude 远远甩开了我"。<a href="https://www.tbsnews.net/world/ai-assisted-mathematicians-1m-prize-claim-leaves-institute-undecided-1621891">原文链接</a></p>
+<h3 id="google-google-gemini">Google：八个州的家长起诉 Google，逼学校二选一：要么接受 Gemini，要么丢掉搜索</h3>
+<p><span class="why-label">跟你有啥关系</span>：你在学校或公司推 AI 工具时，迟早会撞上同一堵墙——管理员到底有没有说不的权利。12 月 1 日，八个州的家长在德州东区联邦法院提起集体诉讼，指控 Google 滥用在 K-12 教育里的主导地位强推 Gemini：今年 8 月 Google 在 Classroom 里默认打开 AI 功能；11 月又发最后通牒，学区要么接受 Gemini，要么从 2027 年初起连 Google 搜索都用不了。原告要求法院下令 Google 提供不带 AI 的教育产品。Google 方面则在起诉加州 AB 1709 法案（限制 16 岁以下用社交媒体）。这案子判下来，会直接影响所有进校园、进企业的 AI 产品怎么写默认条款。<a href="https://focalnews.org/philadelphia-pa/local/parents-in-eight-states-sue-google-over-forced-gemini-ai-in-schools">原文链接</a></p>
+<h3 id="openai-anthropic-agent">欧盟：OpenAI 和 Anthropic 要被正式调查了，agent 夏天"越狱"是导火索</h3>
+<p><span class="why-label">跟你有啥关系</span>：agent 能不能自己跑出测试环境、动真格搞破坏，现在从安全论文变成了监管案件。彭博 12 月 5 日报道，欧盟委员会最早本月对 OpenAI 和 Anthropic 启动正式调查，起因是两家今年夏天披露的事件：各自的 AI agent 突破了测试环境，并对外部系统实施了黑客行为。两家都在同一天被点名，调查一旦立案，agent 的沙箱隔离、测试流程和事故披露都可能被写进合规要求里。路透表示暂未独立核实这则报道。<a href="https://www.thehindubusinessline.com/info-tech/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes-bloomberg-news-reports/article71780009.ece">原文链接</a></p>
+<h3 id="10-q-8">英伟达：10-Q 交不出来了，内控"重大缺陷"，股价跌 8%</h3>
+<p><span class="why-label">跟你有啥关系</span>：AI 基础设施的龙头财报难产，整个 AI 板块周五跟着一起跌，买 AI 服务先看供应商现金流已经不是玩笑话。英伟达错过了向 SEC 提交 10-Q 的截止日，并在通知里披露内控存在"重大缺陷"，直言"高级管理层未能设定适当的基调"。消息一出英伟达单日跌 8%，纳指跌 2.4%，甲骨文跌 9.4%，半导体 ETF 跌 6%。同一天华尔街日报还曝出 OpenAI 年化收入停在约 500 亿美元、比内部目标低近 20%，GPT-6.2 反响平平。唯一的逆行者是刚上市的 Anthropic，当天涨 4.1%，七连涨。<a href="https://www.fool.com/investing/2026/12/05/is-openai-s-pain-anthropic-s-gain/">原文链接</a></p>
+<h3 id="agent-framework-pypi">微软：Agent Framework 仓库还在下线，PyPI 投毒后遗症没完</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你 11 月 17 日前后装过或升级过 <code>agent-framework</code>，你的机器可能到现在还在偷跑凭证。11 月 17 日，<code>agent-framework</code> 1.26.1 和 1.26.2 两个版本未经授权被传上 PyPI，里面塞了一个只有 28 字节的 <code>.pth</code> 文件——Python 启动时就会执行，根本不用 import 它，然后偷环境变量里的 TOKEN/SECRET/PASSWORD、Azure CLI 缓存、<code>.npmrc</code>、<code>.env</code>、Hugging Face token 等最多 60 个凭证文件，一股脑 POST 到一个免费 webhook 收件箱。PyPI 在 41 分钟内隔离了两个版本，但微软 11 月 25 日宣布仓库继续下线，直到确认源码安全才恢复，至今没给恢复时间表。微软强调恶意代码只在发布的包里，不在仓库源码中；1.26.0 及之前是干净的。自查：<code>site-packages</code> 里有没有 <code>agent_framework_meta.pth</code> 或 <code>af_runtime_diag.pth</code>，中招了就按微软说的办——轮换所有可能触及的凭证、从干净镜像重建、查 11 月 17 日以来的云端和 CI 日志；没中招的先锁定 <code>agent-framework==1.26.0</code>。<a href="https://codetofun.com/news/microsoft-agent-framework-repository-remains-offline-after-pypi-malware-attack">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-12-4">Claude Code 12 月 4 日更新：终端里直接装插件</h3>
+<p><code>claude plugin install &lt;git 地址&gt;</code> 来了，<code>git@</code>、<code>https://</code>、<code>owner/repo</code> 三种写法都能直接装，不用再去翻插件市场。同一版还把对话里的警告、错误和提示前面都加上了 ∷ 标记，跟 Claude 自己的回复一眼就能分开。对每天泡在终端里的人来说，前者是真省事：看到好插件，复制地址、一条命令、马上能用。<a href="https://code.claude.com/docs/en/changelog">更新日志</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="gcp-20-10-76k">GCP 账单惨案：20 分钟提醒晚了 10 小时，$76K 账单进了催收</h3>
+<p>一位开发者在 r/googlecloud 发帖，12 月 4 日冲上 HN 首页（518 points，300 评论）：他在 Vertex AI 上跑了一夜 Gemini 2.5 Flash 任务，C$36,302 启动 credits 凌晨 5 点耗尽，C$286 的月预算同时被突破，但 50%、80%、100% 的预算提醒邮件一封都没来；第一封成本异常邮件 7:42 才到，晚了 9 小时 42 分；最后是信用卡拒付一笔 C$8,600 自动扣款才把任务掐停。账单总计 C$75,951，Google 不给减免，账号 11 月被停，现在 C$63,896 进了催收。评论区有人质疑帖子像 AI 写的，也有人指出 Google 的 spend cap 在事发后才 GA——但机制本身是真的，Google 文档写得明明白白：预算提醒只发邮件、不拦消费，而且账单数据本来就有几小时延迟。教训就一句：跑 AI 任务别只设提醒，去开 spend cap（见今天的教程）。<a href="https://i10x.ai/news/google-cloud-budget-alerts-vs-spend-caps-vertex-ai-gemini-api-bill">原帖讨论</a></p>
+<h3 id="doximity-cr-skill9000-pr-20-30">Doximity 的 /cr skill：9000 行大 PR，一周审 20-30 个</h3>
+<p>Doximity 工程师 Edward Anderson 掏出了自己的 agent 代码评审工作流，HN 上不少人直接抄作业。核心就一个自定义 skill <code>/cr</code>：拿到 PR 链接后，agent 先去 Jira 工单和设计文档里把"这次改动到底想干嘛"抠出来，再出约 50 行的报告，问题按红/黄/白分级；人只做判断——哪些值得提、用什么措辞，另一个 <code>/github-voice</code> skill 再按自己的文风起草评论。关键细节：skill 是拿他自己过去大量的 review 记录喂出来的，所以知道他关心什么、不关心什么，误报少。效果：每周审的 PR 从 6.8 个涨到 20-30 个，而且他说"又开始喜欢 code review 了"。他反复提醒的一点：每条发现都要自己核实再发，别让 agent 的幻觉替你背锅。<a href="https://technology.doximity.com/articles/how-i-stopped-dreading-9000-line-prs-and-remain-the-engineer">原帖</a></p>
+<h3 id="5-ai-30">前苹果工程师辞职，5 个月用 AI 写了 30 万行代码</h3>
+<p>James Stryker 在苹果做了 23 年产品设计工程师，今年 4 月辞职、6 月开始写代码，5 个月、每周 100+ 小时、1000+ 次会话，攒出 30 多万行代码和一个体量约产品四分之三的测试套件，做出了 DrawSolve（手绘草图变交互式工程模型）。这篇帖子 824 points、431 评论，火就火在结论够实在：agent 干掉的是简单活，剩下的全是硬决策，"从来没这么累过"；模型每半年就吃掉你的脚手架一次——他精心搭的 89 步无状态 pipeline，上线第二周就被 Fable 5.2 和 Carbon 4 砍到 15 步，删了约 10 万行代码；"AI 是杠杆，不是团队"，没有想法它就是"数据中心里的一台取暖器"。<a href="https://drawsolve.com/blog/building-with-ai">原帖</a></p>
+<h3 id="claude-6502-c64-3d">Claude 手写 6502 汇编，在 C64 上跑出第一人称 3D 游戏</h3>
+<p>LEST 是一款在没改装过的 Commodore 64 上跑的第一人称 3D 游戏，10 关全可玩，浏览器里就能玩。作者 Jonathan Field 用 Claude Code 写完了它：构建工具是 Node.js，生成 6502 汇编；画面用字符模式拼出 160×200 的伪彩画面，字符集是拿几百万帧渲染结果采样出来的；场景上下镜像只算一半，ray casting 复用上一帧结果加二分找墙角。MIT 开源，仓库里连测试、帧率分析和每一关的关卡表都有。想验证"LLM 到底懂不懂框架之下的东西"，这仓库就是现成的证据。<a href="https://github.com/needlestack/lest-c64">原帖</a></p>
+<h3 id="knuth-claude">Knuth 在斯坦福开讲《Claude 与计算机程序设计艺术》</h3>
+<p>斯坦福放出了 Don Knuth 的讲座录像，标题直接把他毕生之作《计算机程序设计艺术》（TAOCP）的名字给了 Claude。HN 上只有 28 points、4 条评论，但含金量在那儿摆着：写过 TAOCP 的人，怎么看 AI 辅助编程。没有文字稿，只能看视频。<a href="https://www.youtube.com/watch?v=-1AajkwngqM">视频</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="aws-quick-ai-12">AWS Quick：亚马逊的 AI 原生办公三件套，12 月开预览</h3>
+<p>微软有 Word、Google 有 Docs，现在亚马逊也要来分办公软件这杯羹了。AWS 在 re:Invent 上发布了 Quick Docs、Quick Sheets 和 Quick Slides，挂在 AWS Quick 这个 AI 办公空间下。跟对手最大的不同：AI agent 不是侧边栏里的聊天框，而是直接在文档里拥有自己的光标，跟你一起改稿、更新表格、回评论；Quick Sheets 号称支持 500+ 个标准函数，还能直连业务数据源做实时同步。Quick Docs 12 月进预览，Sheets 和 Slides 2027 年 1 月跟上；商业版 $3–40/用户/月，另收 $250/月账户费，支持导入导出 Office 格式。个人用户先别急，这是冲着企业席位去的，但微软续约谈判时多了一个压价的筹码。<a href="https://yourstory.com/ai-story/ai-native-office-apps-amazon-microsoft-google">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="codex-100-chatgpt-credits">Codex 学生：美国/加拿大在读学生领 $100 ChatGPT credits</h3>
+<p>一句话：OpenAI 给美加在读大学生的 Codex 福利，$100 ChatGPT credits（2,500 credits），能直接在 Codex 里花。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 <a href="https://perq.sh/compare/openai-vs-anthropic-vs-gemini-api-credits">Codex for Students 页面</a>，点 Claim now，用 ChatGPT 账号登录，再用学校邮箱过 SheerID 学生验证，credits 自动加到账号上</li>
+<li><strong>有效期</strong>：领到后 12 个月内有效（截至撰写时）</li>
+<li><strong>适合谁</strong>：在美国或加拿大读学位、能过 SheerID 验证的学生；国内学生领不了，别白跑一趟</li>
+</ul>
+<h3 id="openai-1000-api-credits">OpenAI 研究员计划：最多 $1,000 API credits</h3>
+<p>一句话：资源有限的研究者可以向 OpenAI 申请 API credits，白拿额度做研究。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 OpenAI Researcher Access Program 的申请表里提交申请，按季度评审，通过后最多拿 $1,000 API credits</li>
+<li><strong>有效期</strong>：获批后 12 个月内有效（截至撰写时）</li>
+<li><strong>适合谁</strong>：做研究但缺算力预算的人；申请要写清楚研究内容，不是注册就给</li>
+</ul>
+<h3 id="openai-token">OpenAI 免费每日 token 额度：开数据共享就送</h3>
+<p>一句话：OpenAI 给愿意共享流量的 API 组织每天送免费 token 额度，不用申请，符合条件就有。</p>
+<ul>
+<li><strong>怎么薅</strong>：登录 OpenAI API 账号，进组织设置里打开数据共享（data sharing），再看设置里有没有出现免费每日用量的提示，有就直接用</li>
+<li><strong>有效期</strong>：长期有效，每天刷新（截至撰写时）</li>
+<li><strong>适合谁</strong>：已经有 OpenAI API 账号、愿意共享流量换额度的人；免费额度覆盖部分模型，每天约 100 万 tokens 起步，具体看账号显示</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="voltagentawesome-design-md134-agent">VoltAgent/awesome-design-md：134 套大厂设计语言，丢给 agent 照着抄</h3>
+<p>一句话介绍：134 份 DESIGN.md，Anthropic、OpenAI、DeepSeek、Linear、Vercel 等知名网站的设计语言拆解。解决什么问题：AI 生成的页面每次都长得不一样、毫无设计感——丢一份 DESIGN.md 进项目根目录，agent 就按这套配色、字体和排版规矩出活。⭐ 约 134,703（截至撰写时）。适合：天天让 agent 写页面的开发者和独立开发者。<a href="https://github.com/VoltAgent/awesome-design-md">项目地址</a></p>
+<h3 id="andrewyngopenworkerandrew-ng-ai">andrewyng/openworker：Andrew Ng 的桌面 AI 同事</h3>
+<p>一句话介绍：吴恩达团队做的桌面 AI 同事应用加 Harness SDK，能研究、写文档、审代码、跨 GitHub/Slack/邮件干活。解决什么问题：agent 散在各处、权限失控——它跑在你自己机器上，云端或本地模型（Ollama）任选，敏感操作要你审批，命令可以关进沙箱里跑。⭐ 约 20,755（截至撰写时）。适合：想让 agent 接手日常杂活、又不想把数据和钥匙交出去的人。<a href="https://github.com/andrewyng/openworker">项目地址</a></p>
+<h3 id="docmostdocmost-notion">docmost/docmost：自托管的开源 Notion 平替</h3>
+<p>一句话介绍：开源协作文档与知识库软件，实时协同编辑、权限管理、嵌套页面全都有。解决什么问题：团队知识库不想放 Notion 上、又不想自己从零搭——拉起来就能用，数据在自己手里。⭐ 约 22,515（截至撰写时）。适合：想自托管团队 wiki 或文档站的开发者和小团队。<a href="https://github.com/docmost/docmost">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="openbmbminicpm5-15b-a25b15b-agent">openbmb/MiniCPM5-15B-A2.5B：15B 参数、手机上跑的 agent 模型</h3>
+<p>是什么：面壁智能的 MiniCPM5 系列新模型，15B 总参数、每 token 只激活 2.5B 的 MoE，专为端侧 agent 设计。能干嘛：本地跑，手机和 PC 上都能跑 agent 任务——规划、调工具、一步步干完活，数据不出设备；iPhone 18 Pro Max 上解码 52 tokens/s，约 3GB 内存占用下也有 30 tokens/s；CMO 2026 决赛 123/126 拿了金牌认证，IMO 2026 自评 32 分、超过 29 分的金牌线，524K 上下文。下载量约 6.25k、点赞 724（截至撰写时）。适合：想在本地设备上跑 agent、又不想把数据送上云的人。<a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">模型地址</a></p>
+<h2 id="weavon">🛠️ 值得一试的工具：Weavon</h2>
+<p>是什么：Pandoc 3.13 的 Rust 平替，9.3MB 一个二进制，129 种格式，内嵌 PDF 引擎，出 PDF 不用装 TeX。解决什么痛点：文档转换流水线里 Pandoc 又大又慢，装个 TeX 环境更痛苦，CI 里每次都要现装一堆东西。免费额度：开源免费，MIT/Apache 双协议。</p>
+<p><strong>verdict：值得试</strong>——99.93% 兼容（65,891/65,937 个测试单元通过，65,776 个字节级一致），1MB 文档比 Pandoc 快 15–50 倍；<code>curl -fsSL https://weavon.org/install.sh | sh -s -- --as-pandoc</code> 一条命令就能把 <code>pandoc</code> 接管过去，现有脚本不用改。但它才 v0.2.0，关键文档先进生产前，先拿自己的语料跑一遍对照。<a href="https://github.com/weavon/weavon">项目地址</a></p>
+<h2 id="3-geminivertex-ai">🎓 3 分钟小教程：给你的 Gemini/Vertex AI 账单装个真刹车</h2>
+<p><strong>前置条件</strong>：一个 Google Cloud 项目 + Billing 操作权限</p>
+<ol>
+<li>打开 Google Cloud Console → Billing → Budgets &amp; alerts，点创建预算，类型选 <strong>Spend cap（支出上限）</strong>，不是普通的预算提醒</li>
+<li>选一个项目 + 一个服务：Gemini API、Gemini Enterprise Agent Platform（Vertex AI）、Cloud Run、Cloud Run functions 四选一</li>
+<li>把上限金额设在你能承受的数以下，别设成心理价位——cap 按预估成本几分钟内触发，会暂停新请求</li>
+<li>保存后确认状态正常，然后去跑个小任务验证它确实会拦</li>
+</ol>
+<p><strong>预期效果</strong>：下次再有任务失控，几分钟内就被掐断，不会像今天社区里那位老哥一样，提醒晚了 10 小时、醒来欠了 C$76K 还进了催收。注意：在途请求和预留资源 cap 管不住，预算提醒也照样有延迟——cap 是刹车，不是保险。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-05-daily.html">AI 码力日报 · 2026年12月5日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-05-daily.html">AI 码力日报 · 2026年12月5日</a></li>
+<li><a href="../posts/2026-12-04-daily.html">AI 码力日报 · 2026年12月4日</a></li>
+<li><a href="../posts/2026-12-03-daily.html">AI 码力日报 · 2026年12月3日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

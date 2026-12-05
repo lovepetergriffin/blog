@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码 - 互联网指南</title>
+<meta name="description" content="Claude Opus 4.5 在 2026 年 11 月 24 日发布，API 价格从 $15/$75 降到 $5/$25 每百万 token，还多了 effort 参数可以自己调「用多大力气」。这篇讲它到底强在哪、跟 Sonnet 4.5 怎么选、Claude Code 里怎么用最划算。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/claude-opus-4-5-guide.html">
+<meta property="og:title" content="Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码 - 互联网指南"><meta property="og:description" content="Claude Opus 4.5 在 2026 年 11 月 24 日发布，API 价格从 $15/$75 降到 $5/$25 每百万 token，还多了 effort 参数可以自己调「用多大力气」。这篇讲它到底强在哪、跟 Sonnet 4.5 怎么选、Claude Code 里怎么用最划算。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 上手教程</div>
+    <h1>Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码</h1>
+    <div class="meta"><time>发布于 2026-12-05</time><span class="difficulty">进阶</span><a class="tag" href="/guides/">Claude Opus 4.5</a><a class="tag" href="/guides/">Claude Code</a><a class="tag" href="/guides/">Anthropic</a><a class="tag" href="/guides/">AI 编程</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>Claude Opus 4.5 是 Anthropic 在 2026 年 11 月 24 日发布的新旗舰模型，最大的变化不是跑分，而是价格——API 从每百万 token 输入 $15、输出 $75 降到 $5/$25，降了三分之二，旗舰模型第一次便宜到可以当日常主力用。</strong> 再加上新出的 effort 参数，你可以自己决定让它「花多大力气」干活：日常改动用中档力气，价格接近 Sonnet；多系统大 bug 再开满。</p>
+<p>跟你有啥关系：如果你用 Claude Code 写代码，Opus 4.5 直接改变了你的成本账。以前 Opus 是「留给最难的问题」的奢侈品，现在它离 Sonnet 只差不到两倍价格，而在中等 effort 下能用比 Sonnet 少 76% 的输出 token 拿到同样的 SWE-bench Verified 分数。换句话说，选模型这件事从「挑便宜的还是挑强的」变成了一道可以调参数的题。</p>
+<h2 id="opus-45">Opus 4.5 到底发布了什么</h2>
+<p>2026 年 11 月 24 日，Anthropic 正式发布 Claude Opus 4.5，同步上线 Claude 应用、API 和三大云平台，API 里的模型名是 <code>claude-opus-4-5-20251101</code>。官方定位是「世界上最强的编程、Agent 和电脑操作模型」，同时在深度研究、幻灯片和电子表格这类日常任务上也有明显提升。</p>
+<p>发布时一起升级的还有三块：</p>
+<ul>
+<li><strong>Claude Developer Platform：</strong> 多了 effort 参数、上下文压缩、进阶工具调用等 Agent 长跑工具。</li>
+<li><strong>Claude Code：</strong> Plan Mode 更精准、桌面 App 可以并行跑多个会话。</li>
+<li><strong>消费级应用：</strong> 长对话不再撞墙、Claude for Chrome 向全部 Max 用户开放、Claude for Excel 测试版扩大到 Max、Team 和 Enterprise 用户。</li>
+</ul>
+<h2 id="sonnet-45-opus-41">价格降了多少：跟 Sonnet 4.5 和 Opus 4.1 横向比</h2>
+<p>先看官方定价（每百万 token，截至撰写时 2026-12-05）：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus 4.1（上一代旗舰）</td>
+<td>$15</td>
+<td>$75</td>
+</tr>
+<tr>
+<td><strong>Opus 4.5</strong></td>
+<td><strong>$5</strong></td>
+<td><strong>$25</strong></td>
+</tr>
+<tr>
+<td>Sonnet 4.5（日常主力）</td>
+<td>$3</td>
+<td>$15</td>
+</tr>
+</tbody>
+</table>
+<p>Opus 4.5 比上一代便宜了三分之二，比 Sonnet 4.5 贵不到两倍。以前 Opus 是 Sonnet 五倍的价格，现在差距收窄到 1.7 倍左右——这就是它能进日常工作流的原因。</p>
+<p>更重要的是 token 用量本身也降了：Anthropic 说 Opus 4.5 用比前代少得多的 token 就能达到相同甚至更好的结果，写代码时更少走回头路、更少冗余探索、推理更简洁。单价降了，用量也降了，两项叠加才是真实的成本变化。</p>
+<h2 id="effort">effort 参数：第一次可以自己调「用多大力气」</h2>
+<p>这次发布里最值得理解的新东西是 API 上的 <strong>effort 参数</strong>。以前你选模型就是选档位；现在同一个模型可以按任务调档：</p>
+<ul>
+<li><strong>中等 effort：</strong> Opus 4.5 在 SWE-bench Verified 上追平 Sonnet 4.5 的最好成绩，但输出 token 少 76%。</li>
+<li><strong>最高 effort：</strong> 比 Sonnet 4.5 高 4.3 个百分点，同时输出 token 还是少 48%。</li>
+</ul>
+<p>长周期编程任务上，官方称 token 用量比前代最多少 65%。这个参数的意义是：你不用再为「这个任务值不值得上 Opus」纠结——日常小改动用中等 effort，花的是接近 Sonnet 的钱；真正难的多系统 bug 再开到最高。</p>
+<p>对 Claude Code 用户来说，effort 不是要你去 API 里手动调的抽象概念，它对应的是你每天都在做的选择：简单任务用 Sonnet、困难任务切 Opus。现在这个选择的代价变小了，切过去的门槛也低了。</p>
+<h2 id="opus-45_1">Opus 4.5 强在哪：官方数据与需要打折听的部分</h2>
+<p>先说官方给出的成绩（都是 Anthropic 自己公布的数字，第三方独立复现还没跟上，先当方向看、别当定论）：</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<ul>
+<li><strong>真实软件工程测试 state-of-the-art：</strong> SWE-bench Verified 等真实工程基准上是目前最强；SWE-bench 多语言榜单上 8 门语言里 7 门第一。</li>
+<li><strong>招人考试超过人类最高分：</strong> Anthropic 拿它考自己给性能工程候选人的高难度带回家考试，2 小时限时内，Opus 4.5 的分数超过了有史以来任何一位人类候选人。官方自己也提醒，这只测技术能力和限时判断，不测协作和多年积累的直觉。</li>
+<li><strong>Agent 长跑能力：</strong> 结合上下文管理、记忆能力和 subagent 编排，深度研究类评估提升了近 15 个百分点；官方称它很擅长管理一队 subagent 做复杂的多 Agent 系统。</li>
+<li><strong>抗提示词注入：</strong> 系统卡片里说这是 Anthropic 迄今对齐最稳健的模型，对提示词注入攻击的抵抗力是目前前沿模型里最强的。</li>
+</ul>
+<p>打折听的部分：所有跑分都是官方口径，SWE-bench 这类基准和真实工作之间永远有距离；「超过人类候选人」听着炸裂，但那是一场限时技术考试，不是真实项目。真正值得你信的信号是 11 月 24 日之后两周里早期用户的反馈：处理含糊需求更稳、多系统复杂 bug 能自己定位、长对话不再被打断。这些反馈和官方说法方向一致。</p>
+<h2 id="claude-code-opus-45">Claude Code 里 Opus 4.5 的两个具体升级</h2>
+<p><strong>第一，Plan Mode 现在会生成可编辑的 plan.md。</strong> 以前 Plan Mode 是口头计划，现在 Claude 会先问清楚澄清问题，然后生成一份你可以改的 plan.md 文件，确认后再执行。对复杂重构来说，这等于把「先想清楚再动手」落到了文件里，改计划比改代码便宜得多。</p>
+<p><strong>第二，Claude Code 进了桌面 App，可以并行跑多个会话。</strong> 一个 Agent 修 bug、一个查 GitHub、一个更新文档，本地和远程会话可以同时跑。这是 Opus 4.5 长跑能力的产品化：模型能跑更久不出错，产品就敢让你并行开多个长任务。</p>
+<p>另外两个配套变化：</p>
+<ul>
+<li><strong>Opus 专属用量上限取消了。</strong> 对能用 Opus 4.5 的 Claude 和 Claude Code 用户，Anthropic 移除了 Opus 相关的单独限制；Max 和 Team Premium 用户的整体用量上限也提高了，官方说法是「你手里的 Opus token 数量大概和以前 Sonnet 的数量差不多」。意思是：现在可以拿 Opus 当日常主力，不用再省着用。</li>
+<li><strong>长对话自动压缩上下文。</strong> Claude 应用里长对话不再撞墙，模型会在需要时自动总结前面的上下文接着聊。配合 Claude for Chrome（现向全部 Max 用户开放）和 Claude for Excel 测试版（扩大到 Max、Team、Enterprise），Opus 4.5 的长任务能力落到了更多场景。</li>
+</ul>
+<h2 id="opus-45-sonnet-45">Opus 4.5 和 Sonnet 4.5 怎么选：一个简单的决策表</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>选谁</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常小改动、修简单 bug、写测试</td>
+<td>Sonnet 4.5</td>
+<td>够用，便宜</td>
+</tr>
+<tr>
+<td>同样的活但想少花 token</td>
+<td>Opus 4.5 中等 effort</td>
+<td>分数持平，输出 token 少 76%</td>
+</tr>
+<tr>
+<td>多系统联动的复杂 bug</td>
+<td>Opus 4.5 高 effort</td>
+<td>比 Sonnet 高 4.3 个百分点</td>
+</tr>
+<tr>
+<td>含糊需求、需求本身没想清楚</td>
+<td>Opus 4.5</td>
+<td>早期反馈里这项提升最明显</td>
+</tr>
+<tr>
+<td>长跑 Agent、多 subagent 协作</td>
+<td>Opus 4.5</td>
+<td>上下文管理与 subagent 编排是这次的重点</td>
+</tr>
+<tr>
+<td>预算卡得很死、量大管饱</td>
+<td>Sonnet 4.5</td>
+<td>单价还是更低</td>
+</tr>
+</tbody>
+</table>
+<p>实操建议：</p>
+<ol>
+<li><strong>默认 Sonnet，卡住了再切 Opus。</strong> 大部分日常活 Sonnet 足够，Opus 留给 Sonnet 两轮还没搞定的任务。</li>
+<li><strong>复杂重构先走 Plan Mode。</strong> 让 Opus 4.5 先出 plan.md，你改完计划再执行，比直接让它动手便宜，也比返工便宜。</li>
+<li><strong>长任务拆成并行会话。</strong> 桌面 App 现在支持多会话并行，修 bug、查资料、写文档可以同时跑，别再一个会话里串行等。</li>
+<li><strong>别把 Opus 当 Sonnet 的平替全量切换。</strong> 单价还是贵 1.7 倍，量大的机械活（批量改格式、简单生成）没必要上 Opus。</li>
+<li><strong>API 用户记得用 effort 参数。</strong> 同一个任务，中等 effort 和最高 effort 的成本差得很多，先按中等跑，跑不通再加力。</li>
+</ol>
+<h2 id="opus-45_2">如果你还没用上 Opus 4.5</h2>
+<p>Opus 4.5 已经在 Claude 应用、API（<code>claude-opus-4-5-20251101</code>）和三大云平台上线。Claude Code 用户直接在模型选择里切过去就能用；API 用户调用时加上 effort 参数就能控制成本。</p>
+<p>如果你是 Claude Code 新手，先把基础打牢再谈模型选择：<a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略</a>讲安装和国产模型配置，<a href="/guides/claude-code-workflow.html">Claude Code 高效工作流</a>讲从安装到第一个 PR 的完整流程，<a href="/guides/claude-code-slash-commands.html">Claude Code 自定义命令全解析</a>讲斜杠命令。模型再强，工作流不对也发挥不出来。</p>
+<p>还有一个提醒：Claude 账号有封号风险，尤其是地区和支付信息对不上的情况。用 Opus 4.5 之前，先看 <a href="/guides/claude-anti-ban-guide.html">Claude 防封号完全指南</a>，别让一个好模型因为账号问题用不上。</p>
+<h2 id="_1">一句话总结</h2>
+<p>Opus 4.5 的发布不是一次普通的模型升级，而是一次重新定价：旗舰模型降价三分之二、用量上限取消、再加一个可以自己调 effort 的旋钮，Opus 第一次从「留给最难任务的奢侈品」变成了「日常也能用的主力」。选模型的方法也跟着变了——不再是 Sonnet 还是 Opus 的二选一，而是按任务难度调 effort：日常用中等、硬仗开最高。</p>
+<p>信息口径截至 2026-12-05，价格与跑分来自 Anthropic 2026-11-24 官方发布《Introducing Claude Opus 4.5》，跑分均为官方自测数据、第三方独立复现尚未公布；Claude 订阅档位与用量限制以 claude.com 实时页面为准。</p>
+<p>相关阅读：</p>
+<ul>
+<li><a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南：12 款主流工具横评</a></li>
+<li><a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略</a></li>
+<li><a href="/guides/claude-code-workflow.html">Claude Code 高效工作流：从安装到第一个 PR</a></li>
+<li><a href="/guides/claude-anti-ban-guide.html">Claude 防封号完全指南</a></li>
+<li><a href="/guides/cursor-grok-build-pricing-guide.html">Cursor 改名 Grok Build 了：2026 年 12 月最新价格与免费额度全解析</a></li>
+</ul>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解</a></li><li><a href="/guides/claude-unban-guide.html">Claude 账号被封了怎么办：申诉解封与防再封全流程</a></li><li><a href="/guides/qwen-kimi-cli-guide.html">国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程</a></li><li><a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程：一年几十块的 AI 编程方案，从配置到省钱一次讲透</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
