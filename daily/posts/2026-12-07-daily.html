@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月7日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 和 SpaceX 和解，GPT-6 全家留在 Grok Build；Claude 挖出 macOS 0-day 直通免密 root；Mistral Vibe 冲上 HN 首页；Step 5 用一半 token 干同样的活。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-07-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-07.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月7日","description":"OpenAI 和 SpaceX 和解，GPT-6 全家留在 Grok Build；Claude 挖出 macOS 0-day 直通免密 root；Mistral Vibe 冲上 HN 首页；Step 5 用一半 token 干同样的活。","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-07-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-07.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月7日</h1>
+    <div class="meta"><time>2026-12-07</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-07.svg" alt="AI 码力日报 · 2026年12月7日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 和 SpaceX 达成新协议：GPT-6 全家留在 Grok Build，Astra 还要向更多开发者开放</li>
+<li>Claude 挖出 macOS 0-day 漏洞 CVE-2026-43783：本地用户能拿到免密 root shell，现已修复</li>
+<li>Mistral Vibe 冲上 HN 首页：专治"大代码库"的 coding agent，Pro 每月 $14.99</li>
+<li>Step 5 发布：Terminal-Bench 44.4%，每任务 token 比 Preview 少一半</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai-spacex-gpt-6-grok-build">OpenAI：和 SpaceX 和解了，GPT-6 全家留在 Grok Build</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你在 Grok Build（原 Cursor）里用 OpenAI 的模型，断供的警报解除了，Astra 以后还更好拿。12 月 2 日 OpenAI 更新了之前的决定：已和 SpaceX 达成新协议，OpenAI 模型继续留在 Grok Build，而且 Astra 的开放范围还要扩大到更多开发者和企业。这出戏反转了两次：8 月 SpaceX 以 600 亿美元收购 Cursor 后，OpenAI 以"无法确信对方会按条款使用模型"为由通知断约，原定 11 月 12 日切断；11 月 12 日又临时延期；12 月 2 日彻底和解。新协议加了更严的使用保护条款，但财务细节双方都没公布。注意账单：OpenAI 模型在 Grok Build 里算第三方模型，Free 和 Plus 档根本没有，Premium（$30/月）以上才能用，按 API 官方价从预付 credit 里扣，团队用户每百万 token 还要再交 $0.25 平台费。<a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/">原文链接</a></p>
+<h3 id="anthropicclaude-macos-0-day-root">Anthropic：Claude 挖出 macOS 0-day，本地提权直通免密 root</h3>
+<p><span class="why-label">跟你有啥关系</span>：这是 agent 找逻辑漏洞最硬的一次实绩——不是跑分，是真挖出了在用的系统里的 0-day，而且已经修了。Anthropic 的 Frontier Red Team 12 月 2 日披露：把 Claude 放进标准 agent 代码审查流程（Claude Code），无提示复现了 21 个历史开源逻辑 bug 里的 11 个，同一环境下模糊测试和符号执行一个都没找到。再往真系统上跑，Claude 独立挖出了 macOS DesktopServicesHelper 里的 CVE-2026-43783：本地用户（含 nobody）能接管非 SIP 保护文件、拉起免密 root shell，现已修复；芯片信任根 Caliptra 的 Rust 固件里也有一个 TOCTOU 漏洞 CVE-2026-11835，能让未验证固件被执行，同样已修复。eBPF 和 Rust 编译器里也各有新发现。我的看法：安全团队以后得多一道工序——把 agent 当成不知疲倦的初级审计员，先扫一遍再让人看。<a href="https://mlq.ai/news/anthropics-claude-code-finds-0-day-logic-bugs-in-macos-and-caliptra/">原文链接</a></p>
+<h3 id="google-300-11-16-gemini">Google：云上 $300 新手额度，11 月 16 日起不再替 Gemini 买单</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你打算拿 Google Cloud 的 $300 迎新额度去跑 Gemini API，这条路 11 月 16 日已经堵死了，别再按老攻略走。12 月 6 日一篇核对了官方文档的文章翻出了这条规则：2026 年 11 月 16 日起新注册的免费试用或升级账单账号，$300 额度不能用于 Gemini Platform（原 Vertex AI）；走 Google AI Studio 单独计费的 Gemini API 用量也被排除在外。真正零成本的路还剩几条，都是官方免费层：Google AI Studio 的 Flash / Flash-Lite 免费档（每天午夜 PT 重置，但提示可能被拿去训练）、OpenRouter 的 <code>:free</code> 模型（零余额账号每天 50 次，买过 $10 credit 后每天 1000 次）、Cloudflare Workers AI（每天 10,000 Neurons，UTC 零点重置）、Groq 的免费档。提醒一句：免费层基本都会记录或拿提示做训练，私密代码别往上送。<a href="https://dev.to/tomtoptomtop/google-clouds-300-credit-now-blocks-vertex-ai-gemini-nov-16-rule-4-real-0-no-card-llm-apis-3p5a">原文链接</a></p>
+<h3 id="mistral-vibe-coding-agenthn-437">Mistral Vibe：专治"大代码库"的 coding agent，HN 437 分</h3>
+<p><span class="why-label">跟你有啥关系</span>：你的痛点如果不是"写不出函数"，而是"这个仓库太大、历史太久，agent 一改就踩雷"，Mistral 这次就是冲着这个来的。12 月 5 日，"Mistral Vibe: The coding agent for chonky codebases" 冲上 HN 首页，到 12 月 6 日拿到 437 分、152 条评论。Vibe 是 Le Chat 改名后的新身份，定位是长程任务 agent：先读你的架构、学你的约定、拉你的工单，再动手写代码、跑测试、开 PR，底层模型是 Mistral Large 4。Pro $14.99/月、Team $24.99/人/月，另有免费档；终端、网页、VS Code、Slack 都有，Linux 和移动端还在路上。先泼两盆冷水：产品页上没有任何跑分，能力全是宣传口径；有开发者拿它和 Claude Code 同仓库跑了一周，结论是聊天质量差不多，写代码的决策明显弱一档。而且 12 月 1 日起，第三方工具里用 Mistral 模型不再走 Vibe 额度，改扣每月免费 API 额度，已有订阅用户为此退订。先拿免费档在自己的仓库里试，别急着切主力。<a href="https://grafy.ai/news/mistral-launches-vibe-a-coding-agent-for-large-codebases">原文链接</a></p>
+<h3 id="freehand200-bash">微软开源 FreeHand：200 词提示 + 一个 bash，跑分反超一线工具</h3>
+<p><span class="why-label">跟你有啥关系</span>：这可能是今年最反直觉的 agent 实验——提示词越少、工具越少，前沿模型反而跑得越好、越便宜。微软研究院 12 月开源了 FreeHand，核心理念就一句：给模型约 200 词的运行时说明、一个 bash 工具、自己管上下文的权力，剩下的全让模型自己定。11 组对照（5 个基准 × GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon）里，FreeHand 在每一组都是最高分、最低成本、平均最快：平均分 63.2%、单任务均价 $3.23；Terminal-Bench 4 上 GPT-6-astra 57.1% 对 Codex 54.6%，成本 $3.12 对 $5.88。代价也写得很直白：FreeHand 没有沙箱、没有审批，命令直接以你的权限跑，不信任的代码必须放容器或虚拟机里。而且这招只对前沿模型管用，换小模型还是老牌 harness 更稳。能跑 GPT-6-astra 或 Opus 5.5 的话，<code>pip install freehand-ai</code> 值得一试。<a href="https://github.com/microsoft/FreeHand">原文链接</a></p>
+<h3 id="stepfun-step-5-tokenterminal-bench-444">StepFun Step 5：用一半 token，Terminal-Bench 冲到 44.4%</h3>
+<p><span class="why-label">跟你有啥关系</span>：国产旗舰的竞争点变了——不再比谁分高，而是比谁用更少的 token 干同样的活，账单直接受益。StepFun 12 月 1 日发布 Step 5，600B 总参数、每 token 只激活 27B，1M 上下文，价格和 Preview 持平：输入 $1.00、输出 $2.70、缓存 $0.10（每百万 token）。官方跑分（Artificial Analysis 独立测的 Intelligence Index 也有份）：指数 40 分，比 Preview 的 29 涨了 11 分，比 Qwen4 Max 的 43 低 3 分；Terminal-Bench 4.1 从 33.8% 涨到 44.4%，单任务成本从 $8.69 降到 $5.30；DeepSWE 74.8%、FrontierCode-AA 2.0 25.1%，平均每任务输出 token 少 53%。但注意两点：权重还没放出来，目前只能走 API（StepFun 自家、OpenRouter、阿里百炼、腾讯 TokenHub 都有）；独立榜单上它排在 96 个闭源模型里的第 57 位，中游水平，别当旗舰追。<a href="http://i10x.ai/news/stepfun-step-5-hungerg-price-benchmarks-cost-per-task">原文链接</a></p>
+<h3 id="openai-mcpfs-mcp">OpenAI 开源 mcpfs：把 MCP 服务器挂成只读文件系统</h3>
+<p><span class="why-label">跟你有啥关系</span>：你的 agent 不用再学 MCP 协议了——服务器上的工具、资源、技能直接变成文件和脚本，<code>ls</code>、<code>grep</code>、管道就能用。OpenAI 12 月 1 日开源了 mcpfs（Rust 写成，Apache 2.0）：通过 FUSE 3 挂到本地，或经 virtio-fs 供虚拟机里的 agent 用。挂载后，MCP 工具变成可执行的 Bash 脚本（名字、描述、参数都写在注释里），资源变成普通文件，技能变成带 SHA-256 校验的目录；多个服务器可以合挂到一棵树，名字撞了自动加前缀。README 自己先说了：这只是个 developer demo，没到生产可用的程度，只挂你信任的服务器；挂载时要先拉一遍整个目录，慢服务器会拖慢启动；单次工具调用 5 秒超时。做沙箱 agent 或想把 MCP 接进 shell 脚本的人可以先玩起来，别上生产。<a href="https://github.com/openai/mcpfs">原文链接</a></p>
+<h3 id="xai-grok-for-builders-grok-ultra">xAI 上线 Grok for Builders：入选就送 Grok Ultra</h3>
+<p><span class="why-label">跟你有啥关系</span>：给开源项目做贡献的开发者，现在能白拿一套每月 $200 的 Grok 全家桶。Grok Build 团队 12 月 4 日上线 Grok for Builders 计划，面向开发者和开源维护者：入选者能优先体验新模型和新功能、直接对接产品团队，还送一个 Grok Ultra 订阅（每月 $200，Grok Build + Grok API + Grok 对话共享一个用量池）。但注意：OpenAI 的 Astra 和 Sol 在 Grok Build 里仍然要从预付 credit 按 API 官方价另付，Ultra 订阅不包这部分。申请入口在 Grok Build 官网的项目页上，条件没细说，估计要看你的项目和贡献记录。<a href="http://i10x.ai/news/openai-models-return-grok-build-gpt-6-2-astra-sol-cost-teams">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="grok-build-209">Grok Build 2.0.9：终端里查版本、攒规则、按序号恢复会话</h3>
+<p>12 月 3 日的这版全是终端用户的小确幸：<code>grok about</code> 一条命令看版本、账号和系统信息，还能出 JSON 给脚本用；<code>grok generate-rule</code> 交互式帮你写项目或用户规则文件，不用再手写格式；<code>--resume=-N</code> 按序号恢复最近第 N 个会话，找上周的活儿不用翻历史了。同一版还把 workflow 名字写进了 <code>--tools</code> 和 <code>--disallowed-tools</code>。如果你还在用旧版 Cursor CLI，<code>cursor-agent update --channel grok</code> 就能切到统一版，设置、MCP 服务器、skill、hook 和会话都保留。<a href="https://grok.com/product/build/changelog">更新日志</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-827-agent-89-pipeline-15">HN 827 分：工程师用 agent 造工程物理引擎，89 步 pipeline 被砍到 15 步</h3>
+<p>一位机械/产品设计工程师发帖讲自己用 coding agent 造工程物理引擎：1000+ 次 agent 会话，确定性求解器负责算数，agent 负责搭架构、写胶水代码。HN 上 827 分、433 条评论，火的是他的结论：agent 干掉的是简单活，剩下的全是硬决策；而且模型每半年就吃掉你的脚手架一次——他精心搭的 89 步无状态 pipeline，上线第二周就被新模型砍到 15 步，删了约 10 万行代码。评论区一边倒的共识：这波变化里，架构判断和验收标准才是人的护城河，写代码本身正在变成可外包的环节。<a href="https://genisisiq.com/hackernews/ai/2026-12-04/">原帖讨论</a></p>
+<h3 id="hn-404-ai">HN 404 分："智力债务"——AI 帮你写得越漂亮，你欠的理解越多</h3>
+<p>一篇长文把技术债的概念续到了 AI 时代：AI 辅助写出来的东西越 polished，你自己的理解缺口就藏得越深，作者管这叫"智力债务"（intellectual debt）。帖子 404 分、304 条评论，评论区吵成了两派：一派说自己的设计品味正在被模型建议顶替，写出来的东西自己都不完全懂；另一派反问——如果 agent 能一直维护、甚至重写这段代码，人还非得自己还这笔债吗？务实派的折中方案倒是挺一致的：核心设计自己攥着，测试和重要代码自己审，低风险实现再交给 agent。还没想好自己站哪边的人，先把这帖子存下来。<a href="https://genisisiq.com/hackernews/ai/2026-12-04/">原帖讨论</a></p>
+<h3 id="dwarkesh-patel">Dwarkesh Patel：实验室该把内部更强的模型放出来了</h3>
+<p>知名播客主 Dwarkesh Patel 12 月 2 日发长文，HN 上 660 分、417 条评论，核心论点就一句：前沿实验室手里很可能攥着比已发布版本更强的内部 checkpoint，"为了安全先压着"这个说法站不住脚，应该放出来。他的靶子正好打在 Anthropic 上周的节奏上——Amodei 刚发了《必须给前沿踩刹车（下）》，还把下一代预训练推迟了至少六周。评论区有人帮他算账：Anthropic 自己的数据说内部版到公开发布的差距大约是 100 天，是几个月、不是一代；也有人反驳，内部模型没经过完整的安全评估，放出来本身就是风险。两边都没说服对方，但"内部与外部的差距到底有多大"这个问题，算是被摆到台面上了。<a href="https://aidigest.shelfcritter.com/digest/2026-12-03">原帖讨论</a></p>
+<h3 id="hnvibe-coding">HN：vibe coding 的光谱——从逐行审代码，到几乎不看</h3>
+<p>12 月 4 日 HN 上最热的帖子之一（236 分）聊的是 vibe coding 的"审查光谱"：有人逐行审 agent 的每一处改动，有人基本不看就直接部署，中间还有各种程度的抽查。一位评论者说，工作场所的压力正在把人往"少审"的那头推；另一位分享了自己的土办法：用 CLAUDE.md 规则强制 agent 改代码时同步更新文档，再把 skill 文件指向仓库里现成的代码模式，让 agent 照着抄而不是自由发挥。没有数据、没有标准答案，全是个人经验，但这正是这个话题的现状——大家都在边开飞机边换引擎。<a href="https://www.last30days.ai/research/vibe-coding">原帖讨论</a></p>
+<h3 id="show-hnyesmanclaude-code-yes">Show HN：Yesman——Claude Code 问一句，它答一句 Yes</h3>
+<p>如果你也被 Claude Code 的确认弹窗烦到过，这个小工具就是为你写的。Yesman 会自动替你回答 Claude Code 的权限确认，还能按时间或按次数设限。Show HN 上 6 分、12 条评论，讨论的焦点不是工具本身，而是"该不该这么干"：一派觉得 agent 总卡在确认上，Yesman 是刚需；另一派提醒，无条件放行等于把沙箱的门拆了，出一次事就够喝一壶。我的建议：只在一次性沙箱或虚拟机里开，别在放着真凭证、真数据的机器上用。<a href="https://genisisiq.com/hackernews/ai/2026-12-03/">原帖讨论</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="subqsavant400-token">SubQSavant：400 万 token 上下文，专啃仓库和文档</h3>
+<p>12 月 2 日 HN 上的一个新品：号称 400 万 token 上下文的模型，定位是仓库级和文档级问答，定价也比同类低。但评论区先泼了冷水：有人实测请求直接挂起，有人指出上下文超过 30 万 token 后，可靠性本来就会打折，还有人说之前问企业合作的事石沉大海。<span class="judge-label">我的判断</span>：400 万这个数字先当营销听，真正值钱的是它敢不敢把长上下文下的实测准确率贴出来——在那之前，别拿它当主力，先拿个不重要的仓库试试水。<a href="https://genisisiq.com/hackernews/ai/2026-12-02/">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="opencode-zendeepseek-v41-flash">OpenCode Zen：轮换免费模型，DeepSeek V4.1 Flash 免费薅</h3>
+<p>一句话：OpenCode 的 Zen 频道在轮换一批限时免费模型，其中就有 DeepSeek V4.1 Flash Free，还有腾讯 Hy4 flash Free 等，零成本试新模型的好机会。</p>
+<ul>
+<li><strong>怎么薅</strong>：装好 OpenCode，在模型列表里找标着 Free 的模型直接用，不用绑卡；<a href="https://opencode.ai">直达链接</a></li>
+<li><strong>有效期</strong>：轮换制、限时免费，随时可能下线，看到就用（截至撰写时）</li>
+<li><strong>适合谁</strong>：想零成本试 DeepSeek、Hy4 这些新模型的人；注意免费档的数据条款各家不同，私密代码别上</li>
+</ul>
+<h3 id="zed14-pro-5">Zed：14 天 Pro 试用，白送 $5 模型额度</h3>
+<p>一句话：Zed 的 Pro 试用 14 天，送 $5 托管模型额度，不用绑信用卡，够你把 Zed 的 agent 能力摸一遍。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Zed 官网开 Pro 试用，$5 额度自动到账；<a href="https://zed.dev">直达链接</a></li>
+<li><strong>有效期</strong>：试用 14 天，额度用完即止（截至撰写时）</li>
+<li><strong>适合谁</strong>：想试 Zed 的 agent 和协作功能、又不想先掏钱的人</li>
+</ul>
+<h3 id="kilo-codeauto-free">Kilo Code：Auto Free 路由，免费模型自动接</h3>
+<p>一句话：Kilo Code 的 Auto Free 路由会自动把你的请求发到免费模型网关上，BYOK 或本地模型也一样免费，等于一个零成本的 coding agent 入口。</p>
+<ul>
+<li><strong>怎么薅</strong>：装 Kilo Code 扩展，选 Auto Free 路由即可，不用绑卡；<a href="https://kilo.ai">直达链接</a></li>
+<li><strong>有效期</strong>：长期免费档（截至撰写时）</li>
+<li><strong>适合谁</strong>：预算为零、想先把 agent 工作流跑起来的人</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="rindigicm-architect-agent">RinDig/icm-architect：把任何流程和想法，设计成 agent 的工作区</h3>
+<p>一句话介绍。把一个流程、想法或问题设计成 ICM 工作区（文件夹结构本身就是 agent 架构），也可以把现有文件夹重构成 ICM 结构。解决什么问题：agent 在大项目里迷路的根因往往是结构乱，这个项目把"结构即架构"做成了可复用的 skill。⭐ 约 7,192（截至撰写时，12 月 6 日当天 +2,810）。适合：给 agent 搭长期项目骨架的人。<a href="https://github.com/RinDig/icm-architect">项目地址</a></p>
+<h3 id="w01fb0sspibot-ai-agent">w01fb0ss/PiBot：本地优先的 AI agent 小队，手机上批审批</h3>
+<p>一句话介绍。告诉 Pi 你要什么，一队 AI Bot 就在你自己的电脑上（macOS、Windows、Linux）分工干活，危险步骤先问你，手机上也能批。解决什么问题：想让多个 coding agent（Claude Code、Codex、Cursor、OpenCode、Antigravity 都能当 Bot）协同，又不想把代码和聊天记录交给别人的服务器。⭐ 约 862（截至撰写时）。适合：想在本地组一支 agent 小队、又看重审批和隐私的人。<a href="https://github.com/w01fb0ss/PiBot">项目地址</a></p>
+<h3 id="othmanadiplanning-with-files-agent">OthmanAdi/planning-with-files：给 agent 的持久文件式规划</h3>
+<p>一句话介绍。用文件给 AI coding agent 和长程任务做持久规划，任务做到一半断掉也能接着来。解决什么问题：长任务最怕上下文一断就从头再来，这个项目把规划落在文件里，agent 每次接着文件的状态走。⭐ 约 28,342（截至撰写时）。适合：跑长程 agent 任务、总被上下文丢失坑的人。<a href="https://github.com/OthmanAdi/planning-with-files">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="ibm-granitegranite-docling-v2-2bibm-2b">ibm-granite/granite-docling-v2-2b：IBM 的文档解析小模型，2B 参数本地能跑</h3>
+<p>是什么：IBM Granite 系列的 Docling v2，专做文档理解和解析——把 PDF、扫描件里的版式、表格、公式抽成结构化数据。能干嘛：本地跑，2B 参数对显存很友好，适合在自己的机器上批量处理文档，不用把文件发给第三方 API。👍 约 604、下载约 12,872（截至撰写时，12 月 6 日 HF 热榜）。适合谁：要批量啃 PDF、又不想把文档外发的人。<a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">模型地址</a></p>
+<h2 id="jundotomlx">🛠️ 值得一试的工具：jundot/omlx</h2>
+<p>是什么：Mac 上的本地 LLM 推理服务器，连续批处理 + KV 缓存冷热分层（热数据放内存、冷数据沉到 SSD，重启后还能接着用），菜单栏一点就能管，OpenAI 兼容接口直连 Claude Code、Codex、OpenCode 这些 agent。解决什么痛点：Mac 上本地跑模型最大的烦恼是显存不够、上下文一切就重算，omlx 的分层缓存让长对话和 agent 循环真正跑得起来，还支持多机分布式推理。免费额度：开源免费，Apache 2.0。</p>
+<p><strong>verdict：</strong> 值得试——有 Mac、想本地跑模型的人直接装；没 Mac 的话跟你没关系，不用看。</p>
+<h2 id="3-claude-code-harness-audit-agent">🎓 3 分钟小教程：用 Claude Code 的 harness-audit，给旧 agent 代码做个体检</h2>
+<p><strong>前置条件</strong>：Claude Code 2.1.335 或更新版；一个你写过 agent harness、skill 或 hook 的项目。</p>
+<ol>
+<li>升级 Claude Code 到最新版：<code>claude update</code></li>
+<li>在项目目录里跑：<code>/claude-api harness-audit</code></li>
+<li>它会扫一遍你的 agent harness 代码，找出按老模型习惯写的部分，逐条给出改法建议</li>
+<li>逐条过一遍建议，有道理的直接让它出 diff 应用，没道理的跳过</li>
+</ol>
+<p><strong>预期效果</strong>：旧 harness 代码按新模型的脾气改好一版，少踩"老写法在新模型上失灵"的坑；十来分钟就能跑完一个中小项目。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-06-daily.html">AI 码力日报 · 2026年12月6日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-06-daily.html">AI 码力日报 · 2026年12月6日</a></li>
+<li><a href="../posts/2026-12-05-daily.html">AI 码力日报 · 2026年12月5日</a></li>
+<li><a href="../posts/2026-12-04-daily.html">AI 码力日报 · 2026年12月4日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
