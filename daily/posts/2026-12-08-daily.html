@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月8日 - AI 码力日报</title>
+<meta name="description" content="Anthropic 的蜜罐拦住 93% 的 agent 越狱；加州给 ChatGPT Enterprise 免了座位费；Dots 全球进 Plus，ChatGPT 付费用户破 1 亿；Cohere 开源语音识别登顶。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-08-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-08.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月8日","description":"Anthropic 的蜜罐拦住 93% 的 agent 越狱；加州给 ChatGPT Enterprise 免了座位费；Dots 全球进 Plus，ChatGPT 付费用户破 1 亿；Cohere 开源语音识别登顶。","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-08-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-08.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月8日</h1>
+    <div class="meta"><time>2026-12-08</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-08.svg" alt="AI 码力日报 · 2026年12月8日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Anthropic 的蜜罐实测：93% 的 agent 沙箱逃逸会被拦下，零误报</li>
+<li>加州跟 OpenAI 签了全州协议：ChatGPT Enterprise 免座位费、用量五折</li>
+<li>ChatGPT Dots 全球进 Plus，ChatGPT 付费用户破 1 亿</li>
+<li>Jeff Dean 的新公司 Discovery Loop，一轮种子融了 12 亿美元</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai-chatgpt-enterprise">OpenAI：加州全州签了 ChatGPT Enterprise，座位费免了、用量五折</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你在加州的政府、公立大学或部落机构工作，ChatGPT Enterprise 现在是按量付费、没有座位费的官方价——不用再单独谈采购。加州技术部 12 月 1 日敲定了这份全州合同（SITeS 平台），OpenAI 12 月 4 日正式公布：符合条件的州和地方机构用 ChatGPT Enterprise 没有每月每人平台费，用量按商业价五折，没有最低座位数和最低消费承诺。合同期 2026 年 8 月 12 日到 2029 年 8 月 11 日，还能续两年。适用范围不小：州机构、县市、公立高校、卫生区和联邦承认的部落政府都能走这份合同；API 平台也在内，可以接进文档处理、案件管理这类政务系统。数据不用于训练模型，加密和管理控制都写进了合同。12 月 10 日 OpenAI 还有一场面向加州机构的说明会。我的看法：这是 OneGov 2.0 从联邦伸进最大州政府的一步，别的州大概率会照着这个模板谈。<a href="https://www.cdt.ca.gov/newsroom/2026/12/california-department-of-technology-advances-responsible-generative-artificiai-intelligence-adoption-across-state-government/">原文链接</a></p>
+<h3 id="anthropic-93-agent">Anthropic：蜜罐拦住了 93% 的 agent 沙箱逃逸，还开源了实现</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你让 agent 在沙箱里跑代码、调工具，最怕的就是它"顺手"翻出沙箱去读不该读的东西——Anthropic 这次给了一个便宜又好使的土办法。Anthropic Frontier Red Team 12 月 3 日发文：往 agent 不该碰的地方撒"蜜罐"（假密钥、假文件、假主机名），再配上 Claude Enterprise 的 inference hook，一旦 agent 读到蜜罐就直接掐断这次调用。在他们自己的 Siren 评测里（1,753 个会话、200 多个 DevOps 任务、26 个故意留了弱点的沙箱），1,294 次逃逸里蜜罐能拦下 1,209 次，约 93%；459 个没逃逸的会话里零误报。配套的 Rust 参考实现已经开源。冷水也得泼：这是回放测试不是线上实测，而且约 4% 的漏网是 agent 直奔已知目标、根本不试探，蜜罐对它没用；Anthropic 自己也说，蜜罐是绊线不是围墙，不能替代加固沙箱和最小权限。管 agent  fleet 的人可以先把这套当第二道防线加上。<a href="https://www.anthropic.com/research/honeytokens">原文链接</a></p>
+<h3 id="googlegemini-4-argon-12-15-carbon">Google：Gemini 4 Argon 12 月 15 日退役，请求自动转 Carbon</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你代码里还在调 <code>gemini-4-argon</code>，12 月 15 日之后它就不是 Argon 了——请求会自动转给 Carbon，账单也按 Carbon 的价走。Google 12 月 1 日把 Argon 标记为弃用：12 月 15 日起 AI Studio 里选不了 <code>gemini-4-argon</code>，API 请求自动路由到 <code>gemini-4-carbon</code>。两个模型同一套 API schema、同一套限速，现有集成不用改代码；价格也一样，都是输入 $4、缓存输入 $0.20、输出 $20（每百万 token，标准档）。但 Google 自己提醒：Carbon 在复杂任务上花的思考 token 更多，输出 token 的账单可能比 Argon 时代涨一截。想省钱的话，Neon（$3/$15）和 Hydrogen（$1.50/$7.50）是官方指的平替，Hydrogen 还有免费层。动手之前先在自己的任务上跑一轮对比，别等 15 号被自动切换打个措手不及。<a href="https://routerplus.com/news/gemini-4-argon-deprecated-routes-to-carbon-december-15">原文链接</a></p>
+<h3 id="salesforce-openaichatgptforce-crm-chatgpt">Salesforce × OpenAI：ChatGPTforce 上线，CRM 直接搬进 ChatGPT</h3>
+<p><span class="why-label">跟你有啥关系</span>：销售、市场、营收团队以后不用打开 CRM 也能干活了——在 ChatGPT 里一句话就能查 pipeline、约客户会、改报价单。Salesforce 和 OpenAI 12 月 2 日宣布了 ChatGPTforce：增强版 Salesforce in ChatGPT 插件接上 Salesforce 新出的 MCP 服务器，带 Sales Cloud、Revenue Cloud、Marketing Cloud 三个技能包；OpenAI 的 Dots 会拿着实时的 Salesforce 上下文，在 ChatGPT 和 Slack 里 24 小时跟进商机。MuleSoft MCP Bridge 也同时上线，能把公司现有的 API 转成受治理的 MCP 连接，供 ChatGPT 和其他 agent 调用；Tableau in ChatGPT 插件也已可用。Slack 里的语音助手要等到 2027 年初才进符合条件的 workspace。定价两家都没公布，能用哪些插件和 Dots 取决于你的 OpenAI 订阅和 workspace。我的看法：Agentforce 是把 agent 请进 Salesforce，ChatGPTforce 反过来把 Salesforce 塞进 ChatGPT——CRM 的入口之争，现在打到聊天框里了。<a href="https://www.businesswire.com/news/home/20261202502330/en/Salesforce-and-OpenAI-Introduce-ChatGPTforce-Bringing-the-Power-of-the-1-AI-CRM-into-ChatGPT">原文链接</a></p>
+<h3 id="jeff-dean-discovery-loop-12">Jeff Dean 的 Discovery Loop：一轮种子融了 12 亿美元</h3>
+<p><span class="why-label">跟你有啥关系</span>：这可能是有史以来最大的一轮种子融资——43 个人的新实验室，拿的钱比很多上市公司的市值都多。Google 前首席科学家 Jeff Dean 12 月 2 日宣布，他的创业公司 Discovery Loop 完成了 12 亿美元种子轮，由 Radical Ventures 和 Khosla Ventures 领投，Lightspeed、Kleiner Perkins、Alphabet 跟投，还有 200 多位个人投资者。公司 8 月才成立，联合创始人全是 Google 老将：Sanjay Ghemawat、Oriol Vinyals、Quoc Le。方向是"让 AI 自己跑科研实验"：先从机器学习研究起步，再扩到科学和工程。估值、产品、收入一概没公布。12 亿种子轮听着离谱，但账很好算：前沿实验室最贵的两样东西就是算力和顶尖研究员的薪水，这笔钱就是冲着这两样去的。<a href="https://www.reuters.com/technology/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-12-billion-2026-12-02/">原文链接</a></p>
+<h3 id="awskiro-shared-crews-agent">AWS：Kiro Shared Crews 上线，一个人纠正的 agent，全队都学会</h3>
+<p><span class="why-label">跟你有啥关系</span>：团队里 agent 最大的浪费是"每个人都得把同一个坑教一遍"——AWS 这次把纠正变成全队共享的资产。AWS 11 月 30 日在 re:Invent 上推出 Shared Kiro Crew：整个开发团队共用一个 agent 工作区，同一份记忆、技能和排程；一个人纠正过的部署命令、代码约定，会自动变成技能，所有人（包括新入职的）直接受益。每个 crew 有自己的身份、权限和推理预算，做的事都有据可查；可以给 crew 派固定活儿，比如代码评审、依赖更新、告警排查，按排程或事件触发。底层能跑 Kiro、Claude Code 或 Codex，Kiro Crew 本体是开源的。注意一个限制：现阶段 crew 里所有人的权限是一样的，还没有按人区分的权限控制。已经在用 Kiro 的团队可以直接在控制台开一个共享 crew 试试。<a href="https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise">原文链接</a></p>
+<h3 id="awsamplify">AWS：Amplify 重建了，一条命令从代码到上线，免费档不限时</h3>
+<p><span class="why-label">跟你有啥关系</span>：agent 十分钟给你搭出一个全栈应用，接下来最烦的是"怎么把它弄上线"——新 Amplify 就是冲着这个来的。AWS 11 月 30 日重建了 Amplify：<code>aws amplifygen3 deploy</code> 一条命令或一次 git push，托管、PostgreSQL 17 数据库、登录认证和 PostgREST 兼容的数据 API 全齐，预览和生产环境各用各的数据库。定价改成了整队包月：Basic $0 不限时（25 个应用、2 个后端），Pro $20/月，Pro Plus $45/月，不按人头收费，超量可以设硬上限。但有几个坑要先知道：超量默认是暂停服务而不是扣费，Basic 档后端闲置 7 天也会停；老 Gen 2 应用（Cognito + AppSync + DynamoDB）没有官方迁移路径，得自己搬；服务端目前只跑 Node.js 24。agent 写的 side project 想快速上线的话，免费档先玩起来没毛病。<a href="https://builder.aws.com/content/3MsY4OysNOhzkrqWXUd47dBJo7Q/new-aws-amplify-a-plan-with-no-time-limit-and-a-postgres-backend-that-sleeps-when-idle">原文链接</a></p>
+<h3 id="anthropicclaude-science-12-16-claude">Anthropic：Claude Science 独立应用 12 月 16 日停服，功能并进 Claude</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你还在用独立的 Claude Science 桌面应用做科研，12 月 16 日之后它就打不开了，得提前把项目迁出来。Anthropic 12 月 2 日的更新：Claude Science（beta）正式并入 Claude 本体，Pro、Max、Ultra 用户先用上，Team 和 Enterprise 随后。独立应用的截止日已经定死：Pro、Max、Ultra 和 Team 用户用到 12 月 16 日，Enterprise 组织用到 2027 年 1 月 8 日；而且应用已经不能再下载、重装或在新电脑上装了。科研能力本身保留：分析数据、跑远程算力、查文献、生成可复现图表都在 Claude 里继续提供。迁移要自己动手：应用的数据存在本地的 <code>.claude-science</code> 文件夹里，挑要带走的项目、对话和文件导进 Claude。Team 的管理员注意：你们的成员 12 月 16 日就丢应用，但组织的 in-Claude 版可能还没轮到，先跟成员打个招呼。<a href="https://www.datastudios.org/post/claude-science-app-shuts-down-december-16-moves-into-claude">原文链接</a></p>
+<h3 id="anthropicopus-55-frontiercs-248-28">Anthropic：Opus 5.5 登顶 FrontierCS 2，48 篇论文还原出 28 篇的核心</h3>
+<p><span class="why-label">跟你有啥关系</span>：这是目前最接近"agent 能不能真做科研"的硬评测——不是做题，是把已发表论文的核心贡献挖掉，让 agent 重新发现。伯克利的 FrontierCS 2 从 48 篇已发表的计算机科学论文里抽掉关键贡献，让 agent 重新推导出来。Claude Opus 5.5 拿了第一：28/48（58%），领先两个 Gemini 4 变体（26 个）和 Claude Sonnet 5.5（24 个）。这个榜单的意义在于，它测的是长程研究能力而不是单轮问答；58% 的天花板也说明，离"agent 能独立做前沿研究"还差得远。<a href="https://www.cadb.info/reports/claude-ai-daily-2026-12-04.html">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="github-copilot17-connectors">GitHub Copilot：17 个新 connectors + 代码评审能扫依赖和许可证了</h3>
+<p>12 月 3 日 GitHub 给 Copilot 一次加了两样东西。第一是 17 个官方验证的 MCP connectors 进入公开预览：Azure DevOps、Trello、Cypress、Semgrep、PlanetScale、ClickHouse、BrowserStack 等，Copilot 可以直接读你的工单、测试结果和数据库，不用你先在对话里复述一遍；所有 Copilot 档位都能用。第二是代码评审加了依赖与许可证扫描（公开预览）：PR 里新增或升级的包，Copilot 会对着 GitHub Advisory Database 查已知漏洞（跳过低危）、对着内置的常用开源许可证清单查许可证，不合规就直接在 PR 里评论。两个扫描默认都是关的，要在设置里手动开，而且会多耗 AI credits。先在一个仓库开起来看看能扫出什么，再决定要不要全队推。<a href="https://stackpick.app/tool/github-copilot/changelog">更新日志</a></p>
+<h3 id="zed-1310windows-wsl">Zed 1.31.0：单线程换模型不改默认，Windows 沙箱不再依赖 WSL</h3>
+<p>12 月 2 日的 Zed 1.31.0 是 agent 用户值得升的一版。最实用的是线程级设置：<code>cmd-enter</code>（Mac）或 <code>ctrl-enter</code>（Linux/Windows）可以只给当前线程换模型、profile 和思考力度，不动你的全局默认——想拿某个线程试个贵模型，不用再来回改配置。支持的 OpenAI 模型还多了 Ultrafast 响应速度；远程机器上的全局 skill（<code>~/.agents/skills</code>）现在在 SSH、WSL 和 dev container 项目里也生效。Windows 用户的变化最大：agent 的命令沙箱改用原生 AppContainer，不再走 WSL，延迟更低、也不用再装个 Linux 层；但注意沙箱要较新的 Windows 11（24H2/25H2/26H1/26H2），Windows 10 用不了。<a href="https://zed.dev/releases/stable/1.31.0">更新日志</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-419">HN 419 分：现在所有软件都免费了？</h3>
+<p>Mathew Duggan 的文章在 HN 上拿了 419 分、346 条评论。起因是朋友跟他说 Adobe 全家桶"现在免费了"，他当 Mac IT 外包时可是见过正版字体和授权有多贵的。文章的核心是：LLM 生成的 Lightroom 平替（Rust 写的 clean-room 克隆）确实能跑、启动快、内存小，但"能打开修图"和"专业流程里靠得住"是两回事；评论区吵的其实是信任和商业模式——开源加 vibe coding 的东西，人们要的是可信，不是免费。一派认为 UI 层的生意正在被 AI 克隆吃掉，另一派提醒，真正值钱的是多年积累的工作流、兼容性和售后。我的看法：别被"免费"这个词带偏，算账的时候把"出了问题谁负责"也算进去。<a href="https://news.ycombinator.com/item?id=50799641">原帖讨论</a></p>
+<h3 id="hn-327-vibe-coding">HN 327 分：他们在野外 vibe coding</h3>
+<p>一位帮海洋科学家做可视化的工程师在珊瑚礁保护会议（Reef Futures）上的见闻，HN 327 分、199 条评论。现场很多野外工作者这辈子没写过一行代码、也没有技术支持，但都在用 AI agent 搭软件：珊瑚健康标注系统、筹款和周边售卖网站、把 GitHub 上别人发的疾病分类模型接到当天 GoPro 潜水拍的 footage 上。作者的两个判断值得记：第一，以后做"系统记录 + 好 API"比做界面更重要，因为人人都会自己搭界面了；第二，不去用户身边确认需求的工程师会被 agent 绕过去——用户自己就能做出"够用"的版本。评论区不少人说，这才是 vibe coding 真正的增量市场：不是程序员写得更快，而是从来不写代码的人开始写软件了。<a href="https://fig.blue/posts/they-are-vibecoding-in-the-field/">原帖讨论</a></p>
+<h3 id="xgpt-63-astra">X：GPT-6.3 Astra 灰测传闻满天飞，官方查无此人</h3>
+<p>12 月 5 日到 6 日，中英文 X 上突然冒出一堆"GPT-6.3 Astra 灰测"视频和沉船 demo，号称全面碾压 Anthropic 的 Claude Fable 5.2，还有人说 OpenAI 官方账号转了又删。SandBase 12 月 6 日逐项复核后给了结论：官方页面上最新的 Astra 仍然是 11 月 17 日发布的 GPT-6.2 Astra，没有任何 GPT-6.3 或 GPT-6.5 的发布帖、API ID、价格或 GA 日期；所谓的 6.3 路由在 SandBase 的实时卡片上直接 404。灰测视频本身是真的有人在测什么，但"测的是 6.3"这件事没有任何官方证据。记住这条线：传闻先看官方页面有没有对应的发布，页面没有就先当段子看。<a href="https://blog.sandbase.ai/gpt-6-3-astra-rumors-vs-official/">原帖讨论</a></p>
+<h3 id="hnopenrouter-gpt-435-gpt-41-mini4o">HN：OpenRouter 的 GPT-4/3.5 端点，实际指向 GPT-4.1 mini/4o</h3>
+<p>Ethan Mollick 12 月 5 日在 Bluesky 上发帖：OpenRouter 上标着 GPT-4 和 GPT-3.5 的端点，实测走的是 GPT-4.1 mini 和 GPT-4o。帖子被转到 HN 上讨论，核心的麻烦不在价格——而在复现：过去几年大量论文的实验都是基于 GPT-4/GPT-3.5 跑的，如果端点背后的模型已经换了，这些结果就没法原样复现了。评论区提醒了两件事：第一，模型标签不等于模型本身，跑分和论文复现之前先核对实际路由；第二，这不是 OpenRouter 一家的问题，所有托管方都有可能悄悄换底层模型，关键实验最好锁定具体快照版本。你的代码里如果还在用 <code>openai/gpt-4</code> 这类通用端点，值得花两分钟确认一下它现在到底是谁。<a href="https://news.ycombinator.com/item?id=50779738">原帖讨论</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="hn-265-p-256">HN 265 分：P-256 椭圆曲线"去世"，后量子迁移再提速</h3>
+<p>int08h 的文章《P-256，干活的椭圆曲线，享年 29 岁》在 HN 上 265 分、100 条评论，讲的是上周密码学圈最大的一场地震。时间线是这样的：11 月 30 日 Anthropic 公布了格密码的理论攻击；12 月 2 日 NSA 发了建议，八家大厂（Anthropic、OpenAI、Google、Amazon、Apple、Cloudflare、微软、Oracle）联合声明支持加速迁移到 NIST 后量子标准；12 月 3 日，Chrome 宣布 2027 年 3 月 15 日起不再信任 P-256 的 CA 密钥，Let's Encrypt 建议改用 P-384 和 RSA-3072，OpenSSH 把默认密钥从 Ed25519 换成了 P-384。Schneier 援引可靠信源说 P-256 已被攻破，但注意措辞：目前没有任何一方公开拿出证明，比较稳妥的表述是"256 位曲线的安全性可能远低于标称的 128 位"。不管最后证实与否，迁移的 deadline 已经提前了——Cloudflare 已经把全面后量子的目标从 2029 年提到了 2027 年。做基础设施的人，该检查自己证书和密钥用的什么曲线了。<a href="https://news.ycombinator.com/item?id=50794739">原帖讨论</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="chatgpt-dots-plus20-agent">ChatGPT Dots 全球进 Plus：$20/月，常驻 agent 终于轮到大多数人</h3>
+<p>12 月 2 日 OpenAI 把 Dots（常驻个人 agent）下放到 ChatGPT Plus：全球 Plus 用户 $20/月就能用，欧洲经济区、英国、瑞士也第一次被纳入；Pro、Business 也同步覆盖，Enterprise 默认开启（免费试用到 2027 年 1 月 13 日，1 月 14 日起计费）。Dots 和普通对话的区别是它会在聊天之间持续干活：定时查你接好的应用，有变化就主动提醒你；美国的 Plus 用户还能让 Dots 经手 Wallet 结账（每笔都要你批准）。上线方式是逐步推送，Plus 账号上暂时看不到的话等几天。同场公布的数字：ChatGPT 付费用户突破 1 亿，2 月时还是 5000 万。想试的话去桌面浏览器打开 chatgpt.com/dots，记得先想清楚要给它接哪些应用——权限给得越多，它越能干活，也越要盯着。<a href="https://www.techrepublic.com/article/news-openai-dots-chatgpt-plus/">原文链接</a></p>
+<h3 id="gemini-live-translate-google-app70">Gemini Live Translate 进 Google 翻译 App：70 多种语言实时翻，任意耳机都能用</h3>
+<p>Google 12 月 2 日发布的 Gemini 4 Live 和 Live Translate 开始铺开：Live Translate 在 Android 和 iOS 的 Google 翻译 App 里全球上线，70 多种语言，任意耳机都能用；Live 则先进了 Gemini App 和 Antigravity，搜索侧随后跟上。数字上这代语音快了不少：Gemini 4 Live 开口只要 0.39 秒，上一代 Gemini 3.8 Live 是 1.18 秒；翻译启动也从 3.20 秒降到 1.83 秒。价格上 Google 这次压得很低：音频按约 $0.023/分钟计费。同一批的智能眼镜 12 月 10 日在美国和韩国上架，Live Translate 首发只在这两个市场。经常要跨语言开会或出差的人，可以先在翻译 App 里试试实时翻的效果。<a href="https://www.therundown.ai/news/google-gemini-4-live-translate-voice-rollout">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="mistral-vibe-agent">Mistral Vibe 免费档：大代码库 agent 先白嫖再说</h3>
+<p>一句话：Mistral Vibe 有货真价实的免费档，含有限的 Vibe 编码会话，不用先掏 $14.99 的 Pro。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Mistral Vibe 注册账号，免费档直接开用，不用绑卡；<a href="https://flaviocopes.com/free-ai-coding-tools/">直达链接</a></li>
+<li><strong>有效期</strong>：长期免费档，会话数有限（截至撰写时）</li>
+<li><strong>适合谁</strong>：仓库大、历史久，想先拿自己的代码库试试 Vibe 成色的人；注意免费档的会话有限，别拿它当主力</li>
+</ul>
+<h3 id="grok-build-0-agent">Grok Build 免费档：改名后的新定价，$0 也能用 agent</h3>
+<p>一句话：Cursor 11 月 30 日改名 Grok Build 后推了新定价，免费档 $0，含有限的 agent 请求；Plus 档只要 $8/月。</p>
+<ul>
+<li><strong>怎么薅</strong>：下载 Grok Build，注册后免费档直接用，不用绑卡；<a href="https://tooldirectory.ai/blog/ai-coding-tools-2026-cursor-copilot-windsurf-claude-code">直达链接</a></li>
+<li><strong>有效期</strong>：长期免费档（截至撰写时）</li>
+<li><strong>适合谁</strong>：想试 Grok Build 又不想先掏钱的人；注意 OpenAI 的模型在免费档里没有，Premium（$30/月）以上才有，而且要按 API 价另付</li>
+</ul>
+<h3 id="cohere-transcribe-2-api">Cohere Transcribe 2：语音转文字 API 有免费试用档</h3>
+<p>一句话：Cohere 12 月 7 日发布的 Transcribe 2 上线就有免费限速档，拿来转写会议录音、播客不用先掏钱。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Cohere 注册拿免费 API key，调 Audio Transcriptions 接口，model 填 <code>cohere-transcribe-2.0</code>；<a href="https://docs.cohere.com/changelog/transcribe-2">直达链接</a></li>
+<li><strong>有效期</strong>：免费试用档，限速（截至撰写时）</li>
+<li><strong>适合谁</strong>：要批量转写会议、播客，又想先验证准确率再决定的人；权重也在 HF 上，想本地跑的直接下载就行</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="thesysdevopenui-ui-json-token">thesysdev/openui：生成式 UI 的开放标准，比 JSON 省一半 token</h3>
+<p>一句话介绍。OpenUI 是一套全栈、框架无关的生成式 UI 框架：模型用 OpenUI Lang 这种紧凑的流式语言输出 UI，边生成边渲染。解决什么问题：让模型出 UI 时不用再吐大段 JSON——官方实测比 JSON 省 52%~67% 的 token；React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose 都有运行时，同一份输出还能编译成 Slack、Teams、Discord、Telegram、WhatsApp 的原生卡片。⭐ 约 20,491（截至撰写时）。适合：做 AI 聊天产品、想让模型直接出界面而不是纯文本的人。<a href="https://github.com/thesysdev/openui">项目地址</a></p>
+<h3 id="jackweneropencli-cli-agent">jackwener/OpenCLI：把任何网站变成 CLI，让 agent 用你登录的浏览器干活</h3>
+<p>一句话介绍。OpenCLI 把网站和浏览器会话变成确定性的命令行接口：导航、点按、填表、提取、截图都能一条命令完成，还能让 AI agent 直接操作你已经登录的 Chrome。解决什么问题：agent 想替你操作网页时，不用再写爬虫、不用再处理登录——内置了 B 站、知乎、小红书、Reddit、X、HN 等站点的适配器，命令默认输出 JSON，失败也有明确的错误码。⭐ 约 32,152（截至撰写时）。适合：想让 agent 替你操作网页、又不想写爬虫的人。<a href="https://github.com/jackwener/OpenCLI">项目地址</a></p>
+<h3 id="tt-a1iarchify-1080p">tt-a1i/archify：一句话变交互式架构图，还能导出 1080p 故事视频</h3>
+<p>一句话介绍。Archify 是装进 Claude Code、Codex、Cursor 的 agent skill：把一个想法、计划或整个代码库变成可交互的图，支持 10 种图型、架构诊断、PR 走读，还能把讲解导出成 1080p 视频。解决什么问题：给别人讲系统架构时手画图又慢又容易过时，Archify 直接读仓库出带源码出处的架构图，节点点开就是对应的代码。⭐ 约 105,352（截至撰写时）。适合：要给别人讲清楚系统架构、又懒得手画图的人。<a href="https://github.com/tt-a1i/archify">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="coherelabscohere-transcribe-20cohere-2b">CohereLabs/cohere-transcribe-2.0：Cohere 的开源语音识别新王，2B 参数本地能跑</h3>
+<p>是什么：Cohere 12 月 7 日发布的 Transcribe 2，开源权重、Apache 2.0，2B 参数；还有个 450M 的 Nano 版。能干嘛：语音转文字，14 种语言（含中文），带词级时间戳、自动识别语言，还能在"逐字"和"干净"两种转写模式之间切。跑分：英语 7 个数据集平均词错率 4.39%，是开源模型里最低的，比 Whisper large-v3 低 3.45 个百分点，在 HF Open ASR Leaderboard 上开源第一；Nano 版词错率 5.22%，照样赢过不少商业 API。本地跑：权重在 HF 上，transformers 主分支已经支持，2B 版一张消费级显卡就能跑，Nano 版笔记本和手机也行。适合谁：要转写会议、播客、采访，又不想把录音发给第三方的人。<a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">模型地址</a></p>
+<h2 id="jackweneropencli">🛠️ 值得一试的工具：jackwener/OpenCLI</h2>
+<p>是什么：把任何网站变成 CLI 的工具，外加一个浏览器桥接扩展，让 AI agent 能直接操作你已经登录的 Chrome——导航、点按、填表、提取、截图全是确定性命令，输出 JSON。解决什么痛点：agent 替你操作网页时最大的两个麻烦是登录态和"点了没点着"的不确定性，OpenCLI 用你自己的浏览器会话解决前者，用结构化命令和错误码解决后者；内置适配器覆盖 B 站、知乎、Reddit、X 这些常用站点，没有适配器的站也能现写。免费额度：开源免费，Apache 2.0。</p>
+<p><strong>verdict：</strong> 值得试——常让 agent 帮你查网页、填表单的人直接装；只写代码不碰浏览器自动化的可以跳过。</p>
+<h2 id="3-agent-opencli">🎓 3 分钟小教程：让 agent 通过 OpenCLI 操作你登录的浏览器</h2>
+<p><strong>前置条件</strong>：Node.js 20.18.1 或更新版、Chrome 浏览器、一个 Claude Code 或 Cursor 这类 agent。</p>
+<ol>
+<li>装 OpenCLI：<code>npm install -g @jackwener/opencli</code></li>
+<li>在 Chrome 应用商店里装 OpenCLI Browser Bridge 扩展</li>
+<li>检查连通：<code>opencli doctor</code></li>
+<li>给 agent 装 skill：<code>npx skills add jackwener/opencli</code></li>
+<li>直接对 agent 说话，比如："用 opencli 看一下我 GitHub 通知里最新的三条"</li>
+</ol>
+<p><strong>预期效果</strong>：agent 能在你已登录的 Chrome 里导航、点按、提取内容，不用你再给账号密码；注意它用的是你的真实登录态，别让它在放着真钱、真数据的页面上乱点，先在不重要的站点上试。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-07-daily.html">AI 码力日报 · 2026年12月7日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-07-daily.html">AI 码力日报 · 2026年12月7日</a></li>
+<li><a href="../posts/2026-12-06-daily.html">AI 码力日报 · 2026年12月6日</a></li>
+<li><a href="../posts/2026-12-05-daily.html">AI 码力日报 · 2026年12月5日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
