@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月9日 - AI 码力日报</title>
+<meta name="description" content="Nano Banana 3 点选改图、Copilot Fusion 登顶编码 agent 榜、Anthropic 禁 Claude 碰密码学破解、14B 小模型拿下 NeurIPS 最佳论文，还有 Meta 免费小模型与本地推理新工具。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-09-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-09.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月9日","description":"Nano Banana 3 点选改图、Copilot Fusion 登顶编码 agent 榜、Anthropic 禁 Claude 碰密码学破解、14B 小模型拿下 NeurIPS 最佳论文，还有 Meta 免费小模型与本地推理新工具。","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-09-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-09.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月9日</h1>
+    <div class="meta"><time>2026-12-09</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-09.svg" alt="AI 码力日报 · 2026年12月9日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Google 发布 Nano Banana 3：点选图片里的单个物体改色改字，其余部分不动，还能分层导出，搜索里免订阅就能用。</li>
+<li>Anthropic 12 月 8 日更新使用政策：禁 Claude 用于研发破解密码学的新方法，防护已上线 Opus 5.5、Fable 5.2 和 Mythos 5.2。</li>
+<li>GitHub 发了 Copilot Fusion 的工程详解：Artificial Analysis 编码 agent 榜第一名，单任务 $4.13，约是 Claude Code + Opus 5.5 满配的三分之一。</li>
+<li>Meta 发布 Muse Ember 1.1：小模型更强还更便宜，12 月 15 日前全免费，之后输入 $0.07、输出 $0.35 每百万 tokens。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="anthropic-claude">Anthropic：禁 Claude 研发破解密码学的新方法，防护已上线三款模型</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你拿 Claude 做密码学研究，先看一眼这条红线再动手。Anthropic 12 月 8 日更新使用政策并扩大网络安全防护：禁止用 Claude 开发针对广泛使用的密码学的新攻击方法或改进现有攻击，也禁止用它解那些密码学所依赖的数学难题。防护已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上线，相关请求之后会打上"cryptanalysis"标签。Anthropic 称影响不到 0.006% 的 Opus 会话。背景是 12 月 1 日 Anthropic 公布了 Claude 发现的格密码理论攻击，12 月 5 日又和 OpenAI 联合声明两家都独立发现了互联网密码学数学基础里的弱点；两家都计划 2027 年上半年把自家系统迁到后量子密码学。我的看法：做防御性研究、审计自己系统的人不受影响，真正被拦的是"发明新破法"这条线——但这条线划在哪，之后肯定还有争论，见今天社区那篇密码学家的反驳。<a href="https://www.theblock.co/news/markets/2026-12-08-anthropic-bans-claude-use-cryptography-451592">原文链接</a></p>
+<h3 id="openaiperplexity-codex-gpt-6-agent">OpenAI：Perplexity 拿 Codex + GPT-6 造 agent 平台，多小时任务全程托管</h3>
+<p><span class="why-label">跟你有啥关系</span>：想看看 Codex 在真实公司里能跑多远，这是个现成的参照。OpenAI 12 月 8 日发了 Perplexity 的案例：Perplexity 的 agent 工作平台 Computer 用 GPT-6 Astra 和 GPT-6 Sol 编排多小时、甚至多天的长任务，金融和法律场景还有个超快模式；内部工程团队则把 Codex 铺满整个开发流程——远程开发机群上写代码、写测试、审 PR，手机或 Slack 里就能触发提交；安全侧用 OpenAI 的 Daybreak 平台和 GPT-6 Cyber 模型做跨系统漏洞扫描。我的看法：这套打法的关键不在模型多强，而在"长任务 + 人只负责拍板"的分工——Copilot Fusion 那边也在讲同样的故事，agent 的竞争已经从单次补全转到"谁能扛住一整天的工作流"。<a href="https://mlq.ai/news/perplexity-uses-openai-codex-gpt-6-and-daybreak-to-build-and-secure-its-agent-platform/">原文链接</a></p>
+<h3 id="googlenano-banana-3">Google：Nano Banana 3 发布，点选改图、分层导出，搜索里直接能用</h3>
+<p><span class="why-label">跟你有啥关系</span>：以后改图不用整图重画了，改一个物体，其余部分原样保留。Google 12 月 8 日发布 Nano Banana 3，号称至今最精准的生图模型：能识别图里的单个物体、主角和细节，点一下就能只改它——换颜色、改文字、移位置，阴影和反光跟着自动调整；图片能拆成图层分别编辑，能出透明背景 PNG，原生 1K/2K 生成、最高可放大到 8K，Flow 里还支持最多 14 张参考图对齐角色和风格。入口铺得很开：Gemini App、Google Search、AI Mode、Lens、Antigravity、Flow 和 Gemini API 今天起全球推，18 岁以上 Gemini 用户都能用（额度按订阅分档），搜索侧不需要订阅。输出照例带 SynthID 隐形水印和 C2PA 凭证。Google 称自 2025 年 8 月首版以来，用户已用 Nano Banana 系列生成了 500 多亿张图。我的看法：这代真正的变化不是"画得更真"，而是"改得更准"——对做封面、做产品图、做演示的人来说，图层和透明底比画质升级实在得多。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">原文链接</a></p>
+<h3 id="githubcopilot-fusion-aa-agent-413">GitHub：Copilot Fusion 工程详解出炉，AA 编码 agent 榜第一，单任务 $4.13</h3>
+<p><span class="why-label">跟你有啥关系</span>：如果你在 Copilot 里纠结每次选哪个模型，Fusion 就是帮你省掉这个纠结的。GitHub 12 月 7 日发了 Copilot Fusion 的工程详解：它不再让一个模型扛全程，而是每轮任务动态选模型、选工作流、选推理强度，分 Standard、High、Max 三档。独立榜单 Artificial Analysis 编码 agent 指数 v2.1（12 月 4 日数据）上，Fusion Max 在 17 个 agent 里排第一，60 分；单任务 $4.13、770 万 tokens、30 分钟，对比 Claude Code + Claude Opus 5.5 满配是 $12.61、1590 万 tokens、66 分钟，约三分之一的成本；Terminal-Bench 4.1 上 71.2% 也是第一。计费按实际调用的每个模型标准价算，付费计划到 12 月 31 日前模型费打七折。提醒一句：第三方核查指出 Max 档不在 Free、Student 和 Pro 计划里，免费用户先别冲着 Max 去。我的看法：榜单数字是厂商口径之外的独立评测，可信度比自家跑分高一档；但"便宜三分之一"的前提是你接受它在不同模型之间来回切——缓存命中率 95% 是它敢这么切的底气。<a href="https://about.snowtraces.com/en/items/art-9b7bee9d-775">原文链接</a></p>
+<h3 id="metamuse-ember-11-12-15">Meta：Muse Ember 1.1 发布，更强更便宜，免费到 12 月 15 日</h3>
+<p><span class="why-label">跟你有啥关系</span>：手里有大把重复性 agent 子任务的人，本周可以零成本试试这个小模型。Meta 12 月 8 日发布 Muse Ember 1.1，定位还是"大模型规划、小模型干活"里的干活那个：读文件、跑测试、做小幅修改、解析长文档、工具调用和路由。跑分上 Artificial Analysis 综合指数 40.8 分（1.0 是 34.2），单任务成本约 $0.077（1.0 是 $0.116）；Terminal-Bench 4.1 拿 54.0 分，OSWorld 2.1 拿 75.7 分。价格降了三成：输入 $0.07、缓存输入 $0.002、输出 $0.35 每百万 tokens，长提示的附加费取消了，1M 上下文、最多 512K 输出不变。12 月 8 日到 12 月 15 日太平洋时间 23:59，在 Meta Model API、OpenCode、OpenRouter、Oracle、Vercel 和 Google Cloud 上全免费（视容量而定）。一句提醒：同一家评测机构也指出 1.1 比 1.0 更容易一本正经地编答案，拿它做事实类输出时多核对一步。<a href="https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/">原文链接</a></p>
+<h3 id="nvidia14b-neurips-671b">NVIDIA：14B 小模型拿下 NeurIPS 最佳论文，编码榜上赢了 671B 的老师</h3>
+<p><span class="why-label">跟你有啥关系</span>：本地跑模型的人又多了一个能打的小个子，而且权重和训练数据都公开了。NVIDIA 的 Nemotron-Cascade-14B-Thinking 在 NeurIPS 2026 上拿了主 track 最佳论文（据现场报道），方法是把强化学习按领域一个一个串起来训，而不是所有领域混在一起。成绩单很有意思：14B 参数的学生，在编码榜上超过了给它做蒸馏的 671B 老师 DeepSeek-R1-0528——LiveCodeBench v5 77.5 对 74.8、v6 74.6 对 73.3，2025 年国际信息学奥赛做到银牌水平；但老师在另外 9 项上仍领先。官方公布的对照表（Pass@1）：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Nemotron-Cascade-14B</th>
+<th>DeepSeek-R1-0528（671B）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LiveCodeBench v5</td>
+<td>77.5</td>
+<td>74.8</td>
+</tr>
+<tr>
+<td>LiveCodeBench v6</td>
+<td>74.6</td>
+<td>73.3</td>
+</tr>
+<tr>
+<td>SWE-bench Verified</td>
+<td>43.1</td>
+<td>57.6</td>
+</tr>
+<tr>
+<td>GPQA-Diamond</td>
+<td>69.6</td>
+<td>81.0</td>
+</tr>
+<tr>
+<td>MMLU-Pro</td>
+<td>77.0</td>
+<td>85.0</td>
+</tr>
+</tbody>
+</table>
+<p>我的看法：别只看"14B 赢 671B"这个标题——赢的是 LiveCodeBench 这类竞赛编程榜，SWE-bench 这类真实工程任务上 14B 还差得远；但它证明了训练方法比参数量更值钱，而且模型已在 Hugging Face 开源，本地部署的性价比又上了一个台阶。<a href="https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking">原文链接</a></p>
+<h3 id="cursor-agent-build">Cursor：多人云端 agent 上线，@Build 一声队友就能接管正在跑的任务</h3>
+<p><span class="why-label">跟你有啥关系</span>：团队里用 Cursor 云端 agent 的人，现在不用等它跑完才能插话了。Cursor（11 月 30 日已改名 Grok Build）12 月 7 日更新日志：云端 agent 默认支持多人协作——在 Slack、Microsoft Teams 的频道或帖子里 @Build，在 GitHub PR 上 @cursor，队友就能在线程里给正在跑的 agent 加上下文或改方向，不用打断它；agent 确认后立刻回话、实时贴进度，回复也更简短；需要澄清或授权时，它会在线程里问对的人，同时告诉频道它在等什么。账也算得更清：共享场景下的 agent 跑在团队所有的服务账号下，用每个人的身份、权限和计费，谁接管就记谁的账，个人凭证不会挂到云端 agent 的虚拟机上。我的看法：这是把"一人一个 agent"升级成"一队人一个 agent"，对结对改 bug、on-call 交接这类场景很实在；但前提是团队的权限和计费先理顺，不然多人接管就是多人背锅。<a href="https://www.gradually.ai/en/changelogs/cursor/">原文链接</a></p>
+<h3 id="openrouterdeepseekkimiglm">OpenRouter：DeepSeek、Kimi、GLM 也能跑在美欧服务器上了</h3>
+<p><span class="why-label">跟你有啥关系</span>：公司合规不让提示词发往中国服务器的人，现在有合规路径用这些开源模型了。OpenRouter 12 月 3 日宣布、12 月 8 日更新：DeepSeek、Moonshot（Kimi）、Z.ai（GLM）、MiniMax 和阿里（Qwen）这些实验室的模型，可以跑在美国或欧洲的服务器上。做法是这些实验室公开了权重，由中国以外的服务商下载后在自己的硬件上跑；例外是阿里最新的 Qwen3.8 Max Prime 还没有公开权重，暂时只有阿里自己在跑。背景是 OpenRouter 上 DeepSeek V4.1 Flash 一个模型最近 7 天就占了 46% 的 token 量，便宜的开源模型已经是很多人的默认选择。我的看法：模型本身没变，变的是"数据不过境"的合规属性——对出海团队和受监管行业是实打实的利好，个人用户则不用折腾，直接用就行。<a href="https://genfeeds.com/en/news/item-16696">原文链接</a></p>
+<h3 id="kimi-k31-pro-ai-claude-mythos-5">Kimi K3.1 Pro：英国 AI 安全研究所称它追平 Claude Mythos 5 的网络攻防水平</h3>
+<p><span class="why-label">跟你有啥关系</span>：开源模型第一次在进攻性网络安全评估里摸到最顶级闭源模型的水平线。英国 AI 安全研究所的最新评估（12 月 8 日汇总）称，Kimi K3.1 Pro 在三组新的网络攻防靶场（模拟网络、端到端攻击）上与 Claude Mythos 5 持平，是第一个达到这一水平的开源权重模型。同一份汇总还提到：Goodfire 的运行时监控（读模型内部激活的十个探针）能把 Kimi K3.1 Pro 上的通用越狱从 138 次打到 0 次，额外算力开销只有 1.2%。我的看法：攻防能力追平不等于可以随便用——开源意味着能力扩散更快，防护侧也得跟上；对国内开发者来说，K3.1 Pro 在安全攻防场景里已经是个能和 Mythos 5 放同一张表里比较的选项了。<a href="https://sift.yasint.dev/2026-12-08.html">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-21339haiku-55-remote-control-code-mode">Claude Code 2.1.339：Haiku 5.5 进云厂商模型列表，Remote Control 下放给 Code Mode</h3>
+<p>12 月 7 日发布。Haiku 5.5 现在可以在 Bedrock、Vertex 和 Foundry 的 <code>/model</code> 里选了；Remote Control、<code>/background</code> 和 <code>/fork</code> 下放给 Code Mode，远程会话能看实时输出；会话要换到另一个账号或组织名下继续时，终端会先弹提示让你选退出、换登录或复制一份继续。另外 2.1.339 还修了一个恼人的 bug：worktree 里刚保存的工作或正在跑的流程不会再被误删。值得注意的一条：自动模式内置的安全检查要下线了，直接连 Anthropic 或经网关的会话会收到警告，组织要尽快切到服务端检查。更新方法：<code>claude update</code>。<a href="https://www.havoptic.com/r/claude-code-2.1.339">更新日志</a></p>
+<h3 id="codex-cli-01740agent-command-center">Codex CLI 0.174.0：终端里直接开云端对话，Agent Command Center 统管本地与云端任务</h3>
+<p>12 月 4 日发布。<code>codex --cloud</code> 可以直接在终端里开一个新的云端对话，<code>codex resume --cloud</code> 能接回之前的；本地任务和云端任务现在并排显示在一个 Agent Command Center 里，<code>/diff</code> 能在对话旁打开 diff，<code>/status</code> 实时显示用量和速率限制。登录流程也加了 Google Cloud Vertex AI 和自定义网关的引导设置。对每天在终端和云端之间来回切的人来说，这次更新省掉的是反复打开网页端的麻烦。<a href="https://help.openai.com/en/articles/11428266-codex-changelog">更新日志</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-546-knuth-claude">HN 546 分：Knuth 讲座《Claude 与〈计算机程序设计艺术〉》，老程序员吵"这次不一样吗"</h3>
+<p>Donald Knuth 最近一场讲座《Claude and The Art of Computer Programming》在 LessWrong 上的复盘帖冲到 HN 546 分、415 条评论。评论区成了两代程序员的辩论场：一派是经历过汇编→C、再到 Java/Python 的老手，说每次工具变革都喊"这次不一样"，最后都是"用更快的办法表达同样的想法"；另一派反驳说这次真不一样——以前转型后人还在写代码，现在有人已经不写代码了，只写需求。最出圈的一条现身说法：一位开发者用 Claude 两天重写了自己 2010 年代初花三年写出来的 Android 应用，之后又发了 10 个新应用，直言"这个职业已经变了"。我的看法：两边说的其实不是一回事——争的是"写代码"这个动作会不会消失，而真正的问题是"看不懂代码还敢不敢上线"，这才是 review 能力值钱的原因。<a href="https://news.ycombinator.com/item?id=50809071">原帖讨论</a></p>
+<h3 id="hn-704-nano-banana-3">HN 704 分：Nano Banana 3 实测——拉链并线示意图一次画对，但"补全被遮挡的部分"是猜不是看见</h3>
+<p>Nano Banana 3 的官方帖在 HN 上 704 分、357 条评论，评论区一半是实测、一半是较真。最有说服力的一条实测：有人用同一套提示词让它画"拉链并线"教学图——两车道、施工区、编号箭头，之前几代模型画出来的都是"车祸现场"，Nano Banana 3 第一次画对了。另一派在抠字眼：官方说"把被遮住的东西补全"，有人提醒那不是看见，是按概率猜出来的，普通人当陪审团成员时可能真以为能"看到树后面"。还有人指出免费档生成的图还标着"Creating with 2.1"， rollout 有滞后。我的看法：实测贴的价值在于它测的是"按指令办事"而不是"画得好看"——示意图、流程图这类讲究准确性的活儿，才是 Nano Banana 3 真正拉开差距的地方。<a href="https://news.ycombinator.com/item?id=50810966">原帖讨论</a></p>
+<h3 id="hn-77-anthropic-llm">HN 77 分：密码学家反驳 Anthropic——限制 LLM 搞密码学研究是坏主意</h3>
+<p>Anthropic 的密码学禁令刚出，密歇根大学的帖子《Un cri de Cœur chiffré：限制 LLM 用于密码学研究是坏事》就上了 HN，77 分、24 条评论。文章的核心是：密码学和网络攻防不是一回事——懂密码数学的人本来就极少，把研究锁进 NSA 和少数前沿实验室的小圈子，并不会让世界更安全。热评补充了一个现实判断：开源模型离前沿没那么远，任何保密和禁运都只是暂时的，顶多锁一到三年；真要防，不如给 Dan Bernstein 这样的学者发足 token、让他们用不受限的模型去找问题。我的看法：这场争论没有标准答案，但它点出了关键——Anthropic 这次禁的是"发明新破法"，而防御方恰恰需要先知道破法长什么样，禁令的边界以后少不了反复调整。<a href="https://news.ycombinator.com/item?id=50813672">原帖讨论</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="hn-219-openrouterstate-of-ai-2026token">HN 219 分：OpenRouter《State of AI, 2026》——token 用量涨了，花费反而跌了</h3>
+<p>OpenRouter 发布的《State of AI, 2026》年度报告上了 HN，219 分、84 条评论。报告里最反直觉的一组数：57% 的企业 11 月用的 token 比 6 月多，但近三分之一的企业花费反而下降了——模型更便宜了、缓存更好了，换模型的速度也越来越快，很多人已经不太关心具体用的是哪个模型。评论区提醒了两个前提：OpenRouter 只是整个市场的一扇小窗（峰值每周约 250T tokens，全行业每天约 490T），而且样本偏向开源模型和开发者；但也有人算了一笔账：全行业一年约 3.1 千万亿 tokens，按每个 agent 请求约 8.6 万 tokens 算，相当于每秒约 1000 个 agent 请求。我的看法：报告真正的信号不是"谁赢了"，而是"成本曲线"——token 越来越便宜、用量越来越大，拼的已经不是单价，而是谁的缓存和路由能把账算得更细。<a href="https://news.ycombinator.com/item?id=50810899">原帖讨论</a></p>
+<h3 id="hn-177-llm-qwen3x">HN 177 分：本地 LLM 开发到拐点了吗？Qwen3.X 在十年旧硬件上写小众语言代码</h3>
+<p>一篇《本地 LLM 开发到来了吗？》在 HN 上 177 分、207 条评论。作者花两年时间在本地模型上折腾，结论是 Qwen3.X 家族（特别是 35B 和 27B 的 4-bit 量化）是个拐点：十年前的旧硬件上也能稳定地给小众语言写出像样的代码，小激活参数还让更多上下文塞进显存。评论区立刻开始算账：Strix Halo 机器推理时 180W，一个月电费约 23 美元；反对派算的是另一笔账——一台 6000 美元的笔记本等于 100 个月的 Claude 订阅，弱模型返工的时间成本更高，"工程师的时间比 token 贵"。我的看法：两边都没错，只是算的不是同一笔账——本地模型的价值不在"比 Claude 便宜"，而在"不依赖订阅、数据不出门"，这个拐点对隐私敏感的活儿比对省钱更重要。<a href="https://news.ycombinator.com/item?id=50806994">原帖讨论</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="google-pillowfort-gemini-4-2d3d">Google Pillowfort：跟 Gemini 4 一起做 2D/3D 游戏，画个圈就能改玩法</h3>
+<p>Google Labs 12 月 3 日推出实验性游戏创作画布 Pillowfort，跑在 Gemini 4 模型家族上。跟纯提示词的游戏生成器不一样，它主打"动手改"：可以从一句话、上传的手绘草图或改别人的游戏开始，AI 负责搭架子、写代码、生成美术和音效；玩的过程中随时暂停，直接在画面上圈出、画出或钉上批注告诉 Gemini 要改哪里，边玩边改、改完继续测；做完了一键发可分享链接，别人点开就能在浏览器里玩，也能整个项目导出 ZIP 拿走。免费预览，但生成次数有每周和每会话上限，上传的素材不会拿去训练模型。注意：首批只对美国、印度、日本、墨西哥、尼日利亚、巴基斯坦、菲律宾的 18 岁以上用户开放，其他地区先排等候名单——国内读者目前只能先上车等着。适合想快速验证游戏点子、又不想搭引擎的人。<a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="muse-ember-11-12-15">Muse Ember 1.1 免费到 12 月 15 日：小模型整周零成本，随便造</h3>
+<p>一句话：Meta 最小的 agent 模型 Ember 1.1 刚发布就免费一周。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 Meta Model API、OpenCode、OpenRouter、Oracle、Vercel 或 Google Cloud 上选 <code>muse-ember-1.1</code> 直接用，不用绑卡也不用等审批（OpenRouter 上按模型名搜就有）</li>
+<li><strong>有效期</strong>：截至 12 月 15 日 23:59（太平洋时间，北京时间 12 月 16 日 15:59），过期后按输入 $0.07、输出 $0.35 每百万 tokens 计费（截至撰写时）</li>
+<li><strong>适合谁</strong>：想给 agent 配个便宜"打杂模型"的人——读文件、跑测试、批量解析文档这类重复活儿先拿免费额度练手<a href="https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/">直达链接</a></li>
+</ul>
+<h3 id="copilot-fusion-7-12-31">Copilot Fusion 付费计划模型费 7 折，到 12 月 31 日截止</h3>
+<p>一句话：GitHub 给 Copilot 付费用户发了个限时折扣。</p>
+<ul>
+<li><strong>怎么薅</strong>：把 Copilot 客户端更新到最新版，在模型选择器里选 Copilot Fusion（Standard、High、Max 三档），用多少模型就按各模型标准价算、再打七折</li>
+<li><strong>有效期</strong>：截至 12 月 31 日，过期恢复原价（截至撰写时）</li>
+<li><strong>适合谁</strong>：已经在付费的 Copilot Pro+、Max、Business、Enterprise 用户；免费档没有 Max，先确认自己在哪个计划里<a href="https://about.snowtraces.com/en/items/art-9b7bee9d-775">直达链接</a></li>
+</ul>
+<h3 id="nano-banana-3-google-search">Nano Banana 3 在 Google Search 里免订阅直接用</h3>
+<p>一句话：不用开 Gemini 付费会员，在 Google 搜索里就能用最新的 Nano Banana 3 生图改图。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 Google Search（或 AI Mode、Lens），直接让它"生成一张图"或"把这张图的背景换掉"，改图、透明背景这些新能力搜索侧就有</li>
+<li><strong>有效期</strong>：已上线，长期可用（截至撰写时）；免费档额度按账号分档，用得多再考虑 Pro/Ultra</li>
+<li><strong>适合谁</strong>：偶尔要张配图、改个产品图的人——不用装 App、不用订阅，搜索框就是入口<a href="https://www.seroundtable.com/nano-banana-3-google-search-42707.html">直达链接</a></li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="rohitg00ai-engineering-from-scratch">rohitg00/ai-engineering-from-scratch</h3>
+<p>从零学 AI 工程的开源学习路径，代码示例加讲解，适合想系统补 AI 工程课、又不想只看视频的人。⭐ 约 8.2 万（12 月 8 日数据，单日 +219）。适合：转 AI 工程的开发者、在校学生。<a href="https://github.com/rohitg00/ai-engineering-from-scratch">项目地址</a></p>
+<h3 id="jesdga95basalt">jesdga95/basalt</h3>
+<p>专为 NVIDIA Blackwell 优化的本地推理引擎，C++ 写的，主打在消费级硬件上把大模型跑顺。⭐ 约 4400（12 月 8 日数据，单日 +616）。适合：刚换 Blackwell 卡、想本地跑开源模型的人。<a href="https://github.com/jesdga95/basalt">项目地址</a></p>
+<h3 id="ohmygame">OhMyGame</h3>
+<p>一句话描述一个游戏，agent 直接把它做出来。⭐ 约 5600（12 月 6 日数据，一周 +1590）。适合：想快速验证游戏点子、做小游戏原型的独立开发者。<a href="https://www.hyperautomationlabs.co/blog/free-github-repos-trending-this-week-dec-6-orca-openworker-tested">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="deepseek-v32-30-1355-6-openai-gpt-oss-120b">DeepSeek-V3.2：过去 30 天 1355 万下载，6 倍于 OpenAI 的 gpt-oss-120b</h3>
+<p>deepseek-ai 发布的 DeepSeek-V3.2 在 Hugging Face 过去 30 天里被下载 1355 万次，在 100B 参数以上的 61 个开源权重模型里排第一，是 OpenAI 的 gpt-oss-120b（212 万次）的六倍多。模型本身 6854 亿参数，同一家族的 V3、V4-Flash 也各有 80 多万次下载。提醒一句：下载量不等于部署量——这么大的模型个人基本跑不起来，下载的多半是服务商和研究机构在拉权重。适合：要在自己服务里托管 DeepSeek 模型的人，先看这个版本的下载热度再决定跟不跟。<a href="https://dataconomy.com/2026/12/08/deepseek-v32-tops-1355m-downloads-six-times-openais-model/">原文链接</a></p>
+<h2 id="decepticon">🛠️ 值得一试的工具：Decepticon</h2>
+<p>是什么：一个自主红队 agent，Python 写的，给它一个授权目标，它自己侦察、找漏洞、打验证，跑完给报告。解决什么痛点：红队测试里大量重复的侦察和验证工作，人工做又慢又贵。免费额度：开源免费，自己搭靶场就能跑。</p>
+<p><strong>verdict：</strong> 观望——有授权靶场的安全从业者可以试，普通开发者先别碰：自主攻击工具的价值和风险是一体两面，没授权环境跑它就是在给自己找麻烦；等社区多些实战反馈再决定要不要上。</p>
+<h2 id="3-google-search-nano-banana-3">🎓 3 分钟小教程：在 Google Search 里免费用 Nano Banana 3 改图</h2>
+<p><strong>前置条件</strong>：一个 Google 账号（18 岁以上），能打开 google.com，不用订阅、不用装 App。</p>
+<ol>
+<li>在 Google Search 里输入一句生图需求，比如 "create an image of a cozy coffee shop logo, warm colors"，等图出来</li>
+<li>点进图片编辑，点一下要改的物体（比如把杯子换成蓝色、把招牌文字改成你的店名），其余部分会自动保持不动</li>
+<li>需要透明底时选透明背景导出 PNG；要发社交媒体的话直接在搜索里让它按比例重出一张</li>
+</ol>
+<p><strong>预期效果</strong>：改一个物体不用整图重画，3 分钟能拿到一张可用的配图或 logo 草稿；额度用完会提示你，再决定要不要开 Pro/Ultra。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-08-daily.html">AI 码力日报 · 2026年12月8日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-08-daily.html">AI 码力日报 · 2026年12月8日</a></li>
+<li><a href="../posts/2026-12-07-daily.html">AI 码力日报 · 2026年12月7日</a></li>
+<li><a href="../posts/2026-12-06-daily.html">AI 码力日报 · 2026年12月6日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
