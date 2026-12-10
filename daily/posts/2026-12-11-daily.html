@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月11日 - AI 码力日报</title>
+<meta name="description" content="Google 发了 Gemini Transcribe 1，8 小时录音一次转完；OpenAI 的 Astra 帮马自达造车零件；Claude Duet 向 150 多国全面开放；DeepSeek 传出 2500 亿美元上海 IPO。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-11-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-11.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月11日","description":"Google 发了 Gemini Transcribe 1，8 小时录音一次转完；OpenAI 的 Astra 帮马自达造车零件；Claude Duet 向 150 多国全面开放；DeepSeek 传出 2500 亿美元上海 IPO。","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-11-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-11.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月11日</h1>
+    <div class="meta"><time>2026-12-11</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-11.svg" alt="AI 码力日报 · 2026年12月11日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Google Gemini Transcribe 1 发布：8 小时音频一次转完、带词级时间戳，Live 版流式误字率 2.6%</li>
+<li>OpenAI 官宣 Astra in Codex 帮马自达设计仿真汽车零件，内部模型仿真优化得分 0.26 涨到 0.52；GPT-6.3 Astra 的痕迹又在 Codex 企业页出现，官方还没认</li>
+<li>Anthropic Claude Duet 向 150 多个国家全面开放，Pro/Max/Ultra/Team 订阅即开即用</li>
+<li>DeepSeek 传出拟以约 2500 亿美元估值在上海 IPO，目标 2027 年 2 月 6 日前递交申请</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openaiastra-in-codex">OpenAI：Astra in Codex 帮马自达造车零件，内部模型仿真优化得分翻倍</h3>
+<p>OpenAI 12 月 9 日发了一篇跟马自达合作的研究：Astra in Codex 直接用马自达工程师现成的工具（Siemens NX、HyperMesh、OpenFOAM），设计并仿真汽车零件，目标是降风阻、吸更多碰撞能量。文章末尾一张图在 X 上刷屏了：OpenAI 往训练里加了流体力学、结构力学、机器人学的仿真优化任务后，一个未具名的内部模型在没见过的任务上平均分从 0.26 涨到 0.52，而 Astra 还停在 0.21–0.25 之间。<span class="why-label">跟你有啥关系</span>：Codex 正在从"写代码"往"跑工程仿真"扩，汽车、自行车架、机械手这类活以后可能直接丢给 agent 做初版设计。另外，GPT-6.3 Astra 的权限键 12 月 10 日又出现在 Codex 企业页源码里，还多了一个 reasoning.persistent 选项，多方账号交叉印证，但 OpenAI 一个字都没确认——当传闻看，别当发布。<a href="https://www.orcarouter.ai/blog/gpt-6-3-astra-persistent-reasoning-leak">原文链接</a></p>
+<h3 id="googlegemini-transcribe-1-8">Google：Gemini Transcribe 1 发布，8 小时录音一次转完，词级时间戳全给</h3>
+<p>Google 12 月 10 日在官方博客发布 Gemini Transcribe 1 和 Gemini Transcribe Live 1：前者做批量转录，一次最长 8 小时音频，比上一代快约 30%，带词级时间戳，15 分钟以内的录音能分清最多 8 个说话人；后者做实时流式，8kHz 电话音质加背景噪音也能扛，Voice Arena 流式榜误字率和实体准确率双双第一。两个模型都支持最多 1000 个自定义术语（药名、股票代码、法律条文这种一错就变味的词），覆盖 88–93 种语言。跑分：Artificial Analysis 上 Live 1 流式误字率 2.6%，批量版 2.2%，都比上一代的 2.6% 有进步。<span class="why-label">跟你有啥关系</span>：做会议记录、播客转写、客服录音分析的，今天就能在 Gemini API 和 AI Studio 里直接调，YouTube 自动字幕和 Gemini App 也已经用上了。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">原文链接</a></p>
+<h3 id="googleai-ultra-gemini-4-ampopencodehermes-agent-coding-agent">Google：AI Ultra 试点，Gemini 4 直接进 Amp、OpenCode、Hermes Agent 等第三方 coding agent</h3>
+<p>Google 12 月 10 日启动一个 30 天试点（到 2027 年 1 月 9 日）：个人版 Google AI Ultra 订阅用户每月多一份单独额度，可以直接在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenCode、OpenClaw、Pi 这 7 个第三方 coding agent 里用 Gemini 4 模型，不用再绕回 Google 自家工具。<span class="why-label">跟你有啥关系</span>：你已经在用 OpenCode 或 Amp 的话，等于白多了一个顶级模型可选，不用换工具链；试点只有 30 天，想试的抓紧。<a href="https://aihot.news/en/topics/coding">原文链接</a></p>
+<h3 id="anthropicclaude-duet-150">Anthropic：Claude Duet 全面开放，150 多个国家即开即用</h3>
+<p>Anthropic 12 月 10 日把 Claude Duet 从预览里放出来，向 150 多个国家的 Pro、Max、Ultra 和 Team 订阅用户开放，不用再排队。Duet 是 Claude 的主动式工作 agent，会在后台替你干活。<span class="why-label">跟你有啥关系</span>：已经在付费的 Claude 用户今天就能开，人在欧洲经济区、英国、瑞士的暂时还用不上——那几个地方 OpenAI 的 dots 和 Meta 的 Muse 已经先到了。注意 Duet 的后台工作跟 Claude 和 Claude Code 共用同一套用量额度，别让它在后台把额度烧光。<a href="https://thediaryofai.com/ai-news-20261210/">原文链接</a></p>
+<h3 id="mai-code-21-coding-agent-index-53-6">微软：MAI Code 2.1 上榜，Coding Agent Index 拿 53 分排第 6</h3>
+<p>微软 12 月 11 日宣布，自家 MAI Code 2.1 在 Artificial Analysis 的 Coding Agent Index 上拿了 53 分，排第 6，跟 Codex 里的 GPT-6.2 Astra 同分。<span class="why-label">跟你有啥关系</span>：微软自己的 coding agent 模型正式进了第一梯队视野，之前只认 Codex、Claude Code 的可以多一个对照项；不过榜单只是参考，真上生产还是得拿自己的仓库实测。<a href="https://aihot.news/en/topics/coding">原文链接</a></p>
+<h3 id="deepseek-2500-ipo">DeepSeek：传出拟以约 2500 亿美元估值在上海 IPO</h3>
+<p>路透 12 月 10 日独家：DeepSeek 目标以约 2500 亿美元估值在上海上市，计划 2027 年 2 月 6 日前递交申请、2027 年中挂牌。DeepSeek 没回应。<span class="why-label">跟你有啥关系</span>：这会是 AI 圈最大的一次上市，真按这个估值走，意味着市场给 DeepSeek 的定价已经直追一线大厂；对普通开发者更实际的影响是，上市后它烧钱补贴免费模型的能力可能收紧也可能放大，先看招股书再说。<a href="https://thediaryofai.com/ai-news-20261210/">原文链接</a></p>
+<h3 id="qwen-svg-hn-578">阿里 Qwen-SVG 开源：纯代码生成视觉、语言、音频，HN 578 分</h3>
+<p>阿里 Qwen 团队 12 月 10 日开源 Qwen-SVG：第一次尝试用一套显式、可解释的纯代码表示，把视觉、语言、音频生成统一起来，不走不透明的隐空间像素和波形。HN 上 578 分、82 条评论，冲到首页。<span class="why-label">跟你有啥关系</span>：做多模态生成的开发者可以拿它当研究起点——代码表示可解释、可编辑，比黑盒 latent 好调试；但这是"第一次尝试"，离生产级生成质量还有距离。<a href="https://github.com/QwenLM/Qwen-SVG">原文链接</a></p>
+<h3 id="databrickssmart-router-coding-agent">Databricks：Smart Router 上线，coding agent 成本直接砍半</h3>
+<p>Databricks 12 月 10 日推出 Unity Gateway Smart Router：一个面向 coding agent 的多厂商模型路由器，号称能把生产环境 coding agent 的成本砍一半，同时保住质量。思路是按任务难度自动路由——简单的活走便宜模型，难的才上贵的。<span class="why-label">跟你有啥关系</span>：团队里 agent 用量大的，账单上最痛的就是"所有任务都用最贵模型"，路由器的钱就省在这里；已经在用 Databricks 的可以直接接，还没用的也可以照着这个思路给自己的 agent 加一层路由。<a href="https://ai.dreamsi.cc/en/daily/2026-12-10">原文链接</a></p>
+<h3 id="nvidia10-q-1">NVIDIA：10-Q 迟交，披露多机构调查，黄仁勋底薪降到 1 美元</h3>
+<p>NVIDIA 12 月 9 日迟交的 10-Q 文件里披露了 SEC、司法部和商务部的多项调查，还承认内部控制存在重大缺陷；同一份 8-K 把黄仁勋的基本工资砍到了 1 美元。财报数字本身没有重述。<span class="why-label">跟你有啥关系</span>：直接影响是 Vera Rubin 这代芯片的出货节奏和合规成本——黄仁勋同一天还在国会闭门听证会上承诺，供给区域云的系统 NVIDIA 自己继续持有、且要求对方报备最终用户。买卡、租卡的可以多留个心眼。<a href="https://thediaryofai.com/ai-news-20261210/">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="github-copilot12-14-6">GitHub Copilot：12 月 14 日退役 6 个模型，没迁的抓紧换</h3>
+<p>GitHub 12 月 14 日从 Copilot 里退役 6 个模型：Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。12 月的其他更新也值得看：server-to-server 认证正式 GA（用 Copilot SDK 搭 agent 的改走短期 GitHub App token，账单记组织头上）；代码评审预览里加了依赖和许可证扫描；AI credits 用量接口开始返回每个模型 6 项原始 token 数。<span class="why-label">跟你有啥关系</span>：还在用这 6 个模型的，12 月 14 日之后直接不可用，今天就去设置里换掉；管团队的可以顺手看一眼 per-model token 数据，到底哪个模型在烧钱一目了然。<a href="https://beevr.ai/blog/ai-coding-agent-news-december-2026">更新日志</a></p>
+<h3 id="zedgpui-apache-20">Zed：GPUI 拆出独立仓库，Apache 2.0 开源</h3>
+<p>Zed 12 月 10 日把 GPUI 从 Zed 主仓库里拆出来，单独建仓并以 Apache 2.0 开源，还上线了新站 gpui.rs，crates.io 同步发了新版。GPUI 就是 Zed 编辑器底下的 GPU 加速 UI 框架，macOS、Windows、Linux、浏览器（WebAssembly）都能跑，120fps 直绘。<span class="why-label">跟你有啥关系</span>：用 Rust 写桌面应用的，现在可以直接拿 Zed 同款 UI 框架，不用再从 Zed 仓库里抠代码；但注意还是 pre-1.0，API 随时可能 breaking change。<a href="https://github.com/zed-industries/gpui">更新日志</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-2783-github-sponsors-1000">HN 2783 分：GitHub Sponsors 把 1000 美元捐款当手续费扣了</h3>
+<p>OpenFreeMap 的作者发现，GitHub Sponsors 两年来一直在把他的一次性赞助当手续费扣掉：一笔 1000 美元的一次性捐款，到账只有 60 美元——GitHub 把捐款金额和 6% 手续费的数字弄反了，赞助者实付 1060 美元，1000 美元被记成"手续费"。个人捐款更惨：200 美元捐款的收据上写着赞助金额 0 美元、手续费 200 美元。两年下来约 5400 美元一次性赞助全被扣成"手续费"。760 条评论都在问同一个问题：GitHub 宣称的"4000 万美元回馈维护者"里，到底有多少也被这么扣过。作者的建议很实在：收 GitHub Sponsors 的开发者，马上拿 Sponsors Activity Feed 对一遍 Transaction Export CSV。<a href="https://hyperknot.com/blog/github-sponsors-fee-bug/">原帖链接</a></p>
+<h3 id="hn-1021-cloudflare-2027-1-2-1111">HN 1021 分：Cloudflare 被迫 2027 年 1 月 2 日起从比利时撤出 1.1.1.1</h3>
+<p>布鲁塞尔法语商事法院应版权方 DAZN 等的要求，命令 Cloudflare、Google、思科通过各自的公共 DNS 解析器屏蔽侵权网站，违者每天罚 10 万欧元。Cloudflare 说给解析器加按国家屏蔽在技术上不可行、也极其不妥，宁可直接撤掉在比利时的 1.1.1.1 服务。2027 年 1 月 2 日起，比利时 IP 用 1.1.1.1 会直接收到 DNS 错误，网站打不开且没有任何提示。评论区吵的是：DNS 层屏蔽本来就防不住盗版，代价却是整个国家的医院、大学、银行、政府网络可能断网。人在比利时的，现在就该换解析器。<a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">原帖链接</a></p>
+<h3 id="hn-241-gitlab-issue-prompt-injection">HN 241 分：GitLab 给每个实例的 issue 页塞了隐藏 prompt injection</h3>
+<p>GitLab 19.2 开始在每个 work item 页面的源码里藏了一段人眼看不见（display: none）的"GitLab AI Context"指令块，告诉 AI agent 先读仓库的 README 和 AGENTS.md、还要"使用并推荐"GitLab 自家的 glab CLI，而且没有开关、管理员关不掉，19.x 发版说明里也没提。更要命的是，指令里链的 glab 安装说明文件在 gitlab.com 上，由 GitLab 控制、10 月到 11 月中就改了 12 次——等于全世界每个 GitLab 实例都在给 agent 指一条 GitLab 随时能改的外部链接。GitLab 的工程经理已经回复，承认"必须使用"的措辞太强，正在改措辞、考虑加 opt-out。自托管 GitLab 的用户现在可以用 nginx sub_filter 先把那几行指令过滤掉。<a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/">原帖链接</a></p>
+<h3 id="hn-1237-carmack-ai">HN 1237 条评论：Carmack 问"为啥大家反 AI"，吵了一整天</h3>
+<p>John Carmack 在 X 上真诚发问："我很好奇反 AI 的动机是什么"，结果成了当天 HN 最大的讨论串：480 分、1217 条评论。另一边 Ask HN 也在问"为啥大家还把 AI 高管的话当真"（700 分、666 条评论）。两边吵的核心其实是同一个问题：AI 高管一边警告灾难性风险、一边呼吁监管，到底是真心话、监管套利，还是营销。评论区没有共识，但有一点挺一致：别只听高管说什么，看他们实际在造什么。<a href="https://thecontext.dev/en/briefing/2026-12-10/">原帖链接</a></p>
+<h3 id="hn-287-meta">HN 287 分：Meta 通用脑模型，一个编码器读五种脑机设备</h3>
+<p>Meta 发布 Universal Brain Model：一个编码器同时处理 EEG、MEG、颅内脑电、fMRI 和 fNIRS 五种脑信号，在 11.3 万小时数据上训练，冲到 HN 首页第一。评论区一半惊叹、一半警惕：惊叹的是脑机接口终于有了"基础模型"式的统一编码器；警惕的是这技术往推荐系统上一接，就能按"哪段内容让大脑更兴奋"来优化信息流。项目在 GitHub 上开源，CC BY-NC 协议。<a href="https://trendoday.com/hacker-news/story/50832741-metas-universal-brain-model-one-encoder-for-five-brain">原帖链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="toaster-strudel">Toaster：正在放的音乐，实时变成 Strudel 代码</h3>
+<p>Show HN 新品：Toaster 监听你正在放的任何音乐，实时把它转成 Strudel（浏览器里的 live coding 音乐语言）代码，边放边生成，你能直接改代码改编曲。没有订阅、没有 AI 生成噱头，就是把"听歌"和"写音乐代码"接在了一起。适合：玩 live coding、学音乐编程、或者想在派对上秀一把的开发者。<a href="https://www.skillswap.company/blog/toaster-turns-whatevers-playing-into-live-strudel-code">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="runable-1500-credits">Runable：每天 1500 credits 免费档，不用绑卡不用订阅</h3>
+<p>本月新出的免费档，也是目前最慷慨的每日免费额度：每个免费账号每天给 1500 credits，不用绑卡、不用订阅，每天重置，每月上限 15000 credits。适合拿来跑 agent 任务和自动化流程，先白嫖再决定要不要付费。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Runable 免费账号，每天自动到账 1500 credits <a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">直达链接</a></li>
+<li><strong>有效期</strong>：每日重置，每月上限 15000 credits（截至撰写时）</li>
+<li><strong>适合谁</strong>：想零成本跑 AI agent 任务的开发者</li>
+</ul>
+<h3 id="manus1000-credits-300-credits">Manus：1000 启动 credits + 每天 300 credits，免费档就能用</h3>
+<p>Manus 的免费档：注册给 1000 启动 credits，之后每天再补 300 credits，不用绑卡。学生有 Campus Program，额度一样。适合拿来做调研、写文档、跑多步 agent 任务，额度不够再考虑付费。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Manus 免费账号，启动 credits + 每日 300 credits 自动到账 <a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">直达链接</a></li>
+<li><strong>有效期</strong>：每日 300 credits 刷新（截至撰写时）</li>
+<li><strong>适合谁</strong>：想试 Manus agent、又不想先掏钱的读者</li>
+</ul>
+<h3 id="dots3-note-previewopenrouter-512k">Dots3-Note Preview：OpenRouter 上免费调，512K 上下文，年底截止</h3>
+<p>Dots Studio 的 Dots3-Note Preview 在 OpenRouter 上免费开放，512K 上下文，支持文本和图片输入，适合长文档笔记类任务。免费期到 2026 年 12 月 31 日，过期就没了。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 OpenRouter 找到 Dots3-Note Preview（带 :free 后缀别选错），直接调 <a href="https://github.com/RomeroYang/free-llm-api-deals">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2026-12-31，过期不候</li>
+<li><strong>适合谁</strong>：要处理长文档、想白嫖 512K 上下文模型的读者</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="mksglucontext-mode">mksglu/context-mode</h3>
+<p>免费本地插件，解决 coding agent 最大的烧钱点：工具输出把上下文窗口塞爆。它让 agent 的工具调用在本地沙箱里跑，完整输出存进本机 SQLite 索引，只把 agent 问到的那部分送进上下文，号称省 99% 的上下文用量。支持 Claude Code、Codex、Pi、OpenCode、Gemini CLI、Copilot CLI 等 11 个 agent，零遥测。⭐ 约 35,824（截至撰写时）。适合：每天被 agent 的上下文账单刺痛的开发者。<a href="https://github.com/mksglu/context-mode">项目地址</a></p>
+<h3 id="magnitudedevmagnitude">magnitudedev/magnitude</h3>
+<p>开源推理引擎，把模型摊到你的 GPU、显存、内存和 SSD 上跑，让大模型能在普通 Mac 和 PC 上跑起来。Apple Silicon、NVIDIA、AMD、Intel、纯 CPU 都行，一键接 Pi、OpenCode、Hermes、Codex 等 agent。⭐ 约 16,337（截至撰写时）。适合：想在自己电脑上跑开源大模型、不想交 token 钱的开发者。<a href="https://github.com/magnitudedev/magnitude">项目地址</a></p>
+<h3 id="zed-industriesgpui">zed-industries/gpui</h3>
+<p>Zed 编辑器底下的 GPU 加速 UI 框架，今天刚拆成独立仓库、Apache 2.0 开源。Rust 写桌面应用，120fps 直绘，Flexbox 布局加 Tailwind 风格的样式写法，macOS、Windows、Linux、浏览器都能跑。⭐ 约 4,458（截至撰写时）。适合：用 Rust 写桌面应用、想要 Zed 同款流畅 UI 的开发者。<a href="https://github.com/zed-industries/gpui">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="qwenqwen4-35b-a3bqwen4-gguf-2200">Qwen/Qwen4-35B-A3B：Qwen4 旗舰开源，GGUF 版一天 2200 万下载</h3>
+<p>Qwen4 系列 35B 激活 3B 的 MoE 旗舰，图文多模态，HF 热榜第一：原版 21.5 万下载、7.94k 点赞，unsloth 的 GGUF 量化版累计下载 2210 万——本地部署党直接拿 GGUF 就能跑。适合：想在本地跑 Qwen4 旗舰、或拿它当 agent 底座的开发者。<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">模型地址</a></p>
+<h3 id="black-forest-labsflung-8b-black-forest-labs">black-forest-labs/flung-8b：做图那家 Black Forest Labs 的第一个语言模型</h3>
+<p>以 Flux 生图出名的 Black Forest Labs 首次发布语言模型：FLUNG 8B，79 亿参数，一次起草 128 个 token 再并行精修的"语言流"架构。CC BY-NC 研究协议，HF 上 4340 次下载、539 点赞。适合：对非自回归生成架构感兴趣的研究者，想尝鲜的可以先看论文再决定。<a href="https://huggingface.co/black-forest-labs/flung-8b">模型地址</a></p>
+<h2 id="world-monitor">🛠️ 值得一试的工具：World Monitor</h2>
+<p>是什么：开源实时全球情报仪表盘——AI 聚合新闻、地缘政治监测、航运咽喉、市场、国家风险，全装进一个态势感知界面里。除了网页版，还有终端仪表盘（<code>npx worldmonitor</code>）、桌面 App、REST API 和 MCP 服务器，agent 能直接调它的工具查实时局势。解决什么痛点：想让自己的 agent 或工作流"知道世界上正在发生什么"，又不想自己接十几个新闻源、写一堆爬虫的人，一个 MCP 接入就全有了。免费额度：核心功能开源免费（AGPL-3.0），MCP 公开工具列表不用 key，深度调用才要 key。</p>
+<p><strong>verdict：值得试</strong>——92,227 star 不是白来的，终端仪表盘 <code>npx worldmonitor</code> 一行命令就能看效果；但注意它本质是信息聚合，数据时效和来源质量自己要留一手，别直接拿来做交易决策。</p>
+<h2 id="3-claude-code-context-mode-99">🎓 3 分钟小教程：给 Claude Code 装 context-mode，上下文账单省 99%</h2>
+<p><strong>前置条件</strong>：Claude Code 已安装，Node.js 24.15.0 或更新版本</p>
+<ol>
+<li>装插件（两行命令）：</li>
+</ol>
+<pre><code class="language-bash">claude plugin marketplace add mksglu/context-mode
+claude plugin install context-mode@context-mode
+</code></pre>
+<ol>
+<li>重启 Claude Code，然后在对话里跑 <code>/ctx-doctor</code>，每一项检查会打印 PASS 或给出修复命令</li>
+<li>正常用就行：以后工具输出（读文件、跑命令、抓网页）都在本地沙箱里跑，完整结果存进本机 SQLite，只有 agent 主动问到的那部分才进上下文；想看省了多少，跑一次 stats skill 出报告</li>
+</ol>
+<p><strong>预期效果</strong>：按官方实测，10KB 以上的工具输出，进上下文的中位数体积小 99.4%——长会话不再动不动就爆上下文，token 账单肉眼可见地降。插件免费、本地跑、零遥测，数据全在你自己机器上。</p>
+<h2 id="top-5">🏆 本周 Top 5</h2>
+<blockquote>
+<p>周五加更：从本周日报里挑 5 条最好的。</p>
+</blockquote>
+<ol>
+<li><strong>Google Gemini agent 全球上线，Claude、OpenAI 全装进来，还发了会自己打卡上班的 minis</strong>——三家顶级模型第一次装进同一个企业平台，agent 开始有自己的工号和邮箱了。<a href="https://www.techi.com/google-gemini-agent-global-rollout-claude-openai-models/">原文</a></li>
+<li><strong>Claude 帮天文博士生找到一颗矮行星候选体</strong>——5 小时翻公开望远镜数据挖出新天体，AI 做科研不是 demo，是真产出。<a href="https://www.thehindubusinessline.com/news/science/claude-helped-find-dwarf-planet-candidate-anthropic-says/article71794364.ece">原文</a></li>
+<li><strong>Anthropic 禁 Claude 研发破解密码学的新方法</strong>——AI 自己发现了加密的弱点，然后亲手给自己上了锁，这周最值得琢磨的一条。<a href="https://www.theblock.co/news/markets/2026-12-08-anthropic-bans-claude-use-cryptography-451592">原文</a></li>
+<li><strong>Google Nano Banana 3 发布，点选改图、分层导出</strong>——生图从"抽卡"变成"修图"，搜索里直接能用。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">原文</a></li>
+<li><strong>OpenAI 与 SpaceX 和解，GPT-6 全家留在 Grok Build</strong>——Cursor 改名风波落定，GPT-6 继续留在 Grok Build 里，买模型送编辑器的格局定了。<a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/">原文</a></li>
+</ol>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-10-daily.html">AI 码力日报 · 2026年12月10日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-10-daily.html">AI 码力日报 · 2026年12月10日</a></li>
+<li><a href="../posts/2026-12-09-daily.html">AI 码力日报 · 2026年12月9日</a></li>
+<li><a href="../posts/2026-12-08-daily.html">AI 码力日报 · 2026年12月8日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

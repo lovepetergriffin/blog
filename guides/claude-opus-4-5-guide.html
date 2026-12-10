@@ -33,11 +33,14 @@
   <header class="post-header">
     <div class="kicker">互联网指南 · 上手教程</div>
     <h1>Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码</h1>
-    <div class="meta"><time>发布于 2026-12-05</time><span class="difficulty">进阶</span><a class="tag" href="/guides/">Claude Opus 4.5</a><a class="tag" href="/guides/">Claude Code</a><a class="tag" href="/guides/">Anthropic</a><a class="tag" href="/guides/">AI 编程</a></div>
+    <div class="meta"><time>发布于 2026-12-05</time><span> · 更新于 2026-12-10</span><span class="difficulty">进阶</span><a class="tag" href="/guides/">Claude Opus 4.5</a><a class="tag" href="/guides/">Claude Code</a><a class="tag" href="/guides/">Anthropic</a><a class="tag" href="/guides/">AI 编程</a></div>
   </header>
   <div class="post-body">
 <p>一句话先说结论：<strong>Claude Opus 4.5 是 Anthropic 在 2026 年 11 月 24 日发布的新旗舰模型，最大的变化不是跑分，而是价格——API 从每百万 token 输入 $15、输出 $75 降到 $5/$25，降了三分之二，旗舰模型第一次便宜到可以当日常主力用。</strong> 再加上新出的 effort 参数，你可以自己决定让它「花多大力气」干活：日常改动用中档力气，价格接近 Sonnet；多系统大 bug 再开满。</p>
 <p>跟你有啥关系：如果你用 Claude Code 写代码，Opus 4.5 直接改变了你的成本账。以前 Opus 是「留给最难的问题」的奢侈品，现在它离 Sonnet 只差不到两倍价格，而在中等 effort 下能用比 Sonnet 少 76% 的输出 token 拿到同样的 SWE-bench Verified 分数。换句话说，选模型这件事从「挑便宜的还是挑强的」变成了一道可以调参数的题。</p>
+<blockquote>
+<p><strong>2026-12-10 更新：如果你现在才看到这篇，别从 Opus 4.5 起手了。</strong> Anthropic 已于 11 月 23 日把 Opus 4.5 列入弃用，2027 年 1 月 22 日在 Claude API 上退役，到期后请求直接失败；官方指定的接班人是 Opus 5.5，API 单价 $4/$20，比 4.5 便宜 20%，缓存命中也从 $0.50 降到 $0.20。4.5 的写法、effort 用法和选型逻辑照样成立，但新上手直接用 5.5。一点提醒：5.5 换了新分词器，同等文本 token 数会多约 30%，单价便宜不等于账单一定便宜，上生产前拿自己的任务实测一下。</p>
+</blockquote>
 <h2 id="opus-45">Opus 4.5 到底发布了什么</h2>
 <p>2026 年 11 月 24 日，Anthropic 正式发布 Claude Opus 4.5，同步上线 Claude 应用、API 和三大云平台，API 里的模型名是 <code>claude-opus-4-5-20251101</code>。官方定位是「世界上最强的编程、Agent 和电脑操作模型」，同时在深度研究、幻灯片和电子表格这类日常任务上也有明显提升。</p>
 <p>发布时一起升级的还有三块：</p>
@@ -157,7 +160,7 @@
 <p>还有一个提醒：Claude 账号有封号风险，尤其是地区和支付信息对不上的情况。用 Opus 4.5 之前，先看 <a href="/guides/claude-anti-ban-guide.html">Claude 防封号完全指南</a>，别让一个好模型因为账号问题用不上。</p>
 <h2 id="_1">一句话总结</h2>
 <p>Opus 4.5 的发布不是一次普通的模型升级，而是一次重新定价：旗舰模型降价三分之二、用量上限取消、再加一个可以自己调 effort 的旋钮，Opus 第一次从「留给最难任务的奢侈品」变成了「日常也能用的主力」。选模型的方法也跟着变了——不再是 Sonnet 还是 Opus 的二选一，而是按任务难度调 effort：日常用中等、硬仗开最高。</p>
-<p>信息口径截至 2026-12-05，价格与跑分来自 Anthropic 2026-11-24 官方发布《Introducing Claude Opus 4.5》，跑分均为官方自测数据、第三方独立复现尚未公布；Claude 订阅档位与用量限制以 claude.com 实时页面为准。</p>
+<p>信息口径截至 2026-12-05，价格与跑分来自 Anthropic 2026-11-24 官方发布《Introducing Claude Opus 4.5》，跑分均为官方自测数据、第三方独立复现尚未公布；Claude 订阅档位与用量限制以 claude.com 实时页面为准。2026-12-10 补：Opus 4.5 弃用（2026-11-23）与退役（2027-01-22）时间、Opus 5.5 价格（$4/$20）来自 Anthropic 官方价目表与弃用页。</p>
 <p>相关阅读：</p>
 <ul>
 <li><a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南：12 款主流工具横评</a></li>
