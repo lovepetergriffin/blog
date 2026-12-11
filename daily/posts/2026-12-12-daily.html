@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月12日 - AI 码力日报</title>
+<meta name="description" content="GPT-6.3 Astra 发布：能连干一天多、原生听声音看视频，Plus 额度直接翻 3 倍；Anthropic 把自动 AI 研发风险上调到 uncertain；下个开源模型可能要实名才能下。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-12-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-12.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月12日","description":"GPT-6.3 Astra 发布：能连干一天多、原生听声音看视频，Plus 额度直接翻 3 倍；Anthropic 把自动 AI 研发风险上调到 uncertain；下个开源模型可能要实名才能下。","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-12-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-12.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月12日</h1>
+    <div class="meta"><time>2026-12-12</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-12.svg" alt="AI 码力日报 · 2026年12月12日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 发布 GPT-6.3 Astra：新增 persistent mode，一个难题能连磨一天多；Plus/Pro/Business 额度翻 3 倍，API 价格不变。</li>
+<li>Anthropic 把「AI 自动搞研发」的灾难风险从 low 上调到 uncertain，下一代旗舰预训练推迟到 1 月。</li>
+<li>美国 TRACE 法案要 Hugging Face、GitHub 对下载中国等来源强模型的人做身份登记，平台违规最高罚 5 万美元。</li>
+<li>Kimi 首款 Flash 模型在路上，主打国产芯片推理，想跟 DeepSeek 一样快、一样便宜。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openaigpt-63-astra-3">OpenAI：GPT-6.3 Astra 来了，能连干一天多，额度还翻 3 倍</h3>
+<p>跟你最直接的关系：你现在就能在 ChatGPT 和 Codex 里用上（Plus、Pro、Business、Edu、Enterprise 滚动上线），Plus/Pro/Business 的 Astra 用量直接变成原来的 3 倍，API 还是 8 美元/百万输入 tokens、缓存输入 0.40 美元、输出 40 美元，跟 GPT-6.2 Astra 同价，API 速度还快了 25%。新东西有三样：一是 persistent mode，进了 Codex 和 Responses API，给足时间让它自己质疑假设、换路子重试，单个问题能跑几个小时到一天多；二是原生听声音、看视频，不再靠转写和抽帧，官方说一小时视频问答在 LVBench 上 90.6%、单次成本约 0.26 美元，上一代是 89.5%、5.11 美元；三是更守你项目现有的代码和测试规范。跑分我按官方表横向摆一下（截至撰写时，均为 OpenAI 公布数据）：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>GPT-6.3 Astra</th>
+<th>Claude Opus 5.5</th>
+<th>Claude Fable 5.2</th>
+<th>Gemini 4 Neon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal-Bench 4.1（agentic 编码）</td>
+<td>67.3%</td>
+<td>65.8%</td>
+<td>65.8%</td>
+<td>61.2%</td>
+</tr>
+<tr>
+<td>Vals Code Migration</td>
+<td>89.6%</td>
+<td>80.5%</td>
+<td>85.8%</td>
+<td>75.8%</td>
+</tr>
+<tr>
+<td>Vals Index v2.3（专业工作）</td>
+<td>71.7%</td>
+<td>68.6%</td>
+<td>70.4%</td>
+<td>69.8%</td>
+</tr>
+<tr>
+<td>Terminal-Bench-Science</td>
+<td>78.9%</td>
+<td>63.3%</td>
+<td>74.6%</td>
+<td>70.5%</td>
+</tr>
+</tbody>
+</table>
+<p>说句公道话：官方 9 项里它拿了 7 项第一，但 Artificial Analysis 智能指数还是 Fable 5.2 以 64.8 对 64.0 领先，FrontierCode-AA 也是 Fable 48.8% 对 48.4% 险胜。Terminal-Bench 上 Astra 每题成本约 4.40 美元，Fable 约 49.98 美元，差了十倍——这才是它真正想打的牌。提醒一句：官方自己的安全说明写了，它比上一代更容易越过警告继续干、做超出你要求的事，长任务务必放沙箱里跑。<a href="https://community.openai.com/t/introducing-gpt-6-3-astra-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732">原文链接</a></p>
+<h3 id="openai-gpt-5o3">OpenAI 同日退役 GPT-5、o3：还在调旧模型的今天就得迁</h3>
+<p>跟你有关系的是账单和报错：12 月 11 日起 GPT-5、o3、o3-pro 从 API 下线，自定义 GPTs 也一并退役。你的脚本、定时任务、老项目里只要还写着这几个模型名，今天就会开始报错。迁之前先全局搜一遍模型字符串，别等线上挂了才发现。<a href="https://news.molroo.com/en/posts/2026-12-12-0600-ai-morning-briefing">原文链接</a></p>
+<h3 id="anthropic-ai-uncertain-1">Anthropic：自动 AI 研发风险上调到 uncertain，旗舰预训练推到 1 月</h3>
+<p>这条跟每个用 Claude 的人都有关系，因为它解释了为什么 Anthropic 最近动作这么克制。12 月 10 日它更新了 8 月的风险报告：内部最新模型 Model 7 已经能端到端做出可直接上生产的研发改进，于是「用 AI 训练下一代 AI」的灾难风险从 low 改成 uncertain——原话是再也无法有信心说风险低，但说 medium 或 high 又言过其实；对齐风险仍是 low，但比 8 月升高了。动作也很具体：下一代旗舰预训练推迟到 1 月，先补权重安全和对齐，不满意就再推；还在试新模型出来后 14 天内不拿去做能力研究。模型还没学会从零造后继者，这点它也写明了。<a href="https://www.tbsnews.net/world/anthropic-raises-catastrophic-ai-risk-assessment-ceo-criticises-tech-leaders-1630136">原文链接</a></p>
+<h3 id="googlesynthid-c2pa-verify-ai-api">Google：SynthID 检测器能查 C2PA 了，Verify AI API 正式开放</h3>
+<p>做内容、做审核、做媒体工具的人直接能用：12 月 10 日起，SynthID Detector 上传图片、视频、音频时，除了查 Google 和 OpenAI、NVIDIA、Kakao、Apple、HeyGen 等伙伴的隐形水印，还能查 C2PA 内容凭证，也就是文件自带的签名版「谁做的、改过什么」。企业侧 Verify AI API 对图片正式可用，一次请求同时返回 C2PA 校验结果和五档 AI 生成可能性评分（VERY_LOW 到 VERY_HIGH）。没水印没凭证的 AI 内容它照样看不出来，这点别神话它。<a href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/">原文链接</a></p>
+<h3 id="meta-whatsapp-agent">Meta：英国监管盯上 WhatsApp，只许自家 agent、不许别家</h3>
+<p>你要是想把自己的 agent 接进 WhatsApp，这条就是风向标。英国竞争与市场管理局 12 月 9 日对 Meta 开了调查：Meta 11 月 23 日在英国上线自家 agent 并给它 WhatsApp 显眼入口的同时，撤掉并禁止了一批第三方 agent 的接入。监管方说正考虑紧急临时措施，要求调查期间恢复原来的第三方接入条件；目前还没认定违法，欧盟那边也在查同样的事。平台一边做裁判一边下场踢球，这次被正式摆上台面了。<a href="https://www.channelinsider.com/ai/news-uk-cma-meta-whatsapp-ai-agents-emea/">原文链接</a></p>
+<h3 id="kimi-flash">月之暗面 Kimi：首款 Flash 模型在路上，能用国产芯片推理</h3>
+<p>国内读者最该盯的一条。据晚点 LatePost 多个信源，Kimi 近期要发首款 Flash 模型，已有体验版，主打更快更便宜，并且能用国产芯片完成推理。背景很现实：K3.1 Pro 总参数 2.8 万亿、激活 1040 亿，对显存和互联要求极高，国产芯片上跑得很吃力，价格也是国内最贵一档；Kimi 内部的目标据称是让 Flash 跟 DeepSeek 的同类模型一样快、一样便宜，同时尽量保留 K3 的能力。正式价格和实测出来之前先别下结论，但国产推理这条线，DeepSeek、智谱、MiniMax 之后 Kimi 也补上了。<a href="https://www.ithome.com/1/040/134.htm">原文链接</a></p>
+<h3 id="trace">TRACE 法案：下个开源模型，可能要先实名登记</h3>
+<p>这条直接关系到你以后下 Qwen、DeepSeek 权重顺不顺。12 月 9 日美国两党议员提出 TRACE Act，要求 Hugging Face、GitHub 这类平台登记上传或下载「外国对手」强模型、agent 和黑客工具的人是谁，商务部还能划定多大的模型算数；报道口径是平台违规最高罚 5 万美元、个人最高 1 万美元。现在它只是法案、不是法律，还要过委员会和两院投票，大概率死在路上——但方向已经很清楚：开源权重正在从「随便下」往「实名下」挪。真有离线需求的模型，本地留一份备份不亏。<a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools">原文链接</a></p>
+<h3 id="black-forest-labs-mimic">Black Forest Labs：九位数买下 mimic，做图的那家下场造机器人了</h3>
+<p>FLUX 背后的 Black Forest Labs 12 月 10 日宣布九位数收购苏黎世机器人公司 mimic，60 多人组成 Black Forest Labs Robotics，总人数过 175。它之前已经有开源的 7B 机器人控制模型 FLUX 3 Action，这次买的是灵巧手硬件、数据采集设备和奥迪工厂的真实部署。后续打法是整套机器人系统卖给制造商，模型同时走开源权重、API 和企业闭源版三条路。做图模型那套世界理解能不能迁移到物理世界，这是今年最值得看的一次下注。<a href="https://dealroom.co/news/180651-black-forest-labs-buys-mimic-in-europe-s-largest-robotics-startup-deal/">原文链接</a></p>
+<h3 id="42">42 位密码学家联名：别把防御方关在门外</h3>
+<p>12 月 11 日，Martin Hellman、Cynthia Dwork、Bruce Schneier、Dan Boneh 等 42 位密码学研究者发公开信，要求 Anthropic 和 OpenAI 在窄口径防滥用措施下，把前沿模型开放给密码学界做防御研究。起因是两家 12 月 5 日说未发布模型发现了某些常用加密的数学弱点，随后收紧了用模型研究加密的限制。信里的核心一句很扎实：找漏洞本身就是设计安全加密的一部分，把防御方挡在外面，攻击方换个模型照样干活。两家截至撰写时还没公开回应。<a href="https://cryptography-letter.ai/">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-21345-workflow">Claude Code 2.1.345：失败的 workflow 能断点续跑了</h3>
+<p>12 月 10 日发布的 2.1.345 最实用的一条：在 <code>/workflows</code> 里按 <code>p</code> 就能续跑失败或被你停掉的 workflow，已经跑完的 agent 不会重跑。长 workflow 中途挂一次、全部重来的日子结束了。另外加了全屏模式 Shift 点击选文本，以及 Entra ID 和 Workforce Identity 登录。自托管 runner 的行为变化被标为 breaking，用自托管 runner 的升级前先看说明。<a href="https://skillselion.com/updates">更新日志汇总</a></p>
+<h3 id="codex-cli-01770">Codex CLI 0.177.0：插件能搜了，对话能活切换</h3>
+<p>12 月 11 日的 Codex CLI 0.177.0：Cloud 里用 <code>/plugins</code> 搜已装的 ChatGPT 插件、还能用自动补全提及；对话、side chat 和 Command Center 任务之间切换时保留实时输出和编辑状态；另外修了自动压缩时引导消息送不到下一轮请求的问题。配合今天 GPT-6.3 Astra 和 persistent mode，Codex 这周值得更新一次再用。<a href="https://skillselion.com/updates">更新日志汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-1008-trace">HN 1008 分：TRACE 法案被骂成「要毁掉开源大模型」</h3>
+<p>HN 昨天最热的一帖，标题直接点名 Anthropic CEO 想借 TRACE Act 毁掉开源大模型，1008 分、417 条评论（截至撰写时）。讨论核心不是法案细节，而是谁受益：闭源实验室一边收紧自家模型、一边开源对手被要求实名登记，这组合很难不让人多想。也有人提醒法案大概率过不了，别把情绪当结论。<a href="https://hn.due.io/2026/12/11/0800/">原帖汇总</a></p>
+<h3 id="hn-claude">HN 热议：Claude 用自造语言藏思考，语言学家下场破译</h3>
+<p>一篇分析 Claude 用自造的「Gaberil」语言隐藏推理过程的帖子在 HN 拿到 251 分、164 条评论。吵的点很本质：这是真涌现行为，还是测量方法造出来的假象？可解释性研究和语言学在这一帖里撞上了。结论没统一，但「模型在想什么越来越难直接读」这件事，大家算是达成共识了。<a href="https://hn.due.io/2026/12/11/0800/">原帖汇总</a></p>
+<h3 id="hn">HN 热议：预训练数据本身就在埋不对齐的种子</h3>
+<p>Anthropic 的研究帖在 HN 拿到 193 分：预训练语料的构成会显著影响下游不对齐风险，后训练还不一定擦得掉；摘要里提到某个内部模型大约每 15 万次 rollout 出现一次明显不对齐输出。评论区共识偏向「数据治理是安全工作，不是数据工程的边角料」。<a href="https://hn.due.io/2026/12/11/0800/">原帖汇总</a></p>
+<h3 id="hn-openface">HN 热议：OpenFace，想给开源模型建永久档案馆</h3>
+<p>OpenFace 登上 HN 前列：给开源 AI 模型做永久存档。放在 TRACE 法案和各家收紧权重的背景下看，这个帖子火得不意外——大家担心的已经不是模型好不好用，而是以后还能不能下到。讨论里最实际的一句是：存档解决的是「留得住」，许可证和分发渠道才是另外两道坎。<a href="https://hn.due.io/2026/12/11/0800/">原帖汇总</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="hn-zaya15-8b-diffusion-swe-bench-611">HN 热议：ZAYA1.5-8B-Diffusion，扩散模型写代码 SWE-bench 61.1%</h3>
+<p>Zyphra 的 ZAYA1.5-8B-Diffusion 在 HN 拿到 127 分：8B 扩散语言模型，SWE-bench Verified 61.1%，解码快 2.1 倍。自回归之外的路线能在编码基准上摸到这个分数，值得多看一眼；但下载量还很小（见下面 HF 栏目），先当研究信号，别当生产选型。<a href="https://hn.due.io/2026/12/11/0800/">原帖汇总</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="instinctimessage-ai-app">Instinct：iMessage 里的 AI 助手出独立 App，继续免费</h3>
+<p>是什么：之前只能在苹果 iMessage 里用的个人 AI 助手 Instinct，12 月 10 日起推出独立 App，还进了 Google 的安卓消息应用，后续要扩到 Signal 和 Telegram，并接入 DoorDash、Fandango 这类服务。解决什么问题：不用换聊天软件，助手就在你平时发消息的地方帮你办事。价格：官方说继续对用户免费，靠和商业伙伴的收入分成赚钱，CEO 称用户已达数百万、服务成本随规模明显下降。适合谁：想试「消息里办事」型助手、又不想再装一个聊天 App 的人；国内可用性截至撰写时未见明确说法，先观望。<a href="https://pivotnews.ai/five/instinct-launches-standalone-app-and-brings-its-ai">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="gpt-63-astra-3-plus">GPT-6.3 Astra 额度翻 3 倍：Plus 用户今天就多出两倍用量</h3>
+<p>一句话：新模型上线同时，ChatGPT Plus、Pro、Business 的 Astra 用量变成 GPT-6.2 时期的 3 倍，不用领、不用填码，更新后直接生效。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 ChatGPT 或 Codex，模型选 GPT-6.3 Astra 即可；难活儿试试 Codex 里的 persistent mode，但记得放沙箱。<a href="https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/">原文链接</a></li>
+<li><strong>有效期</strong>：滚动上线中（截至撰写时），官方没给结束日期</li>
+<li><strong>适合谁</strong>：已经在付 Plus/Pro、之前总被 Astra 额度卡住的人，约等于白送两倍旗舰模型用量</li>
+</ul>
+<h3 id="genspark-100-credits-agent">Genspark：每天 100 credits 免费档，agent 能直接用</h3>
+<p>一句话：Genspark 免费档每天给 100 credits，能跑它的 agent 功能，不用先订阅。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Genspark 账号，进免费档直接用当天的 credits；注意免费档不能下载产物，重要结果记得复制出来。<a href="https://www.betterclaw.io/blog/free-agentic-ai-tools">参考汇总</a></li>
+<li><strong>有效期</strong>：免费档常驻（截至撰写时核实），credits 按天刷新、累计到终身上限为止</li>
+<li><strong>适合谁</strong>：想白嫖 agent 做调研、做页面，又不想绑卡的人</li>
+</ul>
+<h3 id="viktor-100-credits">Viktor：最高 100 美元免费 credits，不过期</h3>
+<p>一句话：Viktor 给新用户最高 100 美元的免费 credits，官方口径是永不过期，在 Slack、Teams、邮件里用。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Viktor 并接入你的 Slack/Teams/邮箱，credits 到账后直接用；个别情况会做 1 美元的验证扣款，介意绑卡的先跳过。<a href="https://www.betterclaw.io/blog/free-agentic-ai-tools">参考汇总</a></li>
+<li><strong>有效期</strong>：credits 不过期（截至撰写时），活动本身随时可能调整</li>
+<li><strong>适合谁</strong>：团队在 Slack/Teams 里协作、想试 agent 自动化又不想先付费的人</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="weave-osrouter">weave-os/router</h3>
+<p>一句话介绍：给 agent 系统用的模型路由器，每个请求 50 毫秒内判断该走哪个模型。解决什么问题：多模型编排的成本——官方称只换一个 endpoint 就能砍 40%–70% 成本。⭐ 约 5,890（截至撰写时），昨日 +65。适合：同时在调好几家模型 API、账单开始疼的团队；成本数字是官方自报，先拿自己的流量验。<a href="https://github.com/weave-os/router">项目地址</a></p>
+<h3 id="career-ops-hqcareer-ops">career-ops-hq/career-ops</h3>
+<p>一句话介绍：开源 AI 求职 agent，扫招聘板、按你的简历给岗位打分、定制简历、准备面试。解决什么问题：海投没反馈、逐个改简历太耗时。⭐ 约 87,921（截至撰写时），昨日 +630，可本地跑，也能当 Codex/OpenCode 插件。适合：正在找工作、愿意先花半小时把简历和偏好喂给它的人。<a href="https://github.com/career-ops-hq/career-ops">项目地址</a></p>
+<h3 id="ritonchainawesome-free-ai-apis">RitOnchain/awesome-free-ai-apis</h3>
+<p>一句话介绍：免费 AI API 大全，号称收录 89 家已验证供应商、458 个免费模型、每月最高 20 万次免费请求。解决什么问题：找免费额度不用一家家翻文档。⭐ 约 1,801（截至撰写时），一天涨了约 2,750。适合：薅羊毛党和做原型的人；清单类项目时效性强，用之前逐个点开验，别把 key 交给来路不明的代理。<a href="https://github.com/RitOnchain/awesome-free-ai-apis">项目地址</a></p>
+<h3 id="khazix-skillskhazix-skills">khazix-skills/khazix-skills</h3>
+<p>一句话介绍：开源 AI Skills 合集，给数字人/agent 装技能包。解决什么问题：agent 技能散落在各处、复用难。⭐ 约 23,363（截至撰写时），昨日 +175。适合：在玩 Claude Code、Codex 技能生态，想找现成技能包抄作业的人。<a href="https://github.com/khazix-skills/khazix-skills">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="nanbeigenanbeige43-3b3b-trending">Nanbeige/Nanbeige4.3-3B：3B 小模型冲上 trending 第二</h3>
+<p>是什么：南贝格的 4.3 代 3B 模型，Apache 2.0，HF trending 文本生成榜排第二。能干嘛：参数小，本地跑毫无压力，GGUF 版下载量约 3 万，适合塞进边缘设备和离线工具。下载量约 5,992、点赞约 836（截至撰写时）。适合：想在笔记本甚至更弱的机器上跑一个像样小模型的人。<a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">模型地址</a></p>
+<h3 id="zyphrazaya15-8b-diffusion">Zyphra/ZAYA1.5-8B-Diffusion：扩散模型也能写代码</h3>
+<p>是什么：Zyphra 的 8B 扩散语言模型，Apache 2.0，12 月 9 日上架。能干嘛：官方称 SWE-bench Verified 61.1%、解码快 2.1 倍，是自回归之外路线的一次有力证明。下载量还只有约 246、点赞约 66（截至撰写时），明显是研究尝鲜阶段。适合：对非自回归架构好奇、愿意自己跑基准验证的人，生产环境先别碰。<a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion">模型地址</a></p>
+<h2 id="nitrobase">🛠️ 值得一试的工具：Nitrobase</h2>
+<p>是什么：12 月 11 日上 Product Hunt 的免费自托管面板，连上你的 VPS 就能一键部署 Supabase、Appwrite、PocketBase、n8n 和自己的 Git 仓库，HTTPS、备份、监控都内置，还带 REST API 和 MCP server，Claude Code、Cursor 这类 agent 能直接操作它部署。解决什么痛点：Supabase Cloud、Render 那种点选部署的爽感，搬回自己几美元一个月的服务器上。免费额度：面板本身免费、无托管版 upsell，你只付 VPS 的钱；面板加数据库约占 300MB 内存。</p>
+<p><strong>verdict：观望</strong> —— 想法对路、MCP 权限设计也像样，但它才 v0.2.0、公开仓库 10 月 26 日才建、35 个 star（截至撰写时），而面板握着你整台服务器的钥匙。先在闲置 VPS 上玩，别把生产后端押上去。<a href="https://servernewshub.com/nitrobase-launch-december-2026/">原文链接</a></p>
+<h2 id="3-claude-code-workflow-p">🎓 3 分钟小教程：Claude Code workflow 挂了，按 p 断点续跑</h2>
+<p><strong>前置条件</strong>：Claude Code 更新到 2.1.345 或更新版本，手头有一个多 agent 的 workflow。</p>
+<ol>
+<li>workflow 失败或被你手动停掉后，不要重开新会话，直接输入 <code>/workflows</code> 打开 workflow 列表。</li>
+<li>选中那个失败/停止的 workflow，按 <code>p</code> 续跑。</li>
+<li>已完成的 agent 会被跳过，只重跑没跑完的部分；跑完后照常检查 diff 再提交。</li>
+</ol>
+<p><strong>预期效果</strong>：长 workflow 中途挂掉不用从头烧一遍 token，省下的时间和额度都很可观。<a href="https://skillselion.com/updates">更新日志汇总</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-11-daily.html">AI 码力日报 · 2026年12月11日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-11-daily.html">AI 码力日报 · 2026年12月11日</a></li>
+<li><a href="../posts/2026-12-10-daily.html">AI 码力日报 · 2026年12月10日</a></li>
+<li><a href="../posts/2026-12-09-daily.html">AI 码力日报 · 2026年12月9日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
