@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Copilot 免费版 vs 付费版：2026 年额度、AI Credits 与价格一次说清 - 互联网指南</title>
+<meta name="description" content="GitHub Copilot 免费版每月 2000 次补全、模型只能自动选；Pro 每月 10 美元，补全不限量加 1500 AI Credits。2026 年 6 月计费改成 AI Credits 后，免费版够不够用、Pro 值不值、Pro+ 和 Max 谁需要，这篇按官方口径算清楚。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/github-copilot-free-vs-pro.html">
+<meta property="og:title" content="GitHub Copilot 免费版 vs 付费版：2026 年额度、AI Credits 与价格一次说清 - 互联网指南"><meta property="og:description" content="GitHub Copilot 免费版每月 2000 次补全、模型只能自动选；Pro 每月 10 美元，补全不限量加 1500 AI Credits。2026 年 6 月计费改成 AI Credits 后，免费版够不够用、Pro 值不值、Pro+ 和 Max 谁需要，这篇按官方口径算清楚。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GitHub Copilot 免费版 vs 付费版：2026 年额度、AI Credits 与价格一次说清 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 选型对比</div>
+    <h1>GitHub Copilot 免费版 vs 付费版：2026 年额度、AI Credits 与价格一次说清</h1>
+    <div class="meta"><time>发布于 2026-12-12</time><span class="difficulty">新手</span><a class="tag" href="/guides/">GitHub Copilot</a><a class="tag" href="/guides/">免费额度</a><a class="tag" href="/guides/">价格</a><a class="tag" href="/guides/">AI 编程工具</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>Copilot 免费版够尝鲜和轻度使用——每月 2000 次代码补全加有限的对话额度；只要你每天写代码，10 美元/月的 Pro 是目前主流 AI 编程工具里最便宜的正经订阅，补全不限量，还带 1500 个 AI Credits。</strong> 但要注意 2026 年 6 月 1 日 GitHub 把计费从「高级请求次数」换成了 AI Credits，网上还在写「Pro 每月 300 次高级请求」的文章，数字已经全部过期了。</p>
+<p>跟你有啥关系：Copilot 是很多人装的第一个 AI 编程助手，免费版不用绑卡、装上就能用。问题是免费版的边界在哪、付了 10 美元到底多买了什么、Credits 又是怎么扣的，官方文档写得碎，中文文章又大多停留在旧计费时代。这篇按截至撰写时（2026 年 12 月 12 日）的官方计划页口径，把账算清楚。</p>
+<h2 id="copilot">Copilot 现在有哪几个档位，分别多少钱</h2>
+<p>个人用户看四档，团队看两档：</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>价格</th>
+<th>每月 AI Credits</th>
+<th>适合谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>$0</td>
+<td>有限额度（官方未公布数字）</td>
+<td>尝鲜、偶尔写代码</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>$10/月</td>
+<td>1500</td>
+<td>每天写代码的个人</td>
+</tr>
+<tr>
+<td>Pro+</td>
+<td>$39/月</td>
+<td>7000</td>
+<td>重度 Agent 用户、要用顶级模型</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>$100/月</td>
+<td>20000</td>
+<td>全天跑 Agent 的高强度用户</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>$19/人/月</td>
+<td>1900/人，团队共享池</td>
+<td>组织统一采购</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>$39/人/月</td>
+<td>3900/人，团队共享池</td>
+<td>企业级管控需求</td>
+</tr>
+</tbody>
+</table>
+<p>两个免费的特殊通道别漏了：<strong>学生</strong>认证后可以免费拿 Copilot（Copilot Student）；<strong>认证教师和热门开源项目维护者</strong>可能有资格免费拿 Pro。符合条件的话先去申请，别直接掏钱。</p>
+<p>还有一个前提：Copilot Free 只给个人开发者，如果你的账号已经通过公司组织拿到了 Copilot，就不能再叠一个免费版。</p>
+<h2 id="_1">免费版到底给什么，边界在哪</h2>
+<p>免费版的核心数字只有一个是写死的：<strong>每月 2000 次代码补全</strong>。就是你打字时冒出来的灰色建议，接受或划掉都算一次。每天写几小时代码的人，这个量大概够用两三周，月底容易见底；一周写两次的人基本用不完。</p>
+<p>对话和 Agent 方面，免费版给的是「有限额度」，官方计划页没有公布具体数字——这点要说清楚：以前流传的「每月 50 次对话」是旧计费时代的口径，现在官方只写有限，别拿旧数字做规划。功能上还有两条硬边界：</p>
+<ul>
+<li><strong>模型只能自动选。</strong> 免费版和学生版都只能用 auto 模式，GitHub 替你挑模型，你没法指定用哪个。</li>
+<li><strong>没有 IDE 里的 Chat skills。</strong> 这是官方明确标注的免费版缺失项。</li>
+</ul>
+<p>好消息是云端 Copilot 现在所有档位都能用，包括免费版，不再是付费专属。</p>
+<p>我的判断：免费版的定位就是让你验证「这玩意儿在我的语言和项目里补得准不准」。补全质量满意、但次数或对话额度开始卡你，就是升级信号；补全质量不满意，付费也不会变准，换工具比升级划算。</p>
+<h2 id="ai-credits-2026-6">AI Credits 是什么，2026 年 6 月改了什么</h2>
+<p>这是理解新价格表的关键。2026 年 6 月 1 日起，GitHub 废掉「高级请求次数」，改用 AI Credits 计量：<strong>1 个 Credit = 0.01 美元</strong>，对话、Agent、CLI、代码审查这些功能按实际消耗的 token（输入、输出、缓存都算）乘以所用模型的 API 价来扣。便宜模型扣得慢，顶级模型扣得快，不再是「一句话算一次」的粗糙算法。</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<p>付费档的 Credits 分两部分：<strong>基础额度</strong>和订阅价 1:1 对应，永远不变（Pro 付 10 美元给 1000 个基础 Credits）；<strong>flex 额外额度</strong>是 GitHub 额外送的，会随时间调整。截至撰写时，Pro 是 1000 基础 + 500 flex = 1500，Pro+ 是 3900 + 3100 = 7000，Max 是 10000 + 10000 = 20000。换算成美元价值，Pro 花 10 美元拿到 15 美元的用量，Pro+ 花 39 拿到 70，Max 花 100 拿到 200——但 flex 那部分官方明说可变，别把它当成永久承诺做长期预算。</p>
+<p>最重要的一条：<strong>代码补全和 Next Edit 建议在付费档不限量，而且不消耗 Credits。</strong> 哪怕你 Credits 用光了、预算设成 0，补全照常工作。被 Credits 卡住的只有对话、Agent、代码审查这类「动脑子」的功能。另外代码审查除了扣 Credits，还会消耗 GitHub Actions 分钟数，团队用户注意这笔账。</p>
+<p>额度用完怎么办：付费档可以按 0.01 美元/Credit 买额外用量，管理员（或你自己）可以设预算上限封顶。旧时代那种「额度用完自动降级到便宜模型继续用」的兜底已经取消了，现在就是 Credits 和预算说了算——所以给自己设个月度上限，是防账单惊吓的标准动作。</p>
+<h2 id="pro-pro-max">Pro 值不值得买，Pro+ 和 Max 谁需要</h2>
+<p>按使用强度对号入座：</p>
+<p><strong>只用补全、偶尔问一句：先用免费版。</strong> 2000 次补全用不完的人，付费买到的主要是「不限量」这个心理安慰，不划算。等你第一次在月底被补全上限卡住，再升级也不迟，升级即时生效。</p>
+<p><strong>每天写代码、补全是主力、对话和 Agent 适量：Pro，10 美元。</strong> 这是性价比最高的一档。补全不限量解决最高频的需求，1500 Credits 对付日常问答和中等规模的 Agent 任务基本够。横向比一下：主流 AI 编程订阅普遍在 20 美元档，Copilot Pro 用一半价格给不限量补全，是它最硬的卖点。可以对照本站的 <a href="/guides/cursor-grok-build-pricing-guide.html">Cursor 改名 Grok Build 价格解析</a> 看现在各家的价位带。</p>
+<p><strong>天天跑 Agent、要指定顶级模型：Pro+，39 美元。</strong> 7000 Credits 大约是 Pro 的 4.7 倍，模型选择也更全。如果你的工作流是「把任务丢给 Agent、回来审 diff」，Pro 的额度会先成为瓶颈。</p>
+<p><strong>Max，100 美元：</strong> 20000 Credits，给全天高强度跑 Agent 的人。个人用户到这一档之前，先确认你卡的是额度而不是工作流——很多人的真实瓶颈是审查 Agent 产出的速度，不是 Credits。真到这个强度，也可以和 <a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略</a> 里讲的订阅方案横向比一比再掏钱。</p>
+<h2 id="_2">免费版和付费版，学生与开源维护者怎么选</h2>
+<p>学生先认证拿免费的学生版，额度口径和免费版类似、模型同样只能自动选，但不用和 2000 次补全的免费版纠结资格问题——学生身份在有效期内就是免费。开源维护者和教师去看看 Pro 免费资格，拿到了等于直接跳过「要不要买 Pro」的纠结。两种资格都没有、又每天写代码的，Pro 就是答案，别在免费版上省这 10 美元然后天天数次数。</p>
+<h2 id="_3">一句话总结</h2>
+<p>Copilot 的账现在很好算：免费版 2000 次补全尝鲜，Pro 10 美元补全不限量加 1500 Credits 是甜点位，Pro+ 和 Max 是给 Agent 重度用户的额度包。记住两个新规则——补全不扣 Credits、flex 额度可变——就不会被旧文章的数字误导。想把 Copilot 放进更大的工具版图里选，<a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南</a> 有 12 款工具的横评和选型地图；预算更紧的，<a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程</a> 是按量付费的低成本路线。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南：12 款主流工具横评，选型一次讲清</a></li><li><a href="/guides/cursor-vs-windsurf.html">Cursor vs Windsurf 深度对比：2026 年到底选哪个 AI 编程工具？</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

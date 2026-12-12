@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity CLI 教程：Gemini CLI 停服后怎么迁移，免费额度到底有多少 - 互联网指南</title>
+<meta name="description" content="Gemini CLI 个人账号 2026 年 6 月 18 日停服，继任者是 Antigravity CLI（agy）。这篇讲安装命令、旧配置怎么迁移、命令对照表、免费额度为什么不再按次数算，以及哪些人还能继续用 Gemini CLI。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/antigravity-cli-guide.html">
+<meta property="og:title" content="Antigravity CLI 教程：Gemini CLI 停服后怎么迁移，免费额度到底有多少 - 互联网指南"><meta property="og:description" content="Gemini CLI 个人账号 2026 年 6 月 18 日停服，继任者是 Antigravity CLI（agy）。这篇讲安装命令、旧配置怎么迁移、命令对照表、免费额度为什么不再按次数算，以及哪些人还能继续用 Gemini CLI。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Antigravity CLI 教程：Gemini CLI 停服后怎么迁移，免费额度到底有多少 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 上手教程</div>
+    <h1>Antigravity CLI 教程：Gemini CLI 停服后怎么迁移，免费额度到底有多少</h1>
+    <div class="meta"><time>发布于 2026-12-12</time><span class="difficulty">新手</span><a class="tag" href="/guides/">Antigravity CLI</a><a class="tag" href="/guides/">Gemini CLI</a><a class="tag" href="/guides/">Google</a><a class="tag" href="/guides/">免费额度</a><a class="tag" href="/guides/">终端工具</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>如果你是个人 Google 账号，Gemini CLI 已经回不来了，直接装 Antigravity CLI（命令 <code>agy</code>）才是正路；免费档还在，但额度不再是「每天多少次」，而是按 Agent 实际干的活扣，周刷新。</strong> 我之前写过 <a href="/guides/gemini-cli-free-guide.html">Gemini CLI 免费额度变天</a> 那篇讲停服始末，这篇只讲迁移实操：怎么装、旧配置怎么搬、哪些命令换了名字、额度为什么几句话就见底。</p>
+<p>跟你有啥关系：网上现在一半 Gemini CLI 教程还是停服前写的，教你用个人账号登录领每天 1000 次——照着配只会登录报错。另一半只说「换 agy」，不讲扩展、MCP、技能文件要搬到哪。这篇把这段空白补上，十分钟能迁完。</p>
+<p>价格与额度口径截至撰写时（2026 年 12 月 12 日），Google 改政策很快，动手前以官方文档为准。</p>
+<h2 id="gemini-cli">Gemini CLI 到底谁还能用，谁必须迁移</h2>
+<p>2026 年 5 月 19 日 Google 公布过渡方案，6 月 18 日起 Gemini CLI 和 Gemini Code Assist 的 IDE 扩展停止服务于两类人：免费个人账号，以及 Google AI Pro / Ultra 订阅用户。这两类人统一转到 Antigravity CLI。</p>
+<p>还能留在 Gemini CLI 的是企业侧：Gemini Code Assist Standard / Enterprise 许可证用户访问不变，付费 Gemini API Key 也还能用。判断方法很简单：</p>
+<table>
+<thead>
+<tr>
+<th>你的账号</th>
+<th>现在该用什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个人免费 Google 账号</td>
+<td>Antigravity CLI（<code>agy</code>）</td>
+</tr>
+<tr>
+<td>Google AI Pro / Ultra</td>
+<td>Antigravity CLI（<code>agy</code>）</td>
+</tr>
+<tr>
+<td>Code Assist Standard / Enterprise</td>
+<td>Gemini CLI 不变，或用 Google Cloud 项目跑 <code>agy</code></td>
+</tr>
+<tr>
+<td>付费 Gemini API Key</td>
+<td>两个都能用</td>
+</tr>
+</tbody>
+</table>
+<p>还有个细节值得知道：Gemini CLI 官方仓库已经注明它没有为 Gemini 4 系列模型做优化。也就是说，就算你有 API Key 能留在旧工具里，想用新模型也得迁。</p>
+<h2 id="antigravity-cli">Antigravity CLI 怎么安装</h2>
+<p>macOS / Linux 一条命令：</p>
+<pre><code class="language-bash">curl -fsSL https://antigravity.google/cli/install.sh | bash
+</code></pre>
+<p>Windows 在 PowerShell 里跑：</p>
+<pre><code class="language-powershell">irm https://antigravity.google/cli/install.ps1 | iex
+</code></pre>
+<p>装完开一个新终端，跑 <code>agy --version</code>，能打印版本号就是装好了。如果报 <code>agy: command not found</code>，多半是安装目录 <code>~/.local/bin</code> 没进 PATH，把它加进 shell 配置文件再开新终端，别反复重装。</p>
+<p>第一次在项目目录里跑 <code>agy</code>，会打开浏览器让你用 Google 账号登录。登录完先别急着干活，做一次小任务验证：让它读一个文件、改一行、跑一条只读命令，三步都通再迁配置。</p>
+<p>提醒一句老生常谈：安装命令只从 antigravity.google 官方页面复制。热门工具都有仿冒安装脚本，<code>curl | bash</code> 这种姿势本身就要求你确认来源。</p>
+<h2 id="gemini-cli_1">旧的 Gemini CLI 配置怎么迁移</h2>
+<p>好消息是大部分东西不用动，坏消息是有三处必须手动搬：</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<p><strong>不用动的：</strong> 项目里的 <code>GEMINI.md</code>、<code>AGENTS.md</code> 和全局 <code>~/.gemini/GEMINI.md</code> 原样生效，<code>agy</code> 每轮都会重读规则文件，所以旧的 <code>/memory refresh</code> 也不需要了。全局技能放在 <code>~/.gemini/skills/</code> 也还能用。</p>
+<p><strong>要搬的三处：</strong></p>
+<ol>
+<li><strong>扩展变成插件。</strong> 首次启动 <code>agy</code> 时它会检测到旧配置，弹一个清单让你勾选要转换的扩展和设置，跟着走就行。跳过了也没关系，事后跑 <code>agy plugin import gemini</code> 补转。旧的自定义命令会转成技能。</li>
+<li><strong>项目技能换目录。</strong> 项目里的 <code>.gemini/skills/</code> 要挪到 <code>.agents/skills/</code>，不挪就加载不到。</li>
+<li><strong>MCP 配置换文件。</strong> 不再写在 <code>~/.gemini/settings.json</code> 里。全局 MCP 服务器放 <code>~/.gemini/config/mcp_config.json</code>，项目级的放 <code>.agents/mcp_config.json</code>。远程服务器用 <code>serverUrl</code> 字段，旧的 <code>httpUrl</code> 和 SSE 传输方式不支持，配了也不会生效——这是迁移后 MCP 静默失效最常见的原因。</li>
+</ol>
+<p>迁完跑一遍 <code>/mcp</code> 看服务器列表，再让它实际调一次你最常用的 MCP 工具，确认不是「列表里有、调用就挂」。</p>
+<h2 id="_1">命令对照：哪些习惯要改</h2>
+<p>大部分操作习惯能平移，换名字的就这几个：</p>
+<table>
+<thead>
+<tr>
+<th>Gemini CLI</th>
+<th>Antigravity CLI</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/stats</code></td>
+<td><code>/usage</code>（别名 <code>/quota</code>）和 <code>/context</code></td>
+<td>前者看剩余额度，后者看 token 构成</td>
+</tr>
+<tr>
+<td><code>/compress</code></td>
+<td><code>/compact [说明]</code></td>
+<td>带说明会先按你的要求总结再继续</td>
+</tr>
+<tr>
+<td><code>/chat</code>、<code>/resume</code></td>
+<td><code>/resume</code></td>
+<td><code>agy -c</code> 直接续上次会话</td>
+</tr>
+<tr>
+<td><code>/extensions</code></td>
+<td><code>/plugin</code></td>
+<td>扩展改名插件</td>
+</tr>
+<tr>
+<td><code>/directory add</code></td>
+<td><code>/add-dir</code></td>
+<td>把目录加进工作区</td>
+</tr>
+<tr>
+<td><code>/clear</code>、<code>/rewind</code>、<code>/mcp</code></td>
+<td>同名</td>
+<td>不用改习惯</td>
+</tr>
+</tbody>
+</table>
+<p>两个行为变化容易踩坑。第一，<code>@文件</code> 不再把文件内容塞进提示词，只给 Agent 一个路径，它需要时自己读。你以前靠 <code>@</code> 强制喂上下文的习惯要改成直接说「先读这个文件」。第二，MCP 工具改成懒加载：平时只列工具名，用到才读完整参数定义，省 token；个别工具想常驻可以在配置里设 <code>"eager": true</code>，但每个都会吃掉每轮的上下文，别全开。</p>
+<h2 id="_2">免费额度到底有多少，为什么几句话就见底</h2>
+<p>这是迁移后吐槽最多的一点，根源是计费单位换了。</p>
+<p>Gemini CLI 按<strong>请求次数</strong>算：老免费档每天 1000 次，企业版 Standard 每天 1500 次、Enterprise 2000 次，数字写得明明白白。Antigravity 按<strong>Agent 干的活</strong>算，官方原话是额度与 Agent 的工作量挂钩，内部按接近 API 价格的方式折算，而且不公布具体数字。</p>
+<p>刷新节奏也变了：免费档（以及 Plus）是周窗口，Pro / Ultra 是 5 小时窗口叠加周上限。模型还分池子：Gemini 模型共用一个池，Claude 模型单独一个池。Pro / Ultra 额度用完可以用 AI credits 续，免费档只能等刷新。</p>
+<p>所以「几句话就见底」通常不是 bug，而是这几件事叠在一起：用了大模型（包含该模型的档位默认是 Gemini 4 Neon）、思考强度拉得高、任务本身让 Agent 读了大量文件。官方给的换算例子很直白：如果 Flash 比 Pro 便宜 8 倍，同样额度在 Flash 上能跑 8 倍 token。日常改 bug、写样板代码这类活，用快速模型（免费档现在给的是 Gemini 4 Hydrogen，此前排班在 2026 年 11 月 30 日下线的 Gemini 3.8 Flash 就是被它接替的）能撑得久得多；把大模型留给真正难的任务。</p>
+<p>我的用法建议：</p>
+<ul>
+<li>免费档当尝鲜和轻量任务用，别当主力。周刷新意味着周一挥霍完，周二到周日都得干等。</li>
+<li>干活前先跑 <code>/usage</code> 看一眼余额，大任务拆小步，一次别让它扫整个仓库。</li>
+<li>思考强度用 <code>/effort</code> 控制，简单任务调低，这一项对额度消耗的影响比很多人以为的大。</li>
+<li>规则文件别写成百科全书。常驻规则每轮都发，写得越长，每句话越贵。</li>
+</ul>
+<h2 id="agy">能不能把 agy 接到别的工具里继续白嫖</h2>
+<p>不能，而且别试。Antigravity 官方 FAQ 写得很明确：用第三方软件调用你的个人 Antigravity 登录态违反服务条款，可能导致账号被停用。把 <code>agy</code> 包进其他 Agent 框架里跑，消费级计划同样不支持。想在第三方工具里用 Gemini 模型，正规路子是 Gemini API Key 或企业版许可证——这条红线和我写 <a href="/guides/claude-anti-ban-guide.html">Claude 防封号指南</a> 时讲的是同一个道理：订阅登录态不是 API，拿它当 API 用，封号只是时间问题。</p>
+<h2 id="_3">一句话总结</h2>
+<p>个人账号迁 <code>agy</code> 没得选，迁移本身十分钟能做完，真正要适应的是额度模型：从「每天 1000 次随便用」变成「按活计价、周刷新、数字不公布」。把快速模型当默认、大模型当杀手锏、任务拆小，免费档够轻度使用；每天靠它干活的人，要么上 Google AI Pro，要么看看 <a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南</a> 里其他工具的价格再决定。想对比国产终端工具的，<a href="/guides/qwen-kimi-cli-guide.html">Qwen Code 与 Kimi Code 上手教程</a> 也值得一看，国内直连是它们最大的优势。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/claude-opus-4-5-guide.html">Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码</a></li><li><a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解</a></li><li><a href="/guides/claude-unban-guide.html">Claude 账号被封了怎么办：申诉解封与防再封全流程</a></li><li><a href="/guides/qwen-kimi-cli-guide.html">国产终端 AI 编程助手实测：Qwen Code 与 Kimi Code 上手教程</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
