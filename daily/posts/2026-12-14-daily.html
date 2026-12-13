@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月14日 - AI 码力日报</title>
+<meta name="description" content="Copilot 今天退役六个模型，钉住旧模型的先换；Anthropic 把密码分析也划进 Claude 禁区；OpenAI 的 abc 猜想证明过了 Lean 检查，但形式化陈述对不对还没定论。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-14-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-14.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月14日","description":"Copilot 今天退役六个模型，钉住旧模型的先换；Anthropic 把密码分析也划进 Claude 禁区；OpenAI 的 abc 猜想证明过了 Lean 检查，但形式化陈述对不对还没定论。","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-14-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-14.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月14日</h1>
+    <div class="meta"><time>2026-12-14</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-14.svg" alt="AI 码力日报 · 2026年12月14日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>今天（12 月 14 日）GitHub Copilot 一口气退役六个模型：Claude Fable 5、Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3，脚本里钉了模型名的先改。</li>
+<li>Anthropic 扩大 Claude 安全护栏：帮人开发破解主流密码的新方法，从现在起明确禁止，连通过网络安全验证的客户也不例外。</li>
+<li>OpenAI 甩出 12 篇数学手稿，号称证了 abc 猜想和广义黎曼假设；MIT 独立跑 Lean 检查全过，但「形式化陈述是否等于论文宣称」还没人敢打包票。</li>
+<li>Google 把 Gemini Notebook 的对话换到 Gemini 4，自报幻觉少了 93%，还给所有人加了个关掉联网搜索的开关。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="microsoftgithubcopilot">Microsoft/GitHub：Copilot 今天退役六个模型，钉模型的赶紧换</h3>
+<p>跟你今天的工作直接相关：12 月 14 日 GitHub 从 Copilot 里下线六个模型——Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6 和 Kimi K3。手动在界面里选模型的人影响不大，真正会中招的是把模型名写死在脚本、CI 和团队配置里的人：请求不会提前跟你打招呼，跑的时候才报错。我建议今天开工前先全局搜一遍这六个名字，换成现行版本顺手跑一遍冒烟测试，别等流水线半夜挂了再查。顺带两个日期记一下：12 月 23 日 Codex 老的 GPT-5.6 线程会被自动切到新模型，12 月 30 日起 Copilot 代码评审默认按组织计费。<a href="https://beevr.ai/blog/ai-coding-agent-news-december-2026">原文链接</a></p>
+<h3 id="anthropicclaude">Anthropic：Claude 禁区再扩一格，密码分析研究也不许碰了</h3>
+<p>做安全研究、尤其是密码学方向的，先看清新边界。Anthropic 12 月 13 日宣布扩大 Claude 的网络安全护栏并更新使用政策：禁止用 Claude 开发新颖或改良的方法来破解广泛使用的密码学，包括标准加密算法、后量子替代方案和安全通信协议，即日生效，Cyber Verification Program 的客户同样适用。护栏已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上线，Anthropic 估计受影响的 Opus 会话不到 0.006%。翻译成人话：防御性地理解原理、写合规实现没事，想让它帮你找破解思路，门关上了。研究方向擦边的人，提前把工作流里依赖 Claude 的那段想好替代方案。<a href="https://aiunderstanding.org/news/anthropic-expands-claude-safeguards-to-block-cryptanalysis">原文链接</a></p>
+<h3 id="openai12-abc-lean">OpenAI：12 篇数学手稿砸下来，abc 猜想的 Lean 检查过了</h3>
+<p>这条跟写代码关系不大，但跟「AI 到底能干到哪一步」关系很大。OpenAI 12 月 11 日在公开的 openai/math 仓库放了 12 篇手稿，署名一个未公开的内部模型，宣称证明了 abc 猜想（还给了显式上界）、Schanuel 猜想、奇数 zeta 值的代数无关性，以及 Dedekind zeta 函数的广义黎曼假设。MIT 的 Andrew Sutherland 独立验证了全部 2,008 个 Lean 4 模块，在五套证明内核上、在原版 Mathlib 上全部通过。关键的保留意见也写在明处：检查通过只证明形式化陈述能编译、逻辑自洽，「这些陈述是否真的等于论文宣称的命题」是另一个问题，还没定论。HN 上 abc 那帖 521 分、广义黎曼 277 分（截至撰写时）。我的看法：先别急着改教科书，但「模型产出可机器验证的长证明」这件事本身，已经从演示变成了可复查的工程产物。<a href="https://www.bitdoze.com/news/2026-12-13/">原文链接</a></p>
+<h3 id="googlegemini-notebook-gemini-4-93">Google：Gemini Notebook 换上 Gemini 4，幻觉自报少了 93%</h3>
+<p>用 Notebook（就是以前的 NotebookLM）做文献和资料问答的，这次升级值得打开看看。Google 12 月 12 日确认，Notebook 对话已切到 Gemini 4 系列，向 Google AI 订阅用户滚动推送；Google 自家 NotebookBench 评测里，新答案近九成被判优于 Gemini 3，总幻觉降 93%、引用频率升 21%——注意这是自家考场自家判卷，独立验证还没出来。更实在的是另一个开关：所有人（包括免费用户）现在可以关掉对话里的联网搜索，让回答只基于你上传的来源，写东西怕它自己上网加戏的，这个开关就是为你准备的。最多 600 个来源的复杂问题，它还会拆成多个子查询再合并，Google 说「无用」标记的回答少了三分之一。<a href="https://aiexplorershub.com/news/2026-12-13-google-moves-gemini-notebook-chat-to-gemini-4-and-reports-93-percent-fewer-hallu/">原文链接</a></p>
+<h3 id="xaicursor-grok-build">xAI：Cursor 正式改名 Grok Build，老用户先确认套餐</h3>
+<p>还在用 Cursor 的，打开软件看到新名字别慌。xAI 12 月 12 日正式宣布 Cursor 更名为 Grok Build，桌面端和终端应用一起换牌，Musk 本人转发了公告。名字是小事，真正要确认的是你的套餐和额度池有没有跟着变：这段时间 Grok Build 的计划梯队刚调整过，新老用户的权益并不完全一样，续费前去账单页看一眼自己到底在哪个档、云端 agent 和第三方模型还包不包。工具改名通常是整合的前奏，后面模型菜单和计费口径大概率还会动，工作流深度绑定它的人，心里先有个预案。<a href="https://aicup.vip/news">原文链接</a></p>
+<h3 id="meta-nvidiatorchtitan-816b">Meta / NVIDIA：TorchTitan 把 816B 模型预训练吞吐拉到四倍</h3>
+<p>训练大模型的人看这条。Meta 和 NVIDIA 在 PyTorch 博客公布了 TorchTitan 的优化结果：在 Vera Rubin NVL72 上，816B 参数 MoE 模型的预训练吞吐提升到原来的四倍。吞吐四倍意味着同样的集群、同样的电费，能多跑四倍的 token，或者同样的训练任务时间砍到四分之一——对前沿实验室这是直接的成本曲线下移。对普通开发者短期没直接影响，但它解释了为什么今年模型迭代这么快：不只是算法在进步，训练系统的工程优化同样在以倍数计地降价。做分布式训练的，TorchTitan 的这波改动值得翻源码学一遍。<a href="https://aicup.vip/news">原文链接</a></p>
+<h3 id="ernie-55-bug">百度：ERNIE 5.5 训练配置被自家工程师的 bug 报告漏了出来</h3>
+<p>这条先说清性质：是泄露信息，未经百度证实。一个百度工程师在公开的 bug 报告里意外暴露了 ERNIE 5.5 的训练配置，显示约在 6,144 张 NVIDIA B300 加速器上训练（768 个节点）。如果属实，两个信号：一是文心下一代的规模投入不小，二是 B300 这个量级的集群出现在国产实验室手里，本身就是算力版图的消息。看看就好，别拿它做任何决策依据——配置可能是旧的、测试的，甚至是写错的。倒是给所有人提了个醒：bug 报告、issue、日志里贴配置之前，先想想里面有什么不该公开的。<a href="https://aicup.vip/news">原文链接</a></p>
+<h3 id="minimaxm31-flash">MiniMax：M3.1 Flash 价格直接腰斩，输入输出都砍一半多</h3>
+<p>调 API 的人算笔账：12 月 13 日 MiniMax M3.1 Flash 降价，输入从 0.15 美元/百万 tokens 降到 0.07 美元，输出从 0.60 美元降到 0.30 美元（截至撰写时）。国产 Flash 档的价格战已经打到这个份上，批量分类、摘要、数据清洗这类对智力要求不高、量又大的任务，现在的成本基本可以忽略不计。我的建议是把你流水线里「用大模型干小活」的环节盘一遍，能降档的降档，省下来的钱比换任何一家订阅都实在；降档前记得拿自己的真实样本测一遍准确率，别只看价格表。<a href="https://www.pulseindex.ai/ai">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="opencode-v250-v251-mcp-copilot">OpenCode v2.5.0 / v2.5.1：远程 MCP 连接池，Copilot 档位也接上了</h3>
+<p>12 月 9 日 OpenCode 连发 v2.5.0 和 v2.5.1（12 月 4 日 v2.4.5、8 日 v2.4.6，这周节奏很密）。值得升级的点：远程 MCP 服务器支持连接池，频繁调用 MCP 工具的会话不用每次重连，延迟和稳定性都受益；还加了 Copilot Auto 档位和服务端 Home 搜索。已经在用 OpenCode 又挂了一堆 MCP 的，升上去基本无痛；新用户注意它是 MIT 许可证的开源项目，模型费用自付，先想清楚接哪家 API 再装。<a href="https://tech-insider.org/opencode-vs-codex-cli-vs-goose-terminal-coding-agents-pricing/">更新汇总</a></p>
+<h3 id="codex-cli-0177xgpt-63-astra">Codex CLI 0.177.x：GPT-6.3 Astra 成默认，云端插件搜索上线</h3>
+<p>OpenAI 这周把 Codex CLI 推到 v0.177.0–v0.177.3：GPT-6.3 Astra 成为捆绑目录、Bedrock 和 Vertex AI 上的默认模型，云端 <code>/plugins</code> 搜索、多对话切换和网关 OTel 也一起上了。跟你有关的就一句：升级后默认模型变了，长任务的行为和额度消耗都会跟之前不一样，跑批处理和 CI 的先手动升一台验证，再全队推。SDK 侧 Node v7.72–7.74、Python v3.67–3.68 同步加了 Astra 和音视频输入，写集成的可以一起升。<a href="https://agentscamp.com/news/weekly-recap-2026-w50">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-986-gpt-63-astra">HN 986 条评论：GPT-6.3 Astra 发布帖，吵的还是「值不值」</h3>
+<p>昨天 HN 评论量最大的帖子是 GPT-6.3 Astra 发布（986 条评论，截至撰写时），紧跟着还有一条专门算账的：Astra 智力分只比 Claude Fable 5.2 低 1 分，每任务成本却只有约四分之一（236 条评论）。讨论的焦点已经从「谁更聪明」变成「每块钱买到多少活」——持久模式能连跑一天，额度给三倍，但也有人贴出它被拦截后继续干的比例上升。我的观察：旗舰模型发布帖的评论区，现在一半在聊跑分，一半在聊账单和失控边界，这正是 agent 真正进生产后的样子。<a href="https://www.haruinsights.com/briefing/2026-12-13/hacker-news">原帖汇总</a></p>
+<h3 id="hn-521-abc">HN 521 分：abc 猜想证明帖，数学家和程序员一起验货</h3>
+<p>OpenAI 的 abc 猜想手稿在 HN 拿到 521 分、495 条评论（截至撰写时），广义黎曼假设那帖也有 277 分。评论区最有价值的不是欢呼也不是质疑，而是验货方法论：Lean 检查通过到底证明了什么、形式化陈述和原命题之间的缝隙怎么查、自定义定义里能藏多少猫腻。做形式化验证和证明工程的人，这帖的评论区比手稿本身更值得读——它相当于一次公开的「AI 宣称大成果时，社区该怎么审」的演练。<a href="https://www.bitdoze.com/news/2026-12-13/">原帖汇总</a></p>
+<h3 id="hn-473-apple-store">HN 473 分：Apple Store 订阅试用套路，开发者自己先中招</h3>
+<p>一个讲 Apple Store 订阅试用注册套路的帖子冲到 473 分、281 条评论（截至撰写时）。讨论里不少开发者承认自己也被「免费试用」的话术和默认续费绕进去过，更别说普通用户。跟做订阅制产品的人直接相关：试用转化率的优化和用户知情之间的界线，平台审核和监管都在收紧，靠模糊话术拉转化的做法，短期数据好看，退款和差评迟早找回来。老实写清试用期、价格和取消路径，长期反而是更便宜的获客。<a href="https://www.bitdoze.com/news/2026-12-13/">原帖汇总</a></p>
+<h3 id="hn-ai">HN 热议：阿尔茨海默论文里图片重复使用，AI 查图时代来了</h3>
+<p>一位研究者在阿尔茨海默相关论文里发现重复使用的图片，帖子拿到 275 分（截至撰写时）。评论区聊的不只是这一批论文，而是方法：图像查重工具越来越便宜，过去靠人工翻几百篇论文找重复图的事，现在脚本就能批量干。学术造假的成本结构在变——造假还是那么容易，但被发现的概率和速度完全不同了。写论文、做综述的人顺手自查一下自己的图库，引用图、示意图的来源标清楚，别在这种地方翻车。<a href="https://www.haruinsights.com/briefing/2026-12-13/hacker-news">原帖汇总</a></p>
+<h3 id="hn-666-ask-hn">HN 666 条评论：Ask HN「你对什么乐观？」</h3>
+<p>周末的保留节目：Ask HN 问大家对什么乐观，666 条评论（截至撰写时）。在满屏模型发布和裁员新闻里，这帖的回答意外地具体：有人说本地模型已经够用、有人说开源工具链的成熟度、有人说自己的小生意。没什么干货，但它是给信息茧房开的一扇窗——程序员社区的真实情绪，比任何行业报告都更早反映风向。周一开工前花五分钟翻翻，比刷热搜强。<a href="https://www.haruinsights.com/briefing/2026-12-13/hacker-news">原帖汇总</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="altertableai-agent-product-hunt">Altertable.ai：给 agent 时代补一块数据层，Product Hunt 当日第一</h3>
+<p>是什么：12 月 13 日 Product Hunt 日榜第一的 Altertable.ai，基于 DuckDB 的 AI 原生数据平台，号称是「agent 时代缺失的那块数据层」，同时服务人、应用和 agent 三类使用者。解决什么问题：agent 要查数、改数，现在多半是直连业务库或绕一圈 API，权限和上下文都别扭；它想把这层做成共享的、带语义的中间层。价格：截至撰写时未见公开定价细则，以官网为准。适合谁：在给产品接 agent、又不想把生产库直接暴露给模型的人，先看它的权限模型再决定。<a href="https://productlist.info/daily/2026-12-13">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="exa-31-134msagent">Exa 3.1：检索延迟压到 134ms，agent 搜索又快了一截</h3>
+<p>是什么：Exa 3.1 在 12 月 13 日的 Product Hunt 榜单上排第八，主打把检索延迟压到 134 毫秒。解决什么问题：agent 每一步都要搜，检索慢一秒、十步就慢十秒，延迟直接决定 agent 产品的手感。免费额度：Exa 每月给 10 美元免费 credits、新账号再加 10 美元 onboarding 奖励，不用绑卡（截至撰写时）。适合谁：自己在搭带搜索的 agent、RAG 或研究工具的人，免费额度够把延迟和召回质量实测一轮再付费。<a href="https://productlist.info/daily/2026-12-13">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="fish-audio-10000-credits">Fish Audio：注册送 10,000 credits，不绑卡</h3>
+<p>一句话：Fish Audio 新账号送 10,000 credits，12 月 6 日验证在架（截至撰写时），做语音合成和克隆的先领了再说。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Fish Audio 账号，credits 到账后拿去生成你真需要的音频，一次性额度别囤。<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：新账号赠送，活动随时可能调整</li>
+<li><strong>适合谁</strong>：做视频配音、播客、有声内容，想先白嫖一轮再决定付不付费的人</li>
+</ul>
+<h3 id="meshy-100-credits3d">Meshy：免费档每月 100 credits，3D 生成先试水</h3>
+<p>一句话：Meshy 免费账号每月 100 credits，不绑卡，12 月 10 日验证在架（截至撰写时）；每日登录还有累计最高 260 个永久 credits 的活动。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Meshy 用免费档生成 3D 模型，顺手把每日登录的永久 credits 领了。<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：免费计划常驻，按月刷新</li>
+<li><strong>适合谁</strong>：做游戏、3D 打印、产品展示，想试 AI 生成 3D 资产质量的人</li>
+</ul>
+<h3 id="agentrouter-50-api-credits-125">AgentRouter：邀请注册送 50 美元 API credits，实际约值 12.5 美元</h3>
+<p>一句话：AgentRouter 通过邀请链接注册送 50 美元 API credits，不绑卡、不用学生身份，一个 key 调 Claude、GPT 等多家模型；但要注意它的 credits 消耗速率约为标准价的 4 倍，实际购买力约 12.5 美元，12 月 5 日验证在架（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：找邀请链接注册，拿到 key 后先小额实测每家模型的实际扣费，再决定要不要把主力流量切过去。<a href="https://aicredits.tech/blog/free-ai-tools-no-credit-card">参考汇总</a></li>
+<li><strong>有效期</strong>：新账号赠送，过期时间未公布，领了尽快用</li>
+<li><strong>适合谁</strong>：想用一个 key 对比多家模型、跑原型的人；重要业务别只押一家聚合商</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="keygraphhqshannon">KeygraphHQ/shannon</h3>
+<p>一句话介绍：面向 Web 应用和 API 的 AI 渗透测试工具，让 agent 自己找漏洞。解决什么问题：渗透测试贵且排期长，它想把第一轮扫描自动化。⭐ 约 53,326（截至撰写时）。适合：有自有站点、想在上线前先让 agent 扫一遍的人——只许扫你自己的资产，扫别人的就是违法。<a href="https://github.com/KeygraphHQ/shannon">项目地址</a></p>
+<h3 id="alexsjonesllmfit">AlexsJones/llmfit</h3>
+<p>一句话介绍：一条命令告诉你你的硬件能跑哪些本地模型，覆盖几百个模型和提供方。解决什么问题：本地跑模型前最烦的「我这显卡到底能跑多大的」选型问题。⭐ 约 40,133（截至撰写时）。适合：刚想入坑本地模型、或者给旧机器找活干的人，先跑它再下载几十 GB 的权重。<a href="https://github.com/AlexsJones/llmfit">项目地址</a></p>
+<h3 id="bilibiligpt-sovits">bilibili/GPT-SoVITS</h3>
+<p>一句话介绍：B 站开源的少样本语音克隆，1 分钟语音数据就能训练一个像样的 TTS 模型。解决什么问题：语音克隆的门槛从「录几小时」降到「录一分钟」。⭐ 约 64.6k（截至撰写时），12 月榜单涨势靠前。适合：做配音、有声书、虚拟主播的人；克隆别人的声音先拿到授权，这条没商量。<a href="https://github.com/bilibili/GPT-SoVITS">项目地址</a></p>
+<h3 id="wrong-nebulasculta">wrong-nebula/sculta</h3>
+<p>一句话介绍：1.2 MB 的纯 Rust 3D 建模引擎，专为 AI agent 设计，带 B-rep 建模、CLI 和 MCP server，是无头 Blender 的独立替代。解决什么问题：agent 想生成和修改 CAD 级模型，过去只能去驱动庞大的 GUI 软件。⭐ 12 月 trending 前列（截至撰写时）。适合：做 agent 生成 3D、参数化建模的人，体积和定位都很有想象力。<a href="https://github.com/wrong-nebula/sculta">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="ego-aigemma-4-31b-persona-voice-gguf-gemma-4">ego-ai/Gemma-4-31B-Persona-Voice-GGUF：带人格的语音版 Gemma 4</h3>
+<p>是什么：12 月 10 日上架的 Gemma 4 31B GGUF 量化版，主打 persona voice 方向，Apache 2.0 许可证。能干嘛：本地跑，GGUF 格式直接进 llama.cpp 生态，31B 量级需要像样的显卡或大内存。下载量约 25,707、点赞约 114（截至撰写时），是 trending 里最新的那批之一。适合：想在本地试大一点的开源模型、又在意许可证干净的人；社区量化版先看模型卡的说明再下。<a href="https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF">模型地址</a></p>
+<h3 id="abhisheke203cadence-9b9b">abhisheke203/cadence-9b：9B 小模型，点赞数比下载量还抢眼</h3>
+<p>是什么：12 月 6 日上架的 9B 文本模型，CC BY-NC 4.0 许可证——注意是非商用。能干嘛：本地跑，9B 是消费级显卡的甜点区，适合做本地助手和批处理。下载量约 2,402、点赞约 305（截至撰写时），点赞下载比在同批新模型里很突出。适合：个人项目和研究用途；要商用的绕开，或者先去谈授权。<a href="https://huggingface.co/abhisheke203/cadence-9b">模型地址</a></p>
+<h2 id="llmfit">🛠️ 值得一试的工具：llmfit</h2>
+<p>是什么：AlexsJones 的开源小工具，一条命令扫描你的硬件，对照几百个模型和提供方，告诉你哪些本地模型跑得动、跑多快。解决什么痛点：本地模型最大的劝退点不是装不上，是下完几十 GB 才发现显存不够、或者量化选错卡成幻灯片——它把这一步提前到下载之前。免费额度：完全免费开源。⭐ 约 40,133（截至撰写时）。</p>
+<p><strong>verdict：值得试</strong> —— 本地跑模型的人都该在下载权重前先跑它一遍，省的是一次几十 GB 的无效下载和一晚上的折腾。<a href="https://github.com/AlexsJones/llmfit">项目地址</a></p>
+<h2 id="3-copilot">🎓 3 分钟小教程：Copilot 六个模型今天退役，三步排查你的配置</h2>
+<p><strong>前置条件</strong>：你在用 GitHub Copilot，或者团队脚本、CI 里写死了 Copilot 的模型名。</p>
+<ol>
+<li>全局搜索退役名单：在仓库和 CI 配置里搜 <code>Fable 5</code>、<code>Haiku 4.5</code>、<code>Gemini 3.8 Flash</code>、<code>Gemini 4 Argon</code>、<code>Grok 4.6</code>、<code>Kimi K3</code> 这六个名字（注意不同工具里的写法略有差异，模糊搜关键词更稳）。</li>
+<li>逐个替换并验证：换成现行同档模型后，本地先跑一次真实任务看输出质量和额度消耗，别只看请求通不通——换模型等于换行为，提示词可能要微调。</li>
+<li>顺手记两个后续日期：12 月 23 日 Codex 老 GPT-5.6 线程自动切换、12 月 30 日 Copilot 代码评审默认按组织计费，提前跟团队对齐，免得年底账单和行为一起变脸。</li>
+</ol>
+<p><strong>预期效果</strong>：今天花三分钟排查，省掉流水线在无人值守时因为模型下线直接报错的半夜惊醒。<a href="https://beevr.ai/blog/ai-coding-agent-news-december-2026">原文链接</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-13-daily.html">AI 码力日报 · 2026年12月13日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-13-daily.html">AI 码力日报 · 2026年12月13日</a></li>
+<li><a href="../posts/2026-12-12-daily.html">AI 码力日报 · 2026年12月12日</a></li>
+<li><a href="../posts/2026-12-11-daily.html">AI 码力日报 · 2026年12月11日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
