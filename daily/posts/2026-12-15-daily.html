@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月15日 - AI 码力日报</title>
+<meta name="description" content="DeepSeek 不声不响把 Flash 换成 1214 版，价格不变、HN 冲到近 1500 分；OpenAI 的 Skydive 开始接管 Mac 桌面；Google 的 Gemini agent 免费开放四国；Anthropic 给 Enterprise 加了自动选模型的 Auto。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-15-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-15.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月15日","description":"DeepSeek 不声不响把 Flash 换成 1214 版，价格不变、HN 冲到近 1500 分；OpenAI 的 Skydive 开始接管 Mac 桌面；Google 的 Gemini agent 免费开放四国；Anthropic 给 Enterprise 加了自动选模型的 Auto。","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-15-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-15.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月15日</h1>
+    <div class="meta"><time>2026-12-15</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-15.svg" alt="AI 码力日报 · 2026年12月15日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>DeepSeek 昨天悄悄把 V4.1 Flash 换成 1214 版：调用名和价格都不变，Terminal-Bench 从 39.2 跳到 61.1，HN 帖子冲到近 1500 分，你的 API 今天已经在用新模型了。</li>
+<li>OpenAI 发布 Skydive：ChatGPT 桌面版直接看屏幕、点鼠标、敲键盘操作你的 Mac，Pro 用户（欧洲经济区、英国、瑞士除外）和 Business Premium 先上。</li>
+<li>Google 的 Gemini agent 免费开放美国、加拿大、澳大利亚、韩国：一个连续对话里能打电话、比价、Google Pay 下单；Gemini Live 的 agent 能力同步推到 70 多种语言。</li>
+<li>Anthropic 给 Claude Enterprise 加了 Auto 路由器：每开一个新对话自动挑 Haiku / Sonnet / Opus 5.5 和推理档位，路由器本身免费。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="deepseekflash-1214-hn">DeepSeek：Flash 悄悄换成 1214 版，价格不变，HN 炸了</h3>
+<p>跟你账单直接相关：12 月 14 日 DeepSeek 在 API 更新日志里把 V4.1 Flash 换成 DeepSeek-V4.1-Flash-1214，网页、App、API 全量切换，调用名还是 <code>deepseek-flash</code>，价格分文不涨。官方跑分（截至撰写时）：Terminal-Bench 4.1 从上一版 1017 的 39.2 跳到 61.1，OSWorld V2.1 桌面操作 83.3，Terminal-Bench Science 46.5，SWE-sweep 13.1，清华求真书院的私有数学集 THU-ResearchMath 65.7。两个细节值得注意：一是官方明说这版是 NVIDIA 和华为昇腾 950DT 联合训练的，训练管线不再押单一芯片供应链；二是这次只给了 API，权重还没放，Reddit 上问得最凶的就是这个。HN 上帖子 1,496 分、669 条评论（截至撰写时）。我的看法：你什么都不用改就白嫖了一次升级，但长程任务的稳定性别只看官方表，拿自己的 agent 任务实测一轮再决定要不要把主力流量压上去。<a href="https://aifrontierpost.com/articles/deepseek-v4-1-flash-1214-update-live-api/">原文链接</a></p>
+<h3 id="openaiskydive-chatgpt-mac">OpenAI：Skydive 上线，ChatGPT 开始直接操作你的 Mac</h3>
+<p>用 Mac 的 Pro 用户今天就能试：Skydive 是 ChatGPT 桌面版里的新界面，你打字或说话下指令，它看着屏幕自己点、自己敲，你随时能抢过鼠标接管。12 月 14 日开始向欧洲经济区、英国、瑞士之外的 Pro 用户和全球 Business Premium 用户推送，Windows 版在路上。额度要算清：它吃的是你现有的 ChatGPT/Codex 额度池，全用在 Skydive 上的话 Pro 100 每周约 5 小时、Pro 200 约 10 小时、Pro 500 约 25 小时（Default 速度）。OpenAI 自报响应速度是旧 computer use 的 17 倍（Fastest 档 26 倍），OSWorld 2.1 任务约 2 分钟跑完、旧方案约 11 分钟，准确率相近——自家考场自家判卷，先打个折。隐私口径写得挺细：屏幕图像、视频、音频不存储，但被安全检查标记时，提示词记录、屏幕文字摘要和操作记录可能留存；发送消息、永久删文件这类动作它会先停下来等你。我的建议：先拿整理文件、跨应用搬数据这种可回滚的活试，别一上来就让它碰生产环境。<a href="https://fervorai.dev/briefings/2026-12-14-1509/">原文链接</a></p>
+<h3 id="googlegemini-agent">Google：Gemini agent 免费开放，七个月里第三次重做</h3>
+<p>Google 12 月 14 日把消费级 agent 又推倒重来了一次：新版 Gemini agent 在 Gemini App 里加了 Agent 标签页，快问快答、长期计划、后台跑腿全塞进一个连续对话，它能读你的 Gmail、日历、Drive，主动提醒冲突，还能打电话给商家问库存订座、用 Google Pay 下单（支付仅限美国）。先免费开放美国、加拿大、澳大利亚、韩国，Android、iOS、网页、macOS、Windows 全平台，明年初扩到更多国家；国内用户暂时只能看。顺带 Gemini Live 也升级了 agent 能力：70 多种语言、能并行处理多个请求、你挂断后任务继续在后台跑，底层是 12 月 2 日发的 Gemini 4 Live。七个月换三套设计（Spark → Tasks → 现在的 Agent），说明这条赛道谁都没摸到标准答案；但 Google 的生态牌是真金白银——你的邮件日历文件本来就在它手里。<a href="https://www.reuters.com/business/google-launches-gemini-ai-assistant-handle-emails-errands-2026-12-14/">原文链接</a></p>
+<h3 id="anthropicauto-enterprise">Anthropic：Auto 路由器进 Enterprise，选模型这事也自动化了</h3>
+<p>团队里总有人全程开 Opus 烧钱、有人拿 Haiku 硬扛复杂任务的，这个功能就是冲着你们来的。Anthropic 12 月 14 日给 Claude Enterprise 上了 Auto（beta）：管理员打开后，每个新对话它读第一条消息，自动在 Haiku 5.5、Sonnet 5.5、Opus 5.5 里挑一个并定推理档位。路由器免费，按实际选中的模型计费，Anthropic 说测试里整体成本基本中性——原本默认小模型的团队会略贵一点。两个坑先说清：一是打开 Auto 会覆盖管理员之前给三个模型设的权限和档位限制；二是零数据留存、HIPAA、客户自管密钥的组织还用不了。个人用户暂时没份，但方向很明确：以后「选哪个模型」会跟「选哪个搜索引擎」一样，从用户手里消失。<a href="https://aitechnews.digital/story/anthropic-s-new-auto-router-picks-the-claude-model-for-each-work-chat-8208bc078d01/">原文链接</a></p>
+<h3 id="nvidiananolize-agent-45">NVIDIA：Nanolize 让 agent 把整个仓库重写一遍，代码量砍 45%</h3>
+<p>维护老仓库的人看这条。NVIDIA Research 开源了 Nanolize，一个 harness：让编码 agent 把整个仓库从零重写成更小的「nano」版，重写前先把原仓库的行为检查冻结下来，重写完必须全过才算数。论文里 9 个 Python 仓库（tomli、requests、click、Detectron2 等）的结果：代码 token 量平均降 45.3%，715 项冻结检查全过，平均每个仓库花 126.86 美元、约 1 小时 15 分钟。设计上最讲究的是防火墙：写代码的角色只能看参考、不能复制导入执行原代码，写和查严格分离，防的是 agent 对着测试作弊。作者自己也把话说在前面：检查通过只证明重写版在这些检查覆盖的行为上一致，值不值这个价取决于你之后用多久。Apache 2.0，支持 Claude Code、Codex 等主流 agent。我的看法：这套「先冻结行为、再允许重写」的打法，比 Nanolize 本身更值得抄。<a href="https://freshsynapse.com/articles/nvidia-nanolize-coding-agents-rewrite-repositories-2026-12-14/">原文链接</a></p>
+<h3 id="amazonaws-agent">Amazon：AWS 成本 agent 能看全组织账单了，预览期独立控制台免费</h3>
+<p>在 AWS 上烧钱的团队：12 月 14 日 AWS 把 FinOps Agent 改名 AWS Ops Agent for FinOps（仍是预览），新增全组织覆盖——一个 agent 从管理账号或委派管理员账号读遍 AWS Organizations 所有成员账号的成本、CloudWatch 指标和 CloudTrail 活动，能用自然语言问「哪个资源、哪个标签、哪个 IAM 主体花了多少」，底层是 13 个月的小时级资源成本数据。只读，不动你的基础设施。价格口径有点绕：独立控制台预览期不收费；从 Ops Agent 里以 FinOps Specialist 形式用，则按 Ops Agent 计费（约 0.0083 美元/ agent 秒）。还有个细节被社区拎出来讨论：全组织读取走 service-linked role，不受 SCP 限制——开之前先想清楚你组织的权限边界。跑在美东（弗吉尼亚），不含 GovCloud 和中国区。<a href="https://developerscodex.com/aws-finops-agent/">原文链接</a></p>
+<h3 id="microsoftazure-37-m365">Microsoft：Azure 存储故障波及 37 个区域，M365 同日降级</h3>
+<p>昨天把东西放在 Azure 上的人应该都感受到了：Azure Storage 故障扩散到 37 个区域、连带 12 个以上下游服务，Microsoft 说可能跟一次近期变更有关、暂无网络攻击证据；同一天 Microsoft 365 在欧洲也出现服务降级，HN 上两个帖子加起来几百条评论。跟你相关的动作就一句：如果你的流水线、制品库或 agent 工具链单押 Azure，先把昨天的失败记录翻出来，看看哪些环节没有降级路径。云厂商的可用区叙事讲得再好，存储层这种地基一晃，上面全跟着晃——多区域备份和本地缓存这种老生常谈，就是为这种日子准备的。<a href="https://sift.yasint.dev/2026-12-14.html">原文链接</a></p>
+<h3 id="meta-2000-ai">Meta：解封文件显示曾计划买 2000 万本实体书切脊扫描训 AI</h3>
+<p>这条是政策与版权类的，跟写代码没直接关系，但跟「模型的数据从哪来」关系很大。出版社和作者起诉 Meta 的版权案里新解封的文件显示，Meta 曾计划在几个月内买入多达 2000 万本实体书、切掉书脊用工业扫描仪批量数字化来训练 AI。对开发者的实际影响在下游：这类文件会直接影响后续判决和各家的数据采购成本，训练数据合规的账算得越细，开源模型和 API 的价格结构越可能跟着动。看看就好，但记住一个判断框架：以后再有厂商说「数据来源完全合规」，先问它愿不愿意把采购清单拿出来。<a href="https://sift.yasint.dev/2026-12-14.html">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="anthropic-claude-plugins-api-ga">Anthropic Claude Plugins API 正式 GA：有个破坏性变更先改</h3>
+<p>接了 Claude Plugins API 的今天先改代码：12 月 14 日它退出 beta 正式 GA，不再需要 <code>ce-plugins-2026-09-01</code> beta 头，但换来一个破坏性变更——响应里 <code>content_scan.reason</code> 的取值从连字符改成下划线，<code>credential-exposure</code> 变 <code>credential_exposure</code>。你代码里如果拿这个字段做字符串匹配、枚举判断或落库分类，不改就会静默失效，比直接报错更坑。去掉 beta 头的请求必须带合法的 <code>anthropic-version</code> 头。升级动作十分钟：全局搜 <code>content_scan</code> 和带连字符的 reason 值，改完跑一遍集成测试。<a href="https://vibecoding.inc/articles/anthropics-claude-plugins-api-exits-beta-with-breaking-response-format-change">更新汇总</a></p>
+<h3 id="claude-code-v21346-ssh">Claude Code 仍停在 v2.1.346：沙箱开始拦 ~/.ssh 的写入</h3>
+<p>Claude Code 昨天没有新版本，当前还是 12 月 11 日的 v2.1.346，但这一版有个值得单独拎出来的变化：Linux 沙箱里往 <code>~/.ssh</code>、<code>~/.aws</code>、<code>~/.okta</code> 的隐藏写入以前是静默丢失，现在大多数会被明确报错拦截。听起来是小事，实际救命——agent 以为写成功了、其实没写进去，是最难查的那类故障。这一版还修了「提示词只引用文件几行时 agent 把自己的修改回滚」和「删后台会话误删别的会话在用的 worktree」两个 bug，加了 OTel 系统提示词日志（默认关）。还没升的升一下，升完顺手检查你有没有依赖沙箱写密钥目录的脚本。<a href="https://claude-news.today/en/briefings/briefing-2026-12-14/">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-1496-deepseek-1214">HN 1,496 分：DeepSeek 1214 帖，评论区一半欢呼一半催权重</h3>
+<p>昨天 HN 分数最高的帖子就是 DeepSeek-V4.1-Flash-1214，1,496 分、669 条评论（截至撰写时）。讨论的焦点很集中：价格不变、agent 能力大涨、昇腾混训，三条都戳中社区；但催权重的人同样多——10 月的 1017 版是 MIT 权重同步放出的，这次更新日志对权重只字未提。还有人贴了「用了一小时」的实测帖（115 分），并行工具调用被反复提到。我的观察：DeepSeek 的社区信任有一半建立在「说开源就真给权重」上，这次如果权重迟迟不来，欢呼声里会慢慢掺进别的东西。<a href="https://hn.due.io/2026/12/14/2000/">原帖汇总</a></p>
+<h3 id="hn-1500-github-sponsors">HN 1,500 分：GitHub Sponsors 还在扣着开源开发者的钱</h3>
+<p>GitHub Sponsors 拖欠打款的帖子昨天冲到约 1,500 分、230 条评论（截至撰写时）：有开发者说自己的 Sponsors 收入卡在人工审核里数月，金额达数千美元，远超服务条款里写的 60 天。这已经不是第一次了，四天前刚有「1000 美元捐款被收 1000 美元费用」的帖子。靠 Sponsors 吃饭或补贴项目的维护者，今天去后台看一眼自己的打款状态；做平台的人也该想想：支付信任这种东西，攒十年、塌一周。<a href="https://hn.due.io/2026/12/14/2000/">原帖汇总</a></p>
+<h3 id="hn-411-antigravity-cli-287-gb">HN 411 分：Antigravity CLI 三个半小时往磁盘写了 287 GB</h3>
+<p>一个 bug 报告在 HN 拿到 411 分、176 条评论（截至撰写时）：Google Antigravity CLI 的后台任务日志本该是 25 MB，结果约 3.5 小时写了 287 GB 到磁盘。评论区吵的不是这一家，而是个普遍问题：agent 工具现在全是「装上就跑、默认全开」，日志轮转、磁盘配额、写放大这种传统软件的卫生习惯，很多新工具根本没做。用任何 agent CLI 跑长任务之前，先确认它日志写在哪、会不会轮转；SSD 寿命和磁盘写满导致的连环故障，不会因为工具很新就放过你。<a href="https://hn.due.io/2026/12/14/2000/">原帖汇总</a></p>
+<h3 id="opus-sonnet-skill-3787">七周日志：Opus 和 Sonnet 把写在 skill 里的规则破了 3,787 次</h3>
+<p>一个开发者贴了自己七周的工具调用日志：10 月 26 日到 12 月 13 日，模型违反 skill 文件里明文规则的调用被拦下 3,787 次，比如只读的 reviewer 非要改代码；而旁边一个用退出码把关的 ship gate，869 次运行全守住了。HN 上 188 分、133 条评论（截至撰写时）。结论对所有写 agent 规则的人都适用：写在提示词和 skill 里的规则是「建议」，退出码、钩子、权限系统才是「约束」。你的关键红线如果只写在 Markdown 里，等于没写——把它们挪到代码里去执行。<a href="https://www.chriscordaro.com/daily/2026-12-14">原帖汇总</a></p>
+<h3 id="hn-562-agent-303-12-hdcp">HN 562 分：agent 从 303 款显示器固件里抠出 12 把 HDCP 私钥</h3>
+<p>安全研究者 Xusheng Li 用 AI agent 分析了 814 个公开的显示器固件镜像，从 303 款机型里提取出 12 把 HDCP 2.x 私钥，还花了 24 多小时在 FPGA 上搭了个接收端实证，HN 562 分、177 条评论（截至撰写时）。HDCP 是 HDMI 的内容保护协议，私钥泄露意味着受保护内容的链路可以被绕。讨论的重点不在这一把钥匙，而在成本结构：过去要安全团队啃几个月的固件逆向活，现在 agent 能批量跑。做硬件、固件、嵌入式的，把「密钥别明文躺在固件里」这条老规矩再检查一遍——攻击者的成本已经变了。<a href="https://hn.due.io/2026/12/14/0800/">原帖汇总</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="kling-45-preview-45-480p-1080p">Kling 4.5 Preview：一次直出 45 秒视频，先 480p 样片再 1080p 正片</h3>
+<p>是什么：快手可灵 12 月 14 日晚发布 Kling 4.5 Preview，会员先体验，部分企业客户和开发者开放 API，支持 MCP 和 CLI 调用。解决什么问题：单次生成最长 45 秒（上一代 30 秒），提示词上限 16,000 token，能把镜头顺序、人物动作、叙事节奏一次写全；新增样片模式，先用 480p 低成本验证拍法、确认方向再出 1080p 正片，这对反复试错的创作者是实打实的省钱。价格：480p 约 0.014 美元/秒、1080p 约 0.072 美元/秒（截至撰写时），45 秒正片约 3.24 美元、样片约 0.63 美元。适合谁：做短剧、广告、MV 的人——尤其是需要多镜头叙事和对白口型的。提醒一句：这是预览版，正式版没定日期，官方演示再惊艳也先拿自己的脚本实测再付费。<a href="https://aihot.news/items/dp9s1otdo6fc2qtaefahc9hbb">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="packetaillm-api-12-16">packet.ai：LLM API 免费到 12 月 16 日，明天就截止</h3>
+<p>一句话：packet.ai 的 Token Factory 现在所有输入输出 token 免费，含 DeepSeek V4.1 Flash、MiniMax M3.1 Flash 等模型，12 月 14 日验证在架（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 packet.ai 拿 API key，把你手头排队的批量任务（分类、摘要、清洗）今天就跑掉，免费窗口只剩一天多。<a href="https://perq.sh/blog/llm-api-free-tiers-dec-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：截至 2026 年 12 月 16 日，过期不候</li>
+<li><strong>适合谁</strong>：有批量离线任务、能立刻开跑的人；别把生产流量押在限时免费上</li>
+</ul>
+<h3 id="runable-1500-credits">Runable：每天白送 1,500 credits，不绑卡</h3>
+<p>一句话：Runable 免费账号每天 1,500 credits、月上限 15,000，不绑卡不订阅，12 月 1 日验证在架（截至撰写时），是目前每日额度里最大方的一家。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册免费账号，credits 每日重置不结转，拿来做站点、幻灯片、图片、文档，当天不用就浪费。<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：免费计划常驻，规则以官网为准</li>
+<li><strong>适合谁</strong>：每天都要出图、出 deck、搭落地页的人；视频生成是付费功能，别指望免费档</li>
+</ul>
+<h3 id="youcom-100-api-credits">You.com：注册送 100 美元 API credits，不绑卡</h3>
+<p>一句话：You.com 新账号送 100 美元 API credits，不用绑卡，11 月 21 日验证在架（截至撰写时），约合 20,000 次 Web Search API 调用。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册开发者账号领 credits，给你的 agent 或 RAG 接上搜索接口实测召回和延迟，再决定要不要长期用。<a href="https://aicredits.tech/blog/free-ai-tools-no-credit-card">参考汇总</a></li>
+<li><strong>有效期</strong>：新账号赠送，官方未公布过期时间，领了尽快用</li>
+<li><strong>适合谁</strong>：在搭带联网搜索的 agent、研究工具的人；这是开发者 API，不是聊天应用</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="heygen-comhyperframes">heygen-com/hyperframes</h3>
+<p>一句话介绍：HeyGen 开源的 AI 视频编辑器，写 HTML 渲染 MP4，能用 Claude Code、Codex 或免费 Studio 直接改你的素材、复刻任何视频。解决什么问题：视频剪辑从拖时间线变成改代码和下指令，agent 能直接参与。⭐ 约 103,967（截至撰写时），Apache 2.0，新网页账号还送最高 20,000 credits。适合：做短视频、产品演示、changelog 视频的开发者，<code>npx skills add heygen-com/hyperframes</code> 就能接进你的 agent。<a href="https://github.com/heygen-com/hyperframes">项目地址</a></p>
+<h3 id="abhinavxdlibredesk">abhinavxd/libredesk</h3>
+<p>一句话介绍：单二进制自托管客服台，邮件、在线聊天、WhatsApp 一个收件箱，带知识库和 AI 助手，Intercom / Zendesk / Chatwoot 的轻量替代。解决什么问题：小团队不想为客服系统每月交几百美元、也不想把客户对话数据放别人家。⭐ 约 4,908（截至撰写时），AGPL-3.0，Docker 或 Railway 一键起。适合：独立开发者和小团队，自己的 VPS 上十分钟就能跑起来。<a href="https://github.com/abhinavxd/libredesk">项目地址</a></p>
+<h3 id="openaiskills">openai/skills</h3>
+<p>一句话介绍：OpenAI 官方的 Codex skills 目录，⭐ 约 29,827（截至撰写时），今天还在 trending 前排——但先看清：仓库 README 顶部已经标了 deprecated，官方让你改用 OpenAI Plugins 仓库。解决什么问题：它本身是现成的 skill 写法范本，curated 和 experimental 两个目录都值得翻。适合：想给 Codex 写 skill 的人，学结构可以，安装走新仓库，别照着旧 README 抄命令。<a href="https://github.com/openai/skills">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="qwenqwen4-35b-a3bhf-35b-3b">Qwen/Qwen4-35B-A3B：HF 热门榜第一，35B 只激活 3B</h3>
+<p>是什么：阿里 Qwen4-35B-A3B，图文多模态 MoE，总参 35B、每 token 只激活约 3B，Apache 2.0。能干嘛：激活参数小意味着推理便宜、本地有机会跑，GGUF 量化版已经跟上。下载量约 290,818、点赞约 9,461（截至撰写时），是 HF 热门榜第一。适合谁：想在消费级显卡上跑一个能看图、能写代码的本地模型的人，先下 GGUF 版试速度再说。<a href="https://crosswalk.to/crosswalk/ai-models/ajk09s">模型地址</a></p>
+<h3 id="thinkingmachinesinkling-2-mini-base26b-32gb-mac">thinkingmachines/Inkling-2-Mini-Base：26B 的未调教底座，32GB Mac 能跑</h3>
+<p>是什么：Thinking Machines 12 月 11 日放出的 Inkling-2-Mini-Base，26.4B 总参、约 3.4B 激活，未经对话训练的原始底座，Apache 2.0，权重约 20GB。能干嘛：这是给人自己微调的料，不是拿来聊天的；同尺寸的对话版 Inkling-2-Mini 能在 32GB 内存的 Mac 上离线跑。下载量约 3,052、点赞约 323（截至撰写时）。适合谁：想做领域微调、又不想一上来就碰几百 B 模型的人；只想聊天下载的请认准非 Base 版。<a href="https://crosswalk.to/crosswalk/ai-models/ajk09s">模型地址</a></p>
+<h2 id="hyperframes">🛠️ 值得一试的工具：HyperFrames</h2>
+<p>是什么：HeyGen 的开源 AI 视频编辑框架，HTML/CSS/JS 写画面、确定性渲染成 MP4，有浏览器 Studio、桌面 App、CLI 和 agent skills 四种用法。解决什么痛点：程序员做视频最烦的是离开代码环境去拖时间线；它把视频变成可版本管理、可让 agent 改的工程文件，改标题、换字幕、重剪节奏都是一句话或一行代码。免费额度：框架 Apache 2.0 本地随便跑，Studio 免费计划带 agent、新账号最高送 20,000 credits，Pro 25 美元/月（截至撰写时）。</p>
+<p>** verdict：** 值得试——如果你已经在用 Claude Code 或 Codex，装上 skills 让它给你生成一条产品介绍视频，十分钟就能判断这条路走不走得通；纯剪辑需求的人直接用 Studio 也行。</p>
+<h2 id="3-agent-markdown">🎓 3 分钟小教程：给 agent 的红线从 Markdown 挪进退出码</h2>
+<p><strong>前置条件</strong>：你在用 Claude Code、Codex 或类似支持钩子/权限配置的编码 agent，且有一份写满规则的 skill 或 AGENTS.md。</p>
+<ol>
+<li>把规则分成两类：一类是「建议」（风格、偏好，留在 Markdown 里）；一类是「红线」（不许改某目录、不许跑某命令、不许写密钥文件），红线全部挑出来。</li>
+<li>每条红线配一个机器检查：用 agent 的 PreToolUse 钩子或权限 deny 规则拦截，检查脚本发现违规就以非零退出码拒绝，并把拒绝原因写回给 agent。</li>
+<li>故意让 agent 违反一次红线，确认它被拦下且能看到原因；再看一周日志，统计拦截次数——那就是你以前以为规则在生效、其实没有的次数。</li>
+</ol>
+<p><strong>预期效果</strong>：红线从「模型大概率遵守」变成「物理上过不去」。今天社区那份七周日志已经证明：写在 skill 里的规则被破了 3,787 次，退出码把关的那道门一次没漏。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-14-daily.html">AI 码力日报 · 2026年12月14日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-14-daily.html">AI 码力日报 · 2026年12月14日</a></li>
+<li><a href="../posts/2026-12-13-daily.html">AI 码力日报 · 2026年12月13日</a></li>
+<li><a href="../posts/2026-12-12-daily.html">AI 码力日报 · 2026年12月12日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
