@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月16日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 一边去华盛顿提议建联邦 AI 监管机构，一边关掉自助微调；NVIDIA 放出 18 毫秒做一次判断的开源决策模型；Google Lyria 4 能改单轨了；DeepSeek 1214 权重确认 MIT 上架。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-16-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-16.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月16日","description":"OpenAI 一边去华盛顿提议建联邦 AI 监管机构，一边关掉自助微调；NVIDIA 放出 18 毫秒做一次判断的开源决策模型；Google Lyria 4 能改单轨了；DeepSeek 1214 权重确认 MIT 上架。","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-16-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-16.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月16日</h1>
+    <div class="meta"><time>2026-12-16</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-16.svg" alt="AI 码力日报 · 2026年12月16日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 昨天两件事：一是 Altman 和 Brockman 去华盛顿提议新建联邦 AI 机构，能给前沿模型设上限、进场检查、不达标就叫停；二是自助微调 12 月 15 日正式关门，相关接口一并下线，用过的今天先把任务记录导出来。</li>
+<li>NVIDIA 发布 Nemotron 3.5 Decision：8.49B 开源权重，不生成文字，专给 agent 做路由、选工具、安全检查这类小判断，官方称中位延迟约 18 毫秒。</li>
+<li>Google 发布 Lyria 4：先排曲式大纲再生成，能拿你自己的录音当参考、只改某一段或某一轨，45 秒到 5 分钟、48kHz，进 Flow Music、Gemini API 和 AI Studio。</li>
+<li>Anthropic 上线 Explore：把别人用 Claude 做的工具、仪表盘、计算器摆出来复用，Max 用户也能抢用户名了；Claude Science 独立应用今天起对多数付费档停服，老项目要手动迁移。</li>
+<li>更正跟进：昨天我说 DeepSeek 1214 权重还没放，核实后权重其实已以 MIT 上架 Hugging Face 和 ModelScope，昨天冲到 HF 热门第一，下载约 22,018、点赞约 2,738（截至撰写时）。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai">OpenAI：主动请监管进场，能叫停前沿模型的那种</h3>
+<p>跟你暂时没直接关系，但跟你以后能用到什么模型关系很大。12 月 15 日 Altman 和 Brockman 在华盛顿向国会和特朗普政府推销一个新设联邦 AI 机构：给最强系统设能力上限、越线前必须过安全检查点、机构可亲自或请独立专家进场检查、不达标就先整改再继续；另配一个国际机构统一安全标准，前一天已在佛罗里达 G20 场边向各国领导人讲过。先说清：这只是提案，没有法案、没有发起人、没有时间表，ChatGPT 今天什么都不变。我的看法：头部实验室主动要监管，一半是真怕失控，一半是把合规门槛抬到只有头部过得去——小团队和开源社区要盯的是检查点最终写成什么样，别只看口号。<a href="https://aicodingnews.si/news/2026/12/15/openai-pitches-a-federal-agency-to-pace-ai/">原文链接</a></p>
+<h3 id="openai_1">OpenAI：自助微调昨天关门，接口一起下线</h3>
+<p>手里有 OpenAI 微调任务的今天就处理：自助微调 12 月 15 日停止接受新任务，比原计划的 2027 年 1 月 6 日提前了 22 天；<code>/v1/fine_tuning/jobs</code> 及其子路径、<code>/alpha/graders/run</code>、<code>/alpha/graders/validate</code>、<code>/model_limits</code> 一并关闭，之后控制台和 API 都查不到任务状态、历史、事件和检查点指标。好消息是已训练好的模型还能继续推理，直到其基座模型退役为止。顺带记两个日期：gpt-4o、gpt-4.1、gpt-4.1-mini 定在 2027 年 1 月 14 日关闭。动作就一个：把任务详情和检查点指标存到自己手里，别等页面没了才想起来。<a href="https://blog.arthaputra.com/2026/12/openai-ends-self-serve-fine-tuning.html">原文链接</a></p>
+<h3 id="anthropicexplore-claude">Anthropic：Explore 上线，Claude 做的工具开始能逛、能复用</h3>
+<p>做内部工具的人看这条：Anthropic 12 月 15 日上线 Explore（beta，网页和桌面端，含 Mac 应用），专门发现别人用 Claude 做好的仪表盘、计算器、任务追踪器，省得每个团队重复造；Team 和 Enterprise 有自己的 Explore 页，管理员要先打开。公开页暂不在欧盟和英国开放。用户名先给 Ultra、昨天扩到 Max，在支持地区可抢注并挂个人主页。<span class="judge-label">我的判断</span>：这一步的意义不在「逛」，在分发——artifact 从一次性聊天产物变成可被发现、可复用的资产，谁先把团队里好用的小工具沉淀上去，谁先省下重复劳动。<a href="https://9to5mac.com/2026/12/15/anthropic-launches-explore-for-sharing-claude-tools-at-work/">原文链接</a></p>
+<h3 id="googlelyria-4">Google：Lyria 4 不再一键抽卡，能改单段、换单轨</h3>
+<p>做视频配乐、短剧 BGM 的人直接能用：Google 12 月 15 日发布 Lyria 4，先生成带时间戳的曲式大纲（段落、速度、乐器、歌词）再出音频，45 秒到 5 分钟、48kHz；可上传自己的演唱、乐器 riff、鼓 loop 或哼唱当参考，成品能只改某一段、换某一轨乐器、换风格，不用整首重抽。已进 Google Flow Music、Gemini API、AI Studio，Gemini 应用里先给符合条件的 Ultra 订阅者，API 侧模型卡价格约 0.10 美元/次（含每次编辑轮次，无免费档，截至撰写时）；所有输出带 SynthID 水印。Google 自己也承认：密集混音里的极短局部修改、精细混音、复杂拍号变化、部分语言歌词发音还在改进。先拿自己的参考音频实测再付费。<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">原文链接</a></p>
+<h3 id="nvidianemotron-35-decision18-agent">NVIDIA：Nemotron 3.5 Decision，18 毫秒替 agent 做小判断</h3>
+<p>agent 里一半调用其实不是写代码，是「选哪个工具、这条要不要拦、路由到哪个模型」——NVIDIA 12 月 15 日开源的 Nemotron 3.5 Decision 就是干这个的：8.49B、131K 上下文、一次最多给 256 个选项打分，返回每个选项的概率，不生成文字。BF16 权重约 17GB、NVFP4 约 7.09GB，OpenMDW 1.1 许可可商用，HF 直接下载，vLLM、SGLang、llama.cpp、NIM 都能跑，也上了 OpenRouter 等托管。跑分（官方与榜单口径，截至撰写时）：Artificial Analysis Decision Index 66 分，HF Decision Index 上单张 RTX PRO 6000 中位延迟约 18 毫秒，是 5B–10B 档里最快的。两个提醒写在模型卡上：置信度不是校准过的正确率，快模式可能掉精度；它补充而不是替代专用护栏模型。适合把高频小判断从大模型账单里剥出来，低置信的再上抛大模型或人工。<a href="https://venturebeat.com/data/nvidia-says-nearly-1-5-of-ai-agent-decisions-are-simple-enough-to-hand-to-its-open-nemotron-3-5-decision">原文链接</a></p>
+<h3 id="microsoftcopilot-8000">Microsoft：Copilot 周活商业用户破 8000 万，但含免费档</h3>
+<p>看企业 AI 渗透率的记这个数，也记它的口径：Bloomberg 12 月 15 日报道，Microsoft 高管 Jacob Andreou 在内部会上说 Copilot 商业周活用户超过 8000 万、同比翻倍，留存和回答质量都在改善。口径要拆开看：8000 万含付费企业席位和免费工作账号；付费的 Microsoft 365 Copilot 席位按公司代理声明是 2026 财年 3000 万以上，免费用户怎么定义周活没公布。背景是一周前 Cleveland Research 说 Copilot 采用偏弱、股价跌了 4%。对开发者的实际含义：企业内默认入口的争夺还没分胜负，你做的内部工具大概率要同时面对 Copilot 和其他 agent 两个门面，接口先做成 MCP 这类通用形态更保险。<a href="https://chipdispatch.com/articles/copilot-tops-80-million-weekly-commercial-users-microsoft-says">原文链接</a></p>
+<h3 id="metawhatsapp-rival-agent">Meta：英国监管下令，WhatsApp 必须放行 rival agent</h3>
+<p>在 WhatsApp 上做 agent 的人，英国市场昨天被保住了：英国竞争与市场管理局（CMA）12 月 14 日下达临时措施，要求 Meta 允许第三方通用 AI 助手和 agent 通过 WhatsApp Business Platform 给英国（+44）用户发消息，条款（含费用）不差于 12 月 8 日给其他企业的条件；Meta 须在 5 个工作日内改条款、15 个工作日内汇报合规情况，违规最高罚全球营收 5%。这只是调查期间的临时保全，不等于已认定违法；欧盟 6 月已下过类似命令。我的看法：分发渠道的门卫问题会是未来两年 agent 创业的生死线，能多接一个入口就多接一个，别把用户关系全押在单一平台的 API 上。<a href="https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/">原文链接</a></p>
+<h3 id="deepseek1214-mit-475-gib">DeepSeek：1214 权重确认 MIT 上架，475 GiB 不是给个人电脑的</h3>
+<p>把昨天的话补完整：DeepSeek-V4.1-Flash-1214 的权重已在 Hugging Face 和 ModelScope 以 MIT 上架，昨天 HF 热门第一，下载约 22,018、点赞约 2,738（截至撰写时）。规模先看清再兴奋：检查点约 763B 参数、48 个文件共约 475 GiB，官方示例是 8 卡张量并行——这是给有集群的人自托管的，不是下到笔记本跑的；个人用户继续用 API 就好，调用名 <code>deepseek-flash</code>、价格不变，社区的 GGUF/EXL3 量化打包已经跟上，想本地试先等量化版口碑。官方表里 Terminal-Bench 4.1 为 61.1，同表 Claude Opus 5.5 是 66.4、Kimi K3.1 Pro 是 68.2——便宜和能打是真的，登顶没有，别被标题带跑。<a href="https://upcurrent.dev/daily/2026-12-15.html">参考汇总</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-21347-21348eval-builder">Claude Code 2.1.347 / 2.1.348：/eval-builder 来了，有个配置破坏性变更</h3>
+<p>用 Claude Code 的先看破坏性变更再升级：2.1.347（12 月 14–15 日）共 109 项变更，新增 <code>/eval-builder</code>（付费档 beta），拿你过去的 PR 测 <code>/code-review</code>、看加 REVIEW.md 有没有用；auto mode 拦下操作时会弹确认让你放行；macOS/Linux/WSL 上新增护栏，拒绝 <code>rm</code> 删家目录、整盘和顶层系统目录。破坏性变更：设了 <code>CLAUDE_CONFIG_DIR</code> 后 <code>~/.claude</code> 里的指令不再加载，TLS 证书校验和 <code>xargs</code> Bash 规则也变严了。2.1.348 随后修了 2.1.347 的 auto mode 与网关回归，hooks 能看到 prompt 附件。升级动作：先查自己有没有设 <code>CLAUDE_CONFIG_DIR</code>、有没有依赖旧证书行为，再升。<a href="https://dev.classmethod.jp/en/articles/20261215-cc-updates-v2-1-347/">更新汇总</a></p>
+<h3 id="google-antigravity-cli-1531-app-2411287-gb">Google Antigravity CLI 1.5.31 / App 2.41.1：287 GB 写盘那个坑补上了</h3>
+<p>昨天社区骂的 Antigravity 后台日志 3.5 小时写 287 GB，Google 用 App v2.40.1（12 月 14 日）和 CLI 1.5.31（12 月 15 日）补了：修冗余本地数据库写入和每次更新重写日志文件。CLI 1.5.31 共 37 项变更，还加了 <code>agy acp</code> 里的 <code>/usage</code>（实时看上下文用量、累计 token 和账号额度，不耗模型调用）、拒绝过宽的通配工具权限、剥掉终端输出里的 ANSI 转义和控制字符防注入、插件导入的 <code>mcp_config.json</code> 改为 0600 权限。App 2.41.0/2.41.1 加了手动刷新套餐与额度、Overview 里开浏览器、4 个新市场插件。还在旧版的跑 <code>agy update</code>，桌面端从 Help/About 触发更新，升完看一眼磁盘写入还正不正常。<a href="https://vibecoding.inc/articles/antigravity-cli-1-5-31-closes-wildcard-permission-terminal-injection-gaps">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-519-simon-willison-gpt-63-astra-3d">HN 519 分：Simon Willison 实测 GPT-6.3 Astra 写代码做视频和 3D</h3>
+<p>昨天 HN 热帖之一：Simon Willison 记录 GPT-6.3 Astra 上线约 48 小时后，不用视频模型、纯靠写代码生成 2D/3D 动画和建模，519 分、225 条评论（截至撰写时）。讨论的共识挺有意思：强模型把「生成媒体」变成「生成可编辑的工程」，和昨天 HyperFrames、今天 Lyria 4 的可编辑路线是同一个方向——产出物能改、能版本管理，比一次抽卡值钱得多。做内容工具的人，这个信号比跑分重要。<a href="https://hn.due.io/2026/12/15/0800/">原帖汇总</a></p>
+<h3 id="openai-beal-hn">OpenAI 贴出 Beal 猜想证明声称，HN 第一反应是先验货</h3>
+<p>OpenAI 往公开数学仓库合入四篇手稿，声称证明 Beal 猜想（顺带给出费马大定理的新证明），主论文 45 页，另有 Lean 形式化——但官方范围说明写明 Lean 证明与手稿证明路线不同、且不覆盖另外三篇的主要结果。HN 上帖子上了首页，评论区态度很统一：先验货，再庆祝。这和上周 abc 猜想、黎曼猜想声称是同一套节奏。我的态度不变：形式化验证覆盖到哪，信任就到哪，覆盖不到的部分按预印本看。<a href="https://hn.due.io/2026/12/15/0800/">原帖汇总</a></p>
+<h3 id="hn-301-macbook">HN 301 分：MacBook 能用运动传感器「听」你打字</h3>
+<p>一个研究帖拿到 301 分、82 条评论（截至撰写时）：MacBook 内置运动传感器能感知键盘敲击的振动并推断输入内容。评论区吵的是侧信道老问题的新版本——你以为关掉麦克风就安全了，加速度计、陀螺仪、光线传感器全是潜在的耳朵。做桌面 agent 和隐私敏感工具的人记一下：权限模型里别只盯摄像头麦克风，传感器清单要一起审。<a href="https://hn.due.io/2026/12/15/0800/">原帖汇总</a></p>
+<h3 id="agent-384525">论文实测：编码 agent 只守 38.4%–52.5% 的流程规则，测试全过也一样</h3>
+<p>Microsoft、GitHub、阿尔伯塔大学等的研究者（arXiv:2612.12229）从 51 个指令源抽了 771 条流程要求，在 100 个 SWE-bench Pro 任务上测四个模型：规则明文写在提示词里，平均也只守 38.4%–52.5%；把规则删掉，遵守率还剩 28.2%–42.4%，说明很多行为来自模型习惯而非你的规则文件；最扎心的是，通过全部测试的补丁守规程度和没通过的没有显著差别。结论和我昨天写的教程是同一句：功能正确不等于守规，红线要靠钩子、权限和退出码执行，不能只写在 Markdown 里。预印本未同行评审，数字当方向看。<a href="https://arxiv.org/abs/2612.12229">原文链接</a></p>
+<h3 id="hn-344-oxide-review">HN 344 分：Oxide 公开内部技术评审流程，评论区在算 review 的账</h3>
+<p>Oxide 把内部 Request for Discussion 的技术评审流程公开出来，344 分、103 条评论（截至撰写时），正赶上社区在吵「审机器写的代码还值不值得花人力」。我觉得这帖的价值在对照：人类团队用几十年攒下的评审、RFC、留痕流程，恰好是 agent 时代最缺的约束层——谁提的、谁审的、为什么这么改，留不下痕的自动化迟早要还债。团队在上 agent 的，先把评审流程补齐再扩量。<a href="https://hn.due.io/2026/12/15/0800/">原帖汇总</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="scispace-api-agentproduct-hunt-4">SciSpace API：一次调用跑完整研究 agent，Product Hunt 昨日第 4</h3>
+<p>是什么：SciSpace 把研究 agent 做成 API，一次调用在你的应用里跑完整文献研究流程，12 月 15 日 Product Hunt 第 4、181 票、55 条评论（截至撰写时）。解决什么问题：做学术、医药、法务类产品的人不用自己拼检索、阅读、引用链。价格：榜单页未披露免费额度与定价（截至撰写时），接入前先去官网确认计费和数据来源口径。适合谁：已有用户、缺研究能力的垂直产品；只想自己查文献的用网页版就够，别为 API 付费。<a href="https://www.hunted.space/dashboard/typeset">原文链接</a></p>
+<h3 id="agent-max-by-animakerproduct-hunt-5">Agent Max by Animaker：一句话出整支动画，Product Hunt 昨日第 5</h3>
+<p>是什么：Animaker 的动画 agent，给一份 brief 出完整视频，白板、3D 到写实生成式动画都能做，12 月 15 日 Product Hunt 第 5、175 票、25 条评论（截至撰写时）。解决什么问题：解释类、培训类视频不用再雇动画师逐帧做。价格：榜单页未披露免费额度（截至撰写时），先确认水印、商用授权和导出分辨率再决定。适合谁：做课程、产品讲解、内部培训的人；品牌级广告先拿自己的脚本实测一致性。<a href="https://www.hunted.space/dashboard/animaker">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="ccode-free-10-github">CCode Free：每月 10 美元共享额度，GitHub 登录不绑卡</h3>
+<p>一句话：CCode Free 每账号每月 10 美元共享额度、覆盖 7 个模型，GitHub 登录开通、不绑卡，12 月 7 日验证在架（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：GitHub 登录领 key，把额度花在日常编码问答和轻量 agent 任务上，月度重置不结转。<a href="https://tokenmost.com/guides/no-credit-card-free-llm-api.html">参考汇总</a></li>
+<li><strong>有效期</strong>：免费计划常驻，规则以官网为准</li>
+<li><strong>适合谁</strong>：想零成本试多模型编码的人；额度不大，别押生产流量</li>
+</ul>
+<h3 id="rime-50-tts-stt">Rime：每月 50 美元语音用量免费，TTS 和 STT 都含</h3>
+<p>一句话：Rime 免费计划每月 50 美元用量，覆盖 Prism、Mist v3、Coda v2 和 Rime STT，不绑卡、不结转，12 月 9 日复核在架（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，给你的应用接上语音合成或转写，先把每月额度跑满再考虑付费档。<a href="https://tokenmost.com/guides/no-credit-card-free-llm-api.html">参考汇总</a></li>
+<li><strong>有效期</strong>：免费计划常驻，每月重置</li>
+<li><strong>适合谁</strong>：做语音助手、播客、视频配音的独立开发者</li>
+</ul>
+<h3 id="openrouter-50-10-1000">OpenRouter 免费模型：每天 50 次，充过 10 美元变 1000 次</h3>
+<p>一句话：OpenRouter 的 <code>:free</code> 模型不绑卡每天 50 次请求、每分钟 20 次；历史上买过至少 10 美元 credits 的账号每天 1000 次，UTC 零点重置，12 月 5 日核查在架（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，模型名带 <code>:free</code> 后缀的直接调，适合批量分类、摘要、清洗这类能排队的活。<a href="https://startupcredits.fyi/blog/free-llm-api/">参考汇总</a></li>
+<li><strong>有效期</strong>：免费层常驻，限额以官网为准</li>
+<li><strong>适合谁</strong>：有离线批处理、能容忍限流的人；官方明说免费模型通常不适合生产</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="rokarturrscode">rokartur/rscode</h3>
+<p>一句话介绍：用 Rust + GPUI 原生重写 VS Code 1.150.0，保留熟悉的工作台、快捷键和 Open VSX 扩展，砍掉 Electron、AI 功能、遥测和远程隧道。解决什么问题：VS Code 好用但臃肿、且越来越想往你编辑器里塞东西。昨日单日新增约 3,653 star（截至撰写时，GitHub star 历史口径），是当日涨星第一。适合：受够 Electron 内存占用、又舍不得扩展生态的人，先拿副机试扩展兼容再迁移。<a href="https://github.com/rokartur/rscode">项目地址</a></p>
+<h3 id="lewisortontailremote">LewisOrton/tailremote</h3>
+<p>一句话介绍：通过 Tailscale 从任意浏览器控制你的 Mac 或 PC，昨日涨星榜前列（截至撰写时）。解决什么问题：远程桌面不用再装一堆客户端，浏览器打开就能接管家里或办公室的机器。适合：已经在用 Tailscale 组网、想给 agent 或自己留一条远程操作通道的人；上线前先想清访问控制，远程桌面是高危入口。<a href="https://github.com/LewisOrton/tailremote">项目地址</a></p>
+<h3 id="world-monitor">World Monitor</h3>
+<p>一句话介绍：实时世界地图，新闻、冲突、航运、市场数据一屏看，AGPL-3.0。解决什么问题：信息源散在几十个站点，这个项目把它们汇到一张可交互的地图上。⭐ 约 94,901（截至撰写时，12 月 15 日统计）。适合：做资讯产品、OSINT 爱好者、想给自己的仪表盘找数据层参考的人。<a href="https://launchkudos.com/news/trending-github-projects-december-15-2026">参考汇总</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="deepseek-aideepseek-v41-flash-1214mit">deepseek-ai/DeepSeek-V4.1-Flash-1214：热门榜第一，MIT 权重</h3>
+<p>是什么：DeepSeek 1214 版权重，MIT，1M 上下文，支持并行工具调用。能干嘛：有集群的自托管跑 agent 任务；个人别下全量 475 GiB，等社区量化或直接用 API。下载量约 22,018、点赞约 2,738（截至撰写时），HF 热门第一。适合谁：要私有化部署、又想要前沿级 agent 能力的团队。<a href="https://upcurrent.dev/daily/2026-12-15.html">参考汇总</a></p>
+<h3 id="kreflux-aikreflux-reward-9b">Kreflux-AI/Kreflux-Reward-9B：单卡能跑的奖励模型</h3>
+<p>是什么：基于 Qwen3.5-9B（去掉视觉塔）的标量奖励模型，Apache-2.0，昨天新上。能干嘛：给偏好数据打分、做 RLHF/DPO 的裁判，单张 24GB 卡就能跑。官方报 RewardBench 2 总分 75.21（基线 71.04），事实性 +11.79 到 78.21、安全性 +7.56 到 86.56（截至撰写时，厂商自报）。适合谁：自己训模型、缺一个便宜裁判的人；先拿自己的偏好集验一遍再进流水线。<a href="https://bitwidth.ai/articles/hugging-face-daily-digest-dec-15-2026">参考汇总</a></p>
+<h2 id="rscode">🛠️ 值得一试的工具：rscode</h2>
+<p>是什么：Rust 原生重写的 VS Code，保留 Open VSX 扩展和熟悉操作，砍 Electron、AI、遥测。解决什么痛点：编辑器内存占用和「被塞功能」的双重不适。免费额度：开源免费，昨日单日涨约 3,653 star（截至撰写时）。</p>
+<p>** verdict：** 观望——方向我完全赞成，但编辑器是生产工具，扩展兼容、调试器、远程开发这三样没在你的真实项目上跑过之前，别把主力环境迁过去；先装副机用一周，涨星热度退了再看留存。</p>
+<h2 id="3-openai">🎓 3 分钟小教程：OpenAI 微调关门后，把资产抢救出来</h2>
+<p><strong>前置条件</strong>：你用过 OpenAI 自助微调，或代码里调过微调、grader、model_limits 相关接口。</p>
+<ol>
+<li>全仓搜 <code>fine_tuning</code>、<code>graders</code>、<code>model_limits</code>，列出所有还在调用已下线接口的代码路径，先停掉会报错的定时任务。</li>
+<li>已训练的微调模型 ID 逐个记下来并实测一次推理：模型还能用，直到基座退役；把 ID、基座版本、训练数据版本存进自己的仓库，别只留在控制台。</li>
+<li>训练数据和评估集确认在自己手里（对象存储或仓库），下一次微调直接迁到开源基座或别家服务时不用重做数据。</li>
+</ol>
+<p><strong>预期效果</strong>：接口关门不影响你已上线的模型，资产清单在自己手里；顺带把 gpt-4o / gpt-4.1 系列 2027 年 1 月 14 日的关闭日期写进日历，提前迁移。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-15-daily.html">AI 码力日报 · 2026年12月15日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-15-daily.html">AI 码力日报 · 2026年12月15日</a></li>
+<li><a href="../posts/2026-12-14-daily.html">AI 码力日报 · 2026年12月14日</a></li>
+<li><a href="../posts/2026-12-13-daily.html">AI 码力日报 · 2026年12月13日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
