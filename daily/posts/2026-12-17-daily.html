@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月17日 - AI 码力日报</title>
+<meta name="description" content="四州起诉要求叫停高风险模型训练；Google 放出只给审查过的安全团队用的 Gemini Titanium 和全双工语音 Duplex 1；Anthropic 把 Claude 塞满 Office；字节大模型 ARR 破 500 亿。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-17-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-17.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月17日","description":"四州起诉要求叫停高风险模型训练；Google 放出只给审查过的安全团队用的 Gemini Titanium 和全双工语音 Duplex 1；Anthropic 把 Claude 塞满 Office；字节大模型 ARR 破 500 亿。","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-17-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-17.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月17日</h1>
+    <div class="meta"><time>2026-12-17</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-17.svg" alt="AI 码力日报 · 2026年12月17日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>美国四州检察长昨天把 OpenAI、Anthropic、Google、Meta、SpaceX 连同阿里、DeepSeek、月之暗面、智谱一起告了，要求法院叫停「高风险 AI」训练与发布，直到独立评估证明安全；不索赔，只要禁令。</li>
+<li>Google 一天两发：Gemini Titanium 是只给通过审查的安全团队用的网络安全模型，$6/$30 每百万 token；Gemini Live Duplex 1 能边看边听边说，按分钟计费 $0.09 起，沉默也收费。</li>
+<li>Anthropic 更新 Claude for Microsoft 365：Word 修订变成一张可逐条接受/拒绝的清单，PowerPoint 能多页并行生成，Outlook 记住你的文风反馈；付费档都能用，草稿永远等你点发送。</li>
+<li>字节在火山引擎 FORCE 大会上摊牌：大模型业务 ARR 破 500 亿元，豆包日均 token 调用超 400 万亿、同比涨 6 倍；同日发布 Seedance 2.6。</li>
+<li>OpenAI 的 Node/Python SDK 昨天新增 <code>gpt-6.3-astra-law</code> 到 Responses 模型列表，法律版 Astra 开始进 API 了。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="_2">四州起诉：叫停前沿模型训练，算力还要被法院配比</h3>
+<p>跟你关系很大：如果禁令真落地，你下个月能用的新模型可能直接断供。12 月 16 日，肯塔基、新罕布什尔、新墨西哥、罗德岛四州检察长在罗德岛联邦法院起诉 OpenAI、Anthropic、Google、Meta、SpaceX，以及阿里、DeepSeek、月之暗面、智谱，要求叫停「能造成大规模伤害」的高风险模型训练与发布，直到独立评估证明合理安全。诉求狠在细节：法院批准、企业出钱的独立监察员进场；至少 10% 算力做安全研究、至多 10% 算力做能力推进；禁止用 AI 替代人类主导下一代模型开发（递归自我改进），除非证明无重大风险；不索要罚款。我的看法：这和 OpenAI 前一天主动请联邦监管是同一盘棋的两面——实验室想要的是自己能过关的规则，州检察长要的是法院说了算的规则。开发者现在能做的只有一件：别把产品押在单一厂商的下一代模型上，接口层先做可切换。<a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/">原文链接</a></p>
+<h3 id="anthropicclaude-office">Anthropic：Claude 在 Office 里从「能用」变「能审」</h3>
+<p>每天泡在 Word/PPT 里的人直接受益：Anthropic 12 月 16 日更新 Claude for Microsoft 365。Word 里 Claude 的修订改动汇总成一张清单，逐条接受或拒绝，侧边栏还能对着改动追问；PowerPoint 以第一页为风格参照多页并行生成，不再一页页等；Outlook 能保存「太正式」「太长」这类文风反馈，后续草稿自动照办。Claude for Outlook 对 Pro、Max、Team、Enterprise 全部付费档开放（免费档没有），且它不能自己发邮件或日历邀请——每封草稿都停在你面前等你点发送。企业侧加了 Compliance API 查会话、客户自管加密密钥、Purview 敏感标签拦截。<span class="judge-label">我的判断</span>：这批更新的主题不是更聪明，是更可控——修订可审、发送要人点头，这正是企业敢放行的前提。<a href="https://superpowerdaily.com/posts/anthropic-adds-clearer-word-edit-reviews-and-parallel-slide-building-to-claude">原文链接</a></p>
+<h3 id="googlegemini-titanium">Google：Gemini Titanium，只给审查过的安全团队，普通人摸不到</h3>
+<p>做安全的人看，普通开发者先别惦记：Google 12 月 16 日发布 Gemini Titanium，专攻漏洞发现、利用验证、渗透、打补丁、恶意软件逆向、安全运营、AI 红队七件事，但只通过 Fairwind Beacon——一个审查更严的新层级——给关键基础设施运营商、盟友政府和授权安全厂商，官方明说没计划把它做成主流 Gemini。价格 $6 输入 / $30 输出每百万 token，是 Gemini 4 Neon（$3/$15）的两倍、Gemini 4 Carbon（$4/$20）的一倍半。跑分（Google 自报，截至撰写时）：SEC-bench Pro 92.2% pass@1、SRE-Bench 99.2%、ExploitBench PLUS 上 Chrome 任意代码执行成功率 63.5%；Chrome 安全团队称用它找到 140 个未知漏洞，五家外部研究组 48 小时挖出 100 多个此前未知的高危漏洞。没有模型卡、没独立复现，数字按厂商口径看。信号很明确：最强的攻击能力正在被关进审查名单里，防御方先拿到钥匙。<a href="https://www.sumtok.com/en/news/google-gemini-titanium-cyber-model-fairwind-beacon-vetted-partners">原文链接</a></p>
+<h3 id="googlegemini-live-duplex-1">Google：Gemini Live Duplex 1 边看边听边说，但沉默也按分钟收费</h3>
+<p>做语音 agent 的人今天就能在 AI Studio 试：Google 12 月 16 日发布 Gemini Live 1 和 Gemini Live Duplex 1。Live 1 是生产主力，70 多种语言、2000 多个预置音色，按 token 计费，音频输入约 $0.005/分钟、输出约 $0.018/分钟，有免费档。Duplex 1 是它第一款全双工模型，能同时看摄像头/屏幕、听你说话、开口回应并被打断，英文优化，v1beta；计费换了个逻辑——按会话时间 $0.09/分钟（带 1 FPS 视频 $0.105/分钟），从连上到断开逐秒算，沉默不说话也照收，思考 token 另算 $1.50/$7.50 每百万。官方自己提醒：不适合常开应用。我的建议：客服、陪练这类真人感对话用 Duplex，量大的生产语音用 Live 1，先把「空闲会话自动断开」写进代码再上线，不然账单会教你做人。<a href="https://growthengineer.ai/news/google-launches-gemini-live-duplex-1-voice-model-that-listens-and-talks-at-once">原文链接</a></p>
+<h3 id="microsoftcopilot-grok-mistral-large-4">Microsoft：Copilot 里能选 Grok 了，Mistral Large 4 也在路上</h3>
+<p>企业用户注意管理员开关：Microsoft 12 月 15 日宣布、16 日发管理员通知，SpaceXSI 的 Grok 模型在 Copilot 全面可用，覆盖 Copilot Chat、Cowork、Word、Excel、PowerPoint 和 Copilot Studio，超出 Frontier 早期计划向更多组织滚动；合格组织的管理员设置 2027 年 1 月 21 日起默认打开，不想要的管理员现在就去关。法国 Mistral 的 Large 4 同步进 Copilot Cowork，先给 Frontier 客户，12 月底前滚完，默认关闭、由 Mistral 作为独立处理方在欧盟/欧洲经济区内处理数据。两者都按用量用 Copilot Credits 结算，官方没公布具体费率。我的看法：Copilot 正在从「OpenAI 的壳」变成模型超市，企业选型时数据处理方是谁、默认开还是关，比模型强弱更先要搞清。<a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in-microsoft-copilot/4582112">原文链接</a></p>
+<h3 id="arr-500-400-token">字节跳动：大模型 ARR 破 500 亿，豆包一天吃掉 400 万亿 token</h3>
+<p>国内做 AI 应用的人，这组数值得记：12 月 16 日火山引擎 FORCE 大会上，字节披露大模型业务 ARR（年化经常性收入，不等于当年已入账收入）截至 11 月底突破 500 亿元；豆包大模型日均 token 调用超 400 万亿，同比涨 6 倍、半年翻倍多；火山引擎以 45.1% 份额居中国 MaaS 市场第一，年度 token 用量超 1 万亿的企业从约 100 家涨到 500 多家。豆包工作上线不到 4 个月日活破 1200 万，与飞书合计企业 ARR 超 65 亿元。同日还发了视频生成 Seedance 2.6（旗舰+Flash）、Seed3D 3.0，世界模型 Seed-World 1.0 预览。提醒一句：字节未上市、无审计财报，ARR 口径是公司披露、算法未公开，数字当量级看。实际含义：国内企业级 AI 的钱已经真金白银在流动了，做 B 端工具的人，火山引擎的渠道值得认真评估。<a href="https://www.ithome.com/1/042/722.htm">原文链接</a></p>
+<h3 id="nvidia">NVIDIA：据报暂停向中国发合规芯片，合规的那批也停了</h3>
+<p>等卡的人和做国产替代的人都盯着这条：Reuters 报道 NVIDIA 已通知中国客户，暂停四款符合现行美国出口规则的芯片发货，已点名的包括 L20、RTX Pro 5000、RTX Pro 6000D，另有一小批 12 月的 RTX Pro 5500 也被取消。注意这是媒体援引消息源的报道，NVIDIA 官方口径截至撰写时未见确认。背景是华盛顿一边放话愿意多卖、白宫信号反复，厂商干脆先停再说。对开发者的实际影响：如果你的推理服务押在这些合规卡的增量上，扩容计划要留国产卡或云上备选；字节刚说算力紧张优先保自有模型和 MaaS，供给侧的紧是全行业的事。<a href="https://aiworldtoday.com/news/good-morning-ai-december-16-2026">参考汇总</a></p>
+<h3 id="anthropic950-claude-agent">Anthropic：950 个 Claude agent 扫出疑似新型基因系统，进湿实验室了</h3>
+<p>这条跟写代码没直接关系，但跟「agent 能干嘛」关系很大：Anthropic 披露约 950 个 Claude agent 用 21 小时、约 2.1 亿 token，扫了 20 多万个逆转录酶序列，从中筛出 20 个高优先候选，其中一个 agent 标记出一套疑似新型的基因系统——逆转录酶旁边配着类似 CRISPR 的重复 DNA 阵列，Anthropic 称之为 ART。人类研究者核查后送进它 2026 年建的湾区湿实验室，初步实验确认该阵列能产生短 RNA 分子；没有宣称治疗用途，研究还在继续。措辞要看清：「疑似新型」「正在实验室验证」是线索，不是已证实的功能发现。我感兴趣的是方法：把海量筛选交给 agent 群、人类只验 top 候选，这个模式搬到代码审计、日志排查、文献综述上完全成立。<a href="https://cryptobriefing.com/anthropic-claude-agents-novel-gene-system/">原文链接</a></p>
+<h2 id="_3">🔧 工具更新日志</h2>
+<h3 id="claude-code-21349-mcp-agent-64">Claude Code 2.1.349：能订阅 MCP 服务器事件了，子 agent 上限涨到 64</h3>
+<p>用 Claude Code 的值得升：2.1.349（12 月 16 日）共 87 项变更。新增订阅 MCP 服务器事件（Pro/Max/Ultra 抢先 beta）——构建完成这类事件能主动推给会话，不用 agent 轮询；内置 Claude Platform 插件，写代码时自动查 Claude API 文档（可在 <code>/plugin</code> 关）；MCP 服务器或连接器中途要授权时弹登录提示；新增 <code>CLAUDE_CODE_WEB_SEARCH_MODEL</code> 指定跑网页搜索的模型。并发子 agent 上限从 20 涨到 64（4GB 以下内存的机器 32），可用 <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> 改。修复侧重点在 MCP：单个工具畸形不再让整个服务器工具全丢、登录 scope 请求修正；OpenTelemetry 的 <code>cost_usd</code> 改为按次计，算总成本要把每个事件加起来。升级后先确认自己的成本统计口径，别被新口径吓一跳。<a href="https://www.turboai.dev/blog/claude-code-env-vars-v2-1-349">更新汇总</a></p>
+<h3 id="github-copilot-agent-merge-review">GitHub Copilot：云端 Agent Merge 能处理 review 意见了</h3>
+<p>用 Copilot 云端 agent 的看：12 月 15 日起 Agent Merge 能直接响应人类和 Copilot 的 review 意见、以及 GitHub Advanced Security 的代码扫描告警，不用你手动转述；Copilot 云沙箱开放文件浏览与传输、交互式终端，还能选 Tailscale 连通。Copilot CLI 1.0.127 修了远程客户端项目在主机重启后 ID 变化、以及非交互运行「工具都跑成功却没最终文本就报错」的问题。顺带两个日期记一下：Copilot 里 Claude Fable 5、Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6 已于 12 月 14 日弃用，Kimi K3 跟在 12 月 18 日；12 月 30 日起组织成员的 Copilot 代码审查默认向组织计费。管理员这周把模型和计费设置过一遍。<a href="https://amitse.github.io/ai-dev-daily/2026-12-16/">更新汇总</a></p>
+<h2 id="_4">💬 社区热议</h2>
+<h3 id="hn-326-go-llm">HN 326 分：Go 官方给 LLM 贡献立规矩——先自审、懂每一行</h3>
+<p>Go 团队发文《Go Contributions in the LLM Era》，HN 326 分、112 条评论（截至撰写时）：更好的模型让提交的变更单数量翻倍还多，评审负担爆炸。新规矩：贡献者必须先自审并完全理解自己提交的每一行，AI 工具不能列为共同作者。评论区共识很直白：生成便宜了，验证没便宜，瓶颈从写代码挪到了审代码。给团队立 agent 规矩的人，这篇可以直接抄框架。<a href="https://github.com/blka/daily-hackernews/issues/664">原帖汇总</a></p>
+<h3 id="hn-166-anthropic-openai-sdk-go-75-mb">HN 166 分：Anthropic 和 OpenAI 的 SDK 把 Go 二进制撑大 75 MB</h3>
+<p>一位开发者实测：同时引入 Anthropic 和 OpenAI 的 Go SDK，二进制体积涨了 75 MB，HN 166 分、100 条评论（截至撰写时）。讨论集中在官方 SDK 把全家桶依赖都拖进来、而多数人只用其中两个接口。结论我认同：服务端小工具优先直接调 HTTP 接口或用薄封装，SDK 的便利在体积敏感场景（边缘、CLI 分发）不划算。你的 Go 服务如果最近体积暴涨，先查这两个依赖。<a href="https://github.com/blka/daily-hackernews/issues/664">原帖汇总</a></p>
+<h3 id="hn-585-commaai-openpilot-10">HN 585 分：comma.ai 发布 openpilot 1.0，单模型管方向油门刹车</h3>
+<p>开源驾驶辅助 openpilot 到 1.0 了，HN 585 分、226 条评论（截至撰写时）：单个端到端模型同时管转向、油门、刹车，支持 335 款车，仍要求驾驶员保持专注。评论区吵的是老问题：端到端黑盒和可解释规则栈谁更值得信。我觉得值得看的是工程面——一个小团队用开源加数据飞轮把系统推到 1.0，这条路对做具身智能的人有参考价值。<a href="https://github.com/blka/daily-hackernews/issues/664">原帖汇总</a></p>
+<h3 id="ai">「AI 曾经便宜，直到我们离不开它」：订阅限额越来越不透明</h3>
+<p>一篇吐槽文在 HN 拿到 60 分、113 条评论（截至撰写时），同一天的讨论里还有人拆 OpenAI Skydive 最快档的账：按美国 App Store 价格算，每分钟烧 18–20 美元购买额度，500 美元/月的 Pro 档也只够约 2.7 小时。核心观点：各家正从明码标价的用量，转向共享的、不透明的限额池，重度使用越来越贵也越来越不可预测。我的态度：把 agent 工作流的成本做成可观测的（每次任务记 token 和金额），限额规则再怎么变，你都知道钱花在哪。<a href="https://zeli.app/digest/2026-12-16">原帖汇总</a></p>
+<h3 id="_5">开放权重请愿：吴恩达等人联名反对给开源模型搞身份登记</h3>
+<p>Open Intelligence Foundation 发布致国会的公开信和请愿，签名者包括吴恩达、Clément Delangue、Percy Liang 等，要求保护开源与开放权重 AI、反对 TRACE Act 这类要求在线平台做身份登记的规则，HN 首页热议（截至撰写时）。和今天四州起诉放一起看很有意思：一边要叫停前沿训练，一边要保住开放权重，两条线都在抢「规则由谁定」。靠开源模型做产品的人，这封信的后续值得跟。<a href="https://zeli.app/digest/2026-12-16">原帖汇总</a></p>
+<h2 id="ai_1">🛠️ AI 应用新品</h2>
+<h3 id="wispr-flow-for-linux-linux">Wispr Flow for Linux：语音输入终于原生支持 Linux 了</h3>
+<p>是什么：Wispr Flow 12 月 16 日发布原生 Linux 版，Ubuntu、Fedora、Debian、Mint、Arch 系都支持（GNOME/KDE 等桌面，Wayland 和 X11），底层是它新的 Canto-2 语音模型，对技术术语做了优化。解决什么问题：Linux 上一直缺好用的语音输入，这个版本能正确粘贴进终端和编辑器，有 <code>wispr-flow</code> 命令可绑任意热键，还能把长口述拆段喂给 Codex 和 Claude Code。目前只有 x86_64。价格：榜单页未披露 Linux 版免费额度（截至撰写时），下载前去官网确认。适合谁：在 Linux 上写代码、想用嘴写提示词和提交信息的人。<a href="https://vibeshelf.co/shipped/2026-w51/">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="krisp-voice-isolation-api">Krisp Voice Isolation API：先把人声洗干净，再喂给语音识别</h3>
+<p>是什么：Krisp 把它的人声隔离做成 API，12 月 15 日 Product Hunt 第 2、265 分（截至撰写时）：只保留主说话人，背景人声和噪声在进语音转文字之前就去掉。解决什么问题：嘈杂环境里 ASR 错字率飙升；Krisp 公开基准称词错误率从原始音频的 23.12% 降到 5.82%，只加约 25 毫秒延迟（厂商口径）。价格：榜单页未披露免费额度（截至撰写时），接入前确认计费。适合谁：做语音 agent、会议转写、客服质检的人；先拿自己最吵的录音实测再决定。<a href="https://huntmonitor.co/day/2026-12-15/">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_6">🐑 今日羊毛</h2>
+<h3 id="groq-1000">Groq 免费档：每天 1000 次请求，不绑卡</h3>
+<p>一句话：Groq 免费计划不绑卡，gpt-oss-120b、gpt-oss-20b、qwen3.8-27b 等模型每分钟 30 次、每天 1000 次请求、每天 20 万 token（12 月 5 日核查在架，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key 直接调，缓存 token 不计入限额；具体限额以你账号的 Limits 页为准。<a href="https://startupcredits.fyi/blog/free-llm-api/">参考汇总</a></li>
+<li><strong>有效期</strong>：免费计划常驻，每日重置</li>
+<li><strong>适合谁</strong>：要低延迟跑分类、摘要、语音转写的人；官方称不留存推理输入输出</li>
+</ul>
+<h3 id="glm-flash-0">智谱 GLM Flash 系列：$0 免费模型，不绑卡</h3>
+<p>一句话：Z.ai（智谱）的 GLM-4.7-Flash、GLM-4.5-Flash、GLM-4.6V-Flash 标价 $0，不绑卡开通（11–12 月核查在架，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，把日常问答、轻量 agent 任务先挂在 Flash 上，旗舰模型的钱省下来用在刀刃上。<a href="https://inferencehub.org/articles/how-to-get-free-ai-api-key-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：免费模型常驻，规则以官网为准</li>
+<li><strong>适合谁</strong>：国内开发者零成本试 GLM 生态、给产品加免费档兜底的人</li>
+</ul>
+<h3 id="kilo-ai-gateway-200">Kilo AI Gateway：免注册先用，免费模型每小时 200 次</h3>
+<p>一句话：Kilo AI Gateway 的免费模型允许匿名使用，每 IP 每小时 200 次请求，含 Nemotron 3.5 Super VL 等模型，不绑卡（12 月核查在架，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用注册就能先调通链路，验证完再决定要不要拿 key 长期用。<a href="https://github.com/RitOnchain/awesome-free-ai-apis">参考汇总</a></li>
+<li><strong>有效期</strong>：免费层常驻，限额以官网为准</li>
+<li><strong>适合谁</strong>：想五分钟验证一个想法的独立开发者；匿名额度别押生产</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="openaiplugins">openai/plugins</h3>
+<p>一句话介绍：OpenAI 官方的 Codex 插件示例仓库，展示插件结构、配置文件写法和 marketplace 设置。解决什么问题：想给 Codex 写插件的人之前只能猜格式，现在有官方样板照抄。⭐ 约 9,726、单日新增约 621（截至撰写时），是昨日 GitHub 热门第一。适合：要把团队内部工具做成 Codex 插件分发的人。<a href="https://github.com/openai/plugins">项目地址</a></p>
+<h3 id="danieldaeschlerusty-teams">danieldaeschle/rusty-teams</h3>
+<p>一句话介绍：用 Rust 写的原生 Microsoft Teams 聊天客户端，支持 Windows、Linux、macOS，工作账号直接登录。解决什么问题：官方 Teams 客户端臃肿、吃内存，这个是轻量替代。⭐ 约 2,406、单日新增约 830（截至撰写时）。适合：被迫用 Teams 又受够 Electron 的人；非官方客户端，登录前先想清公司合规政策。<a href="https://reporadar.spreix.com/reports/daily/2026-12-16">参考汇总</a></p>
+<h3 id="horizon-rusthorizon">horizon-rust/horizon</h3>
+<p>一句话介绍：用 Rust 从零重写 Minecraft Java 版 26.3，用 281 个差分测试框架和原版逐项对拍验证。解决什么问题：证明大型游戏逻辑能被完整移植并自动验证一致性。⭐ 约 14,717、单日新增约 1,040（截至撰写时）。适合：看重构与差分测试方法论的人，这套对拍思路搬到业务系统迁移上一样成立。<a href="https://blog.mpdev.dev/en/artigo/github-trending-ai-agency-infrastructure-dec16-2026">参考汇总</a></p>
+<h3 id="zanerispassenger">Zaneris/passenger</h3>
+<p>一句话介绍：免费开源的 C#/.NET IDE，基于 Avalonia，跑在 Windows、macOS、Linux 上，带 Roslyn 驱动的编辑器。解决什么问题：.NET 开发者在非 Windows 平台上缺一个像样的原生 IDE。⭐ 约 1,818、单日新增约 521（截至撰写时）。适合：在 Mac/Linux 上写 .NET、又不想用臃肿方案的人，先拿小项目试调试和补全。<a href="https://blog.mpdev.dev/en/artigo/github-trending-ai-agency-infrastructure-dec16-2026">参考汇总</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="fishaudiorealtime1-mini-atd">fishaudio/realtime1-mini-atd：实时语音里判断「该谁说话了」</h3>
+<p>是什么：开放权重的流式模型，专门检测实时语音对话中的话轮切换（turn-taking），昨日 HF 热门前列（截至撰写时）。能干嘛：给语音 agent 做打断与接话的判断层，解决「抢话」和「冷场」——正好和今天 Gemini Duplex 的全双工是同一道题的开源解法。适合谁：自建语音 agent、想把话轮判断握在自己手里的人；下载量与点赞以模型页为准，先看延迟指标再集成。<a href="https://weights.mi3.dev/en/issues/2026-12-16">参考汇总</a></p>
+<h3 id="sandflowdust-research-v1-9b-3d">Sandflow/dust-research-v1-9b：把图片或文字变成可编辑的 3D 程序</h3>
+<p>是什么：9B 开放权重模型，把图像或文本转成 Sand3D Python 写的可编辑 3D 程序，部件有名字、有真实尺寸，昨日 HF 热门前列（截至撰写时）。能干嘛：生成的不是死网格，是能改参数的代码——作者称其刚性 F1 分数高于他们测过的其他开放模型（厂商自报）。适合谁：做 3D 资产管线、CAD 辅助生成的人；先拿自己的图测尺寸准确性再进流程。<a href="https://weights.mi3.dev/en/issues/2026-12-16">参考汇总</a></p>
+<h2 id="openaiplugins_1">🛠️ 值得一试的工具：openai/plugins</h2>
+<p>是什么：OpenAI 官方 Codex 插件示例仓库，插件结构、配置、marketplace 设置都有可运行的样板。解决什么痛点：给编码 agent 做内部插件时格式全靠猜，猜错一次调试半天。免费额度：开源免费，⭐ 约 9,726（截至撰写时）。</p>
+<p>** verdict：** 值得试——官方样板就是最快的文档，照着把团队的 lint、部署、查日志做成插件分发，比在群里发提示词靠谱得多；先抄一个最小插件跑通，再往里加东西。</p>
+<h2 id="3-claude-code-mcp-agent">🎓 3 分钟小教程：给 Claude Code 开 MCP 事件订阅，顺手调子 agent 上限</h2>
+<p><strong>前置条件</strong>：Claude Code 已升到 2.1.349，Pro/Max/Ultra 付费档；有一个会发事件的 MCP 服务器（比如构建系统）。</p>
+<ol>
+<li>升级后在会话里按文档开启 MCP 服务器事件订阅（抢先 beta，需主动 opt-in），把构建完成、测试失败这类事件接进来，agent 不再轮询等结果。</li>
+<li>子 agent 并发默认涨到 64，机器内存小或想省额度时，在启动环境里设 <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=16</code> 之类的值压回去。</li>
+<li>顺手设 <code>CLAUDE_CODE_WEB_SEARCH_MODEL</code> 指定跑网页搜索的模型，把搜索摘要的成本和质量分开控制；升级后核对一遍自己的成本统计，<code>cost_usd</code> 现在按每次尝试单独记。</li>
+</ol>
+<p><strong>预期效果</strong>：长任务从「agent 反复问好了没」变成「事件推过来再继续」，并发和搜索成本都在自己手里；事件订阅还是 beta，先在非关键仓库试一周。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-16-daily.html">AI 码力日报 · 2026年12月16日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-16-daily.html">AI 码力日报 · 2026年12月16日</a></li>
+<li><a href="../posts/2026-12-15-daily.html">AI 码力日报 · 2026年12月15日</a></li>
+<li><a href="../posts/2026-12-14-daily.html">AI 码力日报 · 2026年12月14日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
