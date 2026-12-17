@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月18日 - AI 码力日报</title>
+<meta name="description" content="Replit 买下 Cline，托管账号 1 月 15 日关停；Mistral 5 开源权重放出，95B 的 Nano 单卡能跑；Anthropic 听写进所有 App，还拿 1 亿美元悬赏验证生物猜想；Google 为儿童 Gemini 认罚 10 亿美元。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-18-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-18.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月18日","description":"Replit 买下 Cline，托管账号 1 月 15 日关停；Mistral 5 开源权重放出，95B 的 Nano 单卡能跑；Anthropic 听写进所有 App，还拿 1 亿美元悬赏验证生物猜想；Google 为儿童 Gemini 认罚 10 亿美元。","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-18-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-18.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月18日</h1>
+    <div class="meta"><time>2026-12-18</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-18.svg" alt="AI 码力日报 · 2026年12月18日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Replit 12 月 16 日宣布收购开源编码 agent Cline（1500 万+ 下载、日活 10 万+，截至撰写时）：代码继续 Apache 2.0，但 Cline 托管账号、credits 和 ClinePass 2027 年 1 月 15 日停用，用它的人现在就该切自己的 key。</li>
+<li>Mistral 12 月 17 日放出 Mistral 5 Flash（422B/激活 24B）和 Nano（95B/激活 6.7B）开源权重预览，与 NVIDIA 联合预训练，1M 上下文；Nano 一张 H100/H200 就能跑，Flash 的厂商自报分只比 DeepSeek V4.1 Flash 低 0.2。</li>
+<li>Anthropic 一天两件大事：Claude 桌面端 quick write 听写进几乎任何 App（听写语言 23→60 种）；Claude Conjectures 公布数百条生物候选发现，拿出最高 1 亿美元资助外部实验室逐条验真。</li>
+<li>Google 同意为「默认给 13 岁以下孩子开 Gemini」付 10 亿美元 FTC 和解金（待法院批准），学校和家长将能选一个没有 AI Overviews、AI Mode 和 Lens 的搜索。</li>
+<li>OpenAI 说，全球前 1000 网站对 ChatGPT agent 的拦截率 11 月几周内降了一半多；它正在做「这个 agent 代表真人」的授权信号，还在和 Shopify 谈结账审批。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="replit-cline-30">Replit 买下 Cline：工具还在，你的账号只剩 30 天</h3>
+<p>用 Cline 的人今天就动手：Replit 12 月 16 日宣布收购 Cline，称这是它第四次、也是最大的一次收购，全队立即加入。Cline 起源于 2024 年 6 月的黑客松，下载超 1500 万、日活超 10 万（Replit 公告口径，截至撰写时），Samsung、SAP、Oracle 的工程团队都在用。关键在时间表：12 月 16 日起新注册已关、不能再买 credits 或开 ClinePass、自动续费停、Cloud 任务下线；2027 年 1 月 15 日 credits 和 ClinePass 彻底停用并从 provider 列表消失，还指向它的任务会直接报错让你换 provider；2 月 12 日账号数据删除。代码继续 Apache 2.0，VS Code/JetBrains 插件、CLI、桌面端都能接自己的 API key、Claude/ChatGPT 套餐、OpenRouter 或本地模型——同日发的 v4.1.29 和 CLI v3.0.77 还加了本地模型支持。收购价未披露，媒体报的全股票、约 1.1 亿美元估值只是报道口径。<span class="judge-label">我的判断</span>：Replit 买的是 Cline 的本地/私有化部署能力，补它云平台进企业的短板；对个人用户，教训很直白——托管额度是租来的，自己的 key 才是自己的。<a href="https://aifrontierpost.com/articles/replit-acquires-cline-hosted-credits-end-january-15-dec16/">原文链接</a></p>
+<h3 id="mistral-5-95b-422b-deepseek">Mistral 5 开源权重：95B 单卡跑，422B 贴着 DeepSeek 打</h3>
+<p>想自己部署强模型的人看这条：Mistral 12 月 17 日发布 Mistral 5 Flash 与 Nano 预览版（代号 NemoChonk），与 NVIDIA 通过 Nemotron Coalition 联合预训练，都是 MoE、文本+图像输入、1M 上下文、三档推理强度。Flash 总参 422.1B、激活 24.1B，权重约 258GB，要 8×H100、4×H200 或 2×B200/B300；Nano 总参 95.2B、激活 6.7B，MXFP4 约 63GB，官方说单张 H100/H200 能跑。托管价很凶：Flash $0.21/$0.60 每百万 token（输入/输出），Nano 正好半价。跑分是 Mistral 模型卡自报、尚无独立复现（截至撰写时）：Artificial Analysis Intelligence Index v5.0.2 上 Flash（max）40.4，DeepSeek V4.1 Flash 1214 是 40.6、Amazon Ergo 38.0、GLM-5.3 31.3；Nano 35.7，高于 Inkling 2 Small 的 30.7 和 Qwen3.8-Flash-Next 的 28.2。两个坑先说清：一是首日部署要用 Mistral 自己的 vLLM fork，不是上游 vLLM；二是许可证是改过的 MIT——自己用、改、部署都行，但做模型即服务对外卖、或集团年收入超 10 亿美元，必须另签商业许可。我的看法：Nano 是这代最值得单卡用户实测的开源权重，先拿自己的任务验分，再谈上生产。<a href="https://gpujournal.ai/story/mistral-5-flash-nano-nemochonk-open-weights-dec-17">原文链接</a></p>
+<h3 id="anthropicclaude-app">Anthropic：Claude 听写进所有 App，语音模式语言翻三倍</h3>
+<p>每天打字打到手酸的人直接受益：Anthropic 12 月 17 日在 Claude 桌面端 beta 上线 quick write——按住快捷键就能往几乎任何 App 或网站里听写，也能让 Claude 起草、改写回复。隐私细节写得很清楚：只在按住快捷键时监听、不存音频，但请求和整理后的文本会存下来。同步上线的还有实时翻译 beta：两个人共用一部手机，Claude 出声互译。语言覆盖大扩：听写从 23 种扩到 60 种，语音模式从 15 种扩到 50 种（非英语为 beta）；语音模式里现在还能直接让 Claude 干活，比如做幻灯片、更新表格。<span class="judge-label">我的判断</span>：这不是又一个语音玩具，是把 Claude 从「打开一个窗口聊天」推进到「在你正在用的软件里干活」——和昨天它把 Word 修订做成可审清单是同一个方向。<a href="https://www.reuters.com/technology/anthropic-rolls-out-dictation-tool-desktop-expands-language-support-2026-12-17/">原文链接</a></p>
+<h3 id="anthropic-1">Anthropic 拿 1 亿美元悬赏：数百条生物猜想，谁来验真谁拿钱</h3>
+<p>这条跟写代码没直接关系，但跟「agent 群能干嘛」关系很大：Anthropic 12 月 17 日发布 Claude Conjectures——数百条分子生物学候选发现的开放目录（报道口径约 270 条），是它用数千个 Claude agent 扫了两个月公开基因组与蛋白质数据、从数万条候选里筛出来的。Anthropic 把话说得很克制：「猜想」指证据强但未经实验确认，有些注定是错的、有些可能早已被人知道；它自己的实验室对其中 4 条有初步证据，包括一套叫 FRIDGE 的疑似新型基因编辑酶。配套的是最高 1 亿美元资助：每个入选项目给 12 万美元现金加 10 万美元 Claude credits，一条猜想一个项目，申请已开放、2027 年 1 月第一周开始评审。还顺手开源了蛋白质形状比对工具 VIA-align。方法论值得抄：海量筛选交给 agent 群、人类只验 top 候选、再用真金白银买外部验证——搬到代码审计和文献综述上完全成立。<a href="https://dailyai.com/2026/12/anthropic-claude-conjectures-biology-100m-grants/">原文链接</a></p>
+<h3 id="googlegemini-decision-2-agent">Google：Gemini Decision 2，不生成文本，专门替 agent 做判断</h3>
+<p>做 agent 路由、审核、分类的人看：Google 12 月 17 日前后发布 Gemini Decision 2，能对固定问题集打分，单次请求吃最高 256K token 的文本、视频和 PDF 输入，已在 Google AI Studio 可用、企业版公开预览。Product Hunt 当日榜单称它在 AA Decision Index 并列第一（截至撰写时）。这类「决策模型」最近扎堆出现：NVIDIA 前两天刚放出开源的 Nemotron 3.5 Decision，今天 Mistral 又发了通用模型——思路是同一个：agent 流程里大量小判断（选哪条路、过不过审、归哪一类）不该让大模型生成一段话来回答，直接给概率又快又便宜。我的建议：把你流程里「让 LLM 回答是/否」的地方盘一遍，那些正是决策模型的活。<a href="https://ai.info/daily/2026-12-17">参考汇总</a></p>
+<h3 id="google-10-gemini-coppa">Google 认罚 10 亿美元：默认给孩子开 Gemini，代价是史上最大 COPPA 罚单</h3>
+<p>做面向未成年人产品的人，这条是判例级的：FTC 12 月 16 日宣布 Google 同意付 10 亿美元和解，指控它 2025 年 5 月在未通知家长、未取得可验证同意的情况下，默认给 13 岁以下受监管账号开启 Gemini，并把 Gemini 聊天功能塞进儿童搜索且不给家长关闭。FTC 称这是儿童隐私规则下有史以来最大一笔。注意状态：这是已提交法院的拟议和解令，法官批准签字后才生效，Google 既未承认也未否认指控。条款包括：家长可关 Gemini、新儿童账号开启前要家长同意、给 13 岁以下提供无聊天模式的搜索、删除未经同意收集的儿童 Gemini 数据。Google 同日表态：未来几个月全球 K-12 学校管理员和家长（经 Family Link）能选一个没有 AI Overviews、AI Mode、Lens 的搜索，保留网页/图片/视频/新闻/图书标签。教训一句话：AI 功能默认开，开关和同意必须跟上，尤其对孩子。<a href="https://techailatest.news/ai-policy/google-1-billion-ftc-gemini-children-privacy">原文链接</a></p>
+<h3 id="openai-chatgpt-agent">OpenAI：网站对 ChatGPT agent 的拦截率降了一半多</h3>
+<p>做电商和表单类网站的人注意：OpenAI 应用平台负责人 Glen Coates 透露，11 月几周内全球前 1000 网站对 ChatGPT agent 的拦截率下降了一半多（未公布起止具体数字，截至撰写时）。OpenAI 正在做一套信号机制，向网站证明来访的 agent 是经真人用户授权、来办正事（比如购物）的，并已在和 Shopify 谈结账审批环节。背景是 AI 购物 agent 正在起量，McKinsey 估计到 2030 年美国 AI 购物将产生约 1 万亿美元经济活动。我的看法：agent 流量从「爬虫该拦」变成「授权用户该放行」，网站侧迟早要做分级——现在把 robots 和风控策略里「一刀切拦 AI」改成「认授权信号」，是迟早的功课。<a href="https://aifeed.cc/article/20261217/openai-more-websites-now-allow-chatgpt-agents-with-block-rates-at-top-sites">原文链接</a></p>
+<h3 id="metamuse-video-2-30-api-8">Meta：Muse Video 2 能出 30 秒带声视频，API 每秒 8 美分</h3>
+<p>做短视频和广告素材的人算笔账：Meta 12 月 16 日发布 Muse Video 2 和 Muse Image 2，称是它最强的视频/图像生成编辑模型，正在 Muse、Instagram、Edits、WhatsApp、Messenger 滚动上线。Video 2 单条最长 30 秒、音频与画面同步，能续写延长、保持角色与场景一致；Image 2 主打人像、产品、海报的写实生成与编辑。开发者可通过 Meta Model API 和 Muse Code 调用：Image 2 每张 $0.01，Video 2 每秒 $0.08（生成和输入同价，12 月 17 日核查定价页，截至撰写时）——一条 30 秒视频就是 $2.40。生成内容带 Content Seal 隐形水印。<span class="judge-label">我的判断</span>：价格不算便宜，胜在分发——它直接长在 WhatsApp 和 Instagram 里；做素材工具的人，API 先小批量试质量，别被「榜单第一」的说法带着跑。<a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/amp/">原文链接</a></p>
+<h3 id="nvidiaauto-ontology-agent">NVIDIA：Auto-Ontology，让 agent 先懂你的表结构再查数</h3>
+<p>做数据 agent 的人看：NVIDIA 12 月 17 日发布 Auto-Ontology，首个场景是结构化数据分析——把数据库的本体（表、字段、口径定义）整理成 agent 能用的上下文，通过 MCP 或 REST API 提供。它带四个开源工具包，Build 能从数据库元数据生成本体草稿供专家评审，定义可以走认证流程。NVIDIA 自报其 openJiuwen DataSwarm 配 GPT-6.2-Sol 在 BIRD-Interact 上以 27.6% 成功率排第一（厂商口径，未独立复现）。说人话：Text-to-SQL 最大的坑不是模型不会写 SQL，是不知道你公司的「活跃用户」到底怎么算；把口径做成可评审、可版本化的本体层，这个方向我认同。<a href="https://tensorjournal.com/en/news/nvidia-auto-ontology-analytics">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="opencode-260-electron-rust">OpenCode 2.6.0：扔掉 Electron，桌面端用 Rust 重写</h3>
+<p>用 OpenCode 的值得升：2.6.0（12 月 17 日，同日还有修 Web UI 的 2.6.1）把桌面端从 Electron+SolidJS 换成 Rust 上的 Rune 运行时，官方称最高快 100 倍、内存低至 CPU 渲染 40MB/GPU 渲染 90MB（Windows 任务管理器口径，不含 server 进程）、安装包小最多 40%，启动不再拉起 Chromium；v2.5.1 的设置、标签、草稿、插件自动迁移，浏览器里也能跑同一个 App。行为变化要注意：1M 上下文的 Claude 模型自动压缩点从约 850k 提前到约 367k（对齐 Anthropic 默认），长会话会更早压缩、也更省钱；子 agent 默认可嵌套两层。破坏性变更：旧 Electron GUI 插件要迁到新的 Psychoscript 插件格式，beta 桌面渠道退役；桌面端要求 macOS 13+、Windows 10 1803+ 或 Linux glibc 2.31+。<a href="https://opencode.ai/changelog?area=desktop">更新日志</a></p>
+<h3 id="sign-in-with-claude-gh-cli-tokencopilot-xcode">Sign in with Claude 开给插件、gh CLI 默认短效 token、Copilot 进 Xcode 正式版</h3>
+<p>三条小的打包说：Anthropic 12 月 16 日的平台更新把 Sign in with Claude 以 beta 开给 22 个插件——在 Claude Console 建登录应用、最多 10 个测试用户、再提交审核发布，不用再申请准入；GitHub CLI 2.108 起浏览器登录默认请求会过期的 OAuth token 并自动刷新，泄漏的长期凭证风险小一截；GitHub Copilot 在 Xcode 27.3 里正式可用（所有 Copilot 套餐，Xcode 设置 &gt; Intelligence 里开），不用再装 beta。顺带 Google 发了 ADK for Java 2.0：图式工作流、模型不能跳过的确定性检查、限次重试和人工审批节点，Java 17+ 的 agent 团队可以看看。<a href="https://opentools.ai/news/ai-tool-updates-december-17-am-sign-in-with-claude-plugins">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-1786-annas-archive">HN 1786 分：Anna's Archive 要结束了</h3>
+<p>昨天 HN 榜首不是模型，是「The end of Anna's Archive」，1786 分、398 条评论（截至撰写时）。讨论核心很拧巴：一边是版权与作者权益，一边是「绝版书和论文到底该由谁保存」。对开发者更实际的一层是：不少人拿它当文献和数据集的最后兜底，它一关，很多工作流的引用链会断。我站保存派，但得承认靠灰色渠道保存本身就是问题。<a href="https://news.ycombinator.com?hah">原帖汇总</a></p>
+<h3 id="hn-534-openskyskydive">HN 534 分：OpenSky，Skydive 的开源平替一天涨了两千多星</h3>
+<p>OpenAI 的 Skydive（语音/文字操控 Mac）刚上线，开源平替 OpenSky 就冲上 HN，534 分、139 条评论（截至撰写时），star 一天从约 1164 涨到 3430。卖点是跨 macOS/Windows/Linux、能接 ChatGPT 或 Gemini Live、也能用 Ollama+Whisper 完全离线跑。评论区共识：桌面 agent 的需求是真的，但「把屏幕和鼠标交给云端」这事，很多人宁可自己托管。细节见下面 GitHub 栏目。<a href="https://github.com/blka/daily-hackernews/issues/665">原帖汇总</a></p>
+<h3 id="hn-529-fastai-ai">HN 529 分：fast.ai 说，AI 正在拆掉几十年「如何解题」的研究</h3>
+<p>fast.ai 发文《AI undermines decades of research on effective problem solving》，HN 529 分、218 条评论（截至撰写时）。核心观点：过去几十年问题求解研究默认「找到问题、定义问题」是人的活、求解是机器的活；现在模型连找问题都开始接管，研究框架的地基在动。评论区吵的是：这是解放，还是把判断力也外包了。我觉得对写代码的人翻译过来就是：需求定义正在变成最值钱、也最不能外包的那部分。<a href="https://github.com/blka/daily-hackernews/issues/665">原帖汇总</a></p>
+<h3 id="hn-509-allstate-ai">HN 509 分：Allstate 说自己正被 AI 工具近乎不间断地攻击</h3>
+<p>保险公司 Allstate 公开说它正遭受 AI 工具近乎持续的攻击，HN 509 分、377 条评论（截至撰写时）。讨论集中在攻防成本不对称：攻击方用 agent 批量试，防守方得逐条甄别；以及昨天 Google 把最强攻击模型 Titanium 关进审查名单，到底是保护防御方，还是让防御方更弱。做安全的人，这条和 Titanium 那条要连着看。<a href="https://github.com/blka/daily-hackernews/issues/665">原帖汇总</a></p>
+<h3 id="hn-161-opus-55-atlas">HN 161 分：问 Opus 5.5 怎么在华为 Atlas 上跑本地模型，触发了安全拦截</h3>
+<p>一位用户问 Opus 5.5：两张华为 Atlas 300i（合计 192GB 显存）跑本地模型要什么驱动、什么硬件、能跑多快，结果被模型的安全机制拦了，HN 161 分、74 条评论（截至撰写时）。评论区火气很大：这是正经的本地部署问题，不是武器图纸。我的看法：安全分类器误伤正常开发问题，代价是用户转头去用开源模型——厂商自己算这笔账。<a href="https://github.com/blka/daily-hackernews/issues/665">原帖汇总</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="layerpxproduct-hunt">LayerPx：把乱糟糟的想法变成计划树，Product Hunt 昨日第一</h3>
+<p>是什么：LayerPx 拿下 12 月 17 日 Product Hunt 第一（截至撰写时），把零散想法整理成一棵可执行的计划树，个人和团队都能用。解决什么问题：脑暴完一堆碎片、不知道先干哪个——它负责把碎片挂成有层级的计划。价格：榜单页未披露免费额度（截至撰写时），注册前去官网确认。适合谁：独立开发者和带小团队的人；先拿一个真实项目试它拆得对不对，拆错了比不拆更浪费时间。<a href="https://www.producthunt.com/leaderboard/daily/2026/12/17/all">原文链接</a></p>
+<h3 id="vocci-claude-codex">Vocci：把对话直接变成 Claude / Codex 的任务</h3>
+<p>是什么：Vocci 在 12 月 17 日 Product Hunt 榜上靠前（截至撰写时），把会议或聊天对话转成给 Claude 或 Codex 执行的任务。解决什么问题：会上说好的事，散会还要手动整理成 prompt 喂给 agent，这一步它替你做了。价格：榜单页未披露免费额度（截至撰写时）。适合谁：天天开会又天天使唤编码 agent 的人；提醒一句，对话里涉及的密钥和内部信息，先确认它怎么处理再喂。<a href="https://orangebot.ai/product-hunt-today">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="gemini-mac">Gemini Mac 版电脑操控免费了：后台点、打字、填表</h3>
+<p>一句话：Gemini App for Mac 的 computer use 功能 12 月 17 日起免费，能在后台跨文件、App 和网页替你点击、打字、填表，不占你的屏幕（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：装 Gemini Mac 版，登录后直接把任务丢给它；Windows 版同日加了 Alt+G 全局 mini chat。<a href="https://aisidaily.com/daily/ai-daily-2026-12-17/">参考汇总</a></li>
+<li><strong>有效期</strong>：免费政策刚宣布，以 App 内为准</li>
+<li><strong>适合谁</strong>：Mac 用户想白嫖桌面 agent 的；涉及账号和支付的操作，自己盯着它做</li>
+</ul>
+<h3 id="modelscope-2000-api">阿里云 ModelScope 魔搭：每天 2000 次免费 API 调用</h3>
+<p>一句话：ModelScope 提供每天合计 2000 次、单模型每天最多 500 次的免费调用，含 DeepSeek-V4 Pro/Flash、Qwen3.5-397B-A17B、GLM-5.2、MiniMax-M3 等模型，不绑卡（11 月核查在架，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：用阿里云账号开通，需要实名认证（大陆手机号或护照）；把日常任务先挂免费额度，旗舰模型的钱省下来。<a href="https://noryvello.github.io/free-and-paid-ai-apis/">参考汇总</a></li>
+<li><strong>有效期</strong>：免费额度常驻，每日重置，规则以官网为准</li>
+<li><strong>适合谁</strong>：国内开发者零成本试国产大模型、给产品加免费档兜底的人</li>
+</ul>
+<h3 id="sambanova-20">SambaNova 免费档：每模型每天 20 次，不绑卡</h3>
+<p>一句话：SambaNova Cloud 免费档不绑卡，gpt-oss-120b、gemma-4-31B-it 等模型每分钟 20 次、每天 20 次、每天 20 万 token（12 月 5 日核查在架，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key 直接调；注意免费档只在未绑定支付方式时适用，绑了卡就没了。<a href="https://startupcredits.fyi/blog/free-llm-api/">参考汇总</a></li>
+<li><strong>有效期</strong>：免费计划常驻，每日重置</li>
+<li><strong>适合谁</strong>：想低成本试 gpt-oss-120b 的人；每天 20 次只够验证想法，别押生产</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="saadkamalopensky">saadkamal/opensky</h3>
+<p>一句话介绍：OpenAI Skydive 的开源平替，说话或打字就能操控桌面。解决什么问题：桌面 agent 不想交给云端——它跨 macOS/Windows/Linux，能接 ChatGPT、Gemini Live，也能用 Ollama+Whisper 全离线。⭐ 约 3430（一天涨约 2266，截至撰写时）。适合：想自己托管桌面 agent、或研究 computer use 实现的人；给它鼠标权限前先想清楚。<a href="https://github.com/saadkamal/opensky">项目地址</a></p>
+<h3 id="shanraisshanclaude-code-best-practice">shanraisshan/claude-code-best-practice</h3>
+<p>一句话介绍：Claude Code 使用最佳实践指南，副标题「从 vibe coding 到 agentic engineering」。解决什么问题：工具会装、不会用——把社区验证过的流程、配置和避坑整理成一本可照抄的手册。⭐ 约 7.2 万（截至撰写时）。适合：刚把 Claude Code 用进日常、想从「随缘提问」升级到「有流程地使唤 agent」的人。<a href="https://tcdock.com/en/digest/2026-12-17">项目地址</a></p>
+<h3 id="jamwithaiproduction-agentic-rag-course">jamwithai/production-agentic-rag-course</h3>
+<p>一句话介绍：生产级 agentic RAG 课程，带你做一个 arXiv 论文助手。解决什么问题：RAG demo 好做、上线难——课程按生产标准讲检索、agent 编排和评估。⭐ 昨日新增约 173（截至撰写时）。适合：想把 RAG 从玩具做成产品的人；先看目录再决定要不要跟练。<a href="https://startupcorners.com/digest/devtools-digest-2026-12-17">项目地址</a></p>
+<h3 id="ardia-browserardia">ardia-browser/ardia</h3>
+<p>一句话介绍：免费开源的 Chromium 浏览器，Arc 式侧边栏、内置 uBlock Origin，还带给 agent 用的 CLI。解决什么问题：人用的浏览器和 agent 用的浏览器一直是两套，它想合成一套，桌面移动都有。⭐ 昨日新增约 166（截至撰写时）。适合：想让 agent 在自己登录态里干活、又不想把账号交给云端浏览器的人；新浏览器先拿小号试。<a href="https://startupcorners.com/digest/devtools-digest-2026-12-17">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="mistralainemochonk-nano-95b-a7b-preview">mistralai/NemoChonk-Nano-95B-A7B-Preview</h3>
+<p>是什么：Mistral 5 Nano 的开源权重，95.2B 总参、6.7B 激活，MXFP4 约 63GB，1M 上下文、图文输入。能干嘛：官方说单张 H100/H200 能跑，是这批新权重里个人和中小团队最够得着的一个；部署首日要用 Mistral 的 vLLM fork。下载量/点赞：上线首日约 506 个点赞（截至撰写时）。适合谁：有单卡服务器、想本地跑强模型的人；许可证的模型即服务限制先读完再对外卖。<a href="https://upcurrent.dev/daily/2026-12-17.html">模型链接</a></p>
+<h3 id="googlemagenta-realtime-3">google/magenta-realtime-3</h3>
+<p>是什么：Google Magenta 的实时音乐生成模型。能干嘛：实时生成和互动音乐，适合做乐器类 App、直播配乐和互动装置；本地跑还是 API 调以模型卡为准。下载量/点赞：约 2.1 万下载、634 个点赞（截至撰写时）。适合谁：做音乐工具和互动体验的人；先听官方 demo 再决定要不要下载权重。<a href="https://github.com/datnguyenquy94/news-radar/issues/1414">参考汇总</a></p>
+<h2 id="opensky">🛠️ 值得一试的工具：OpenSky</h2>
+<p>是什么：开源桌面 agent，语音或文字下指令，它看屏幕、点鼠标、打字，跨 macOS/Windows/Linux，可接云端模型也可全离线（Ollama+Whisper）。解决什么痛点：Skydive 这类桌面操控好用，但把屏幕和操作权交给云端，很多人不放心；OpenSky 把选择权还给你。免费额度：开源免费，成本只有你接的模型（离线跑则为零）。</p>
+<p><strong>verdict：观望</strong>——方向对、涨星猛，但桌面 agent 给错一次权限的代价是真金白银；先在虚拟机或小号环境里试，别一上来就给它你的主账号和支付页面。</p>
+<h2 id="3-cline-provider-key">🎓 3 分钟小教程：Cline 托管账号关停前，把 provider 切到自己的 key</h2>
+<p><strong>前置条件</strong>：装有 Cline（VS Code/JetBrains 插件、CLI 或桌面端），手头有一个自己的模型来源：API key、Claude/ChatGPT 套餐、OpenRouter，或本地模型。</p>
+<ol>
+<li>先升级到最新版（v4.1.29 / CLI v3.0.77 起支持本地模型），避免旧版本在 1 月 15 日后还指向已消失的 Cline provider。</li>
+<li>在 Cline 设置里把 provider 从 Cline credits / ClinePass 换成你自己的来源，填好 key 或连上本地模型，随便跑一个小任务验证能通。</li>
+<li>把配置和重要任务记录导出备份——账号数据 2027 年 2 月 12 日删除，删了就找不回来；ClinePass 用户留意官方说的一月免费 Replit Pro 券。</li>
+</ol>
+<p><strong>预期效果</strong>：1 月 15 日托管停用那天你的工作流无感切换，任务不会因为 provider 消失而报错；以后模型账单走自己的账户，额度自己说了算。</p>
+<h2 id="top-5">🏆 本周 Top 5</h2>
+<ol>
+<li><strong>GPT-6.3 Astra 发布</strong>——能连干一天多、原生听声音看视频，Plus 额度翻 3 倍，本周所有讨论的源头。<a href="https://community.openai.com/t/introducing-gpt-6-3-astra-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732">原文</a></li>
+<li><strong>DeepSeek Flash 换成 1214 版</strong>——价格不变、权重 MIT 上架，HN 冲到近 1500 分，开源阵营本周最强一击。<a href="https://aifrontierpost.com/articles/deepseek-v4-1-flash-1214-update-live-api/">原文</a></li>
+<li><strong>四州起诉要求叫停高风险模型训练</strong>——不索赔只要禁令，还要法院配比算力；规则由谁定，这周吵到法庭上。<a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/">原文</a></li>
+<li><strong>Google Gemini Titanium</strong>——最强攻击模型只给审查过的安全团队，48 小时挖出 100 多个零日；防御方先拿钥匙。<a href="https://www.sumtok.com/en/news/google-gemini-titanium-cyber-model-fairwind-beacon-vetted-partners">原文</a></li>
+<li><strong>字节大模型 ARR 破 500 亿</strong>——豆包日均 token 调用超 400 万亿，国内企业级 AI 的钱已经真金白银在流动。<a href="https://www.ithome.com/1/042/722.htm">原文</a></li>
+</ol>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-17-daily.html">AI 码力日报 · 2026年12月17日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-17-daily.html">AI 码力日报 · 2026年12月17日</a></li>
+<li><a href="../posts/2026-12-16-daily.html">AI 码力日报 · 2026年12月16日</a></li>
+<li><a href="../posts/2026-12-15-daily.html">AI 码力日报 · 2026年12月15日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
