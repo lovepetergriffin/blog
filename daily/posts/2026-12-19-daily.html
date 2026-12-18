@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月19日 - AI 码力日报</title>
+<meta name="description" content="Google 发 Gemini Helium：同价、快一截，专给 subagent 干活；OpenAI GPT-Live-1.2 让 ChatGPT 边看边聊；Claude Sheets 和白板免费了；Perplexity 也下场做编码 agent；Kimi K3 昨天正式下架。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-19-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-19.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月19日","description":"Google 发 Gemini Helium：同价、快一截，专给 subagent 干活；OpenAI GPT-Live-1.2 让 ChatGPT 边看边聊；Claude Sheets 和白板免费了；Perplexity 也下场做编码 agent；Kimi K3 昨天正式下架。","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-19-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-19.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月19日</h1>
+    <div class="meta"><time>2026-12-19</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-19.svg" alt="AI 码力日报 · 2026年12月19日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Google 12 月 18 日发布 Gemini Helium，接替只活了一个月的 Hydrogen：价格不变（$1.50/$7.50 每百万 token，截至撰写时），1M 上下文，五档思考强度，定位就是给大模型当并行 subagent 干脏活。</li>
+<li>OpenAI 同日发布 GPT-Live-1.2：ChatGPT 语音模式现在能边听、边说、边看摄像头和手机屏幕，付费档默认启用，API 每分钟 $0.05、带视频 $0.07；但系统卡自曝有害回应有所回升，1 月初要发修复版。</li>
+<li>Anthropic 把 Claude Sheets 和 Whiteboards 转正并下放到免费版，Motion 给 Team/Enterprise；企业版 1 月 6 日起默认开启，不想开的管理员现在就得去关。</li>
+<li>Perplexity 正式下场做编码 agent：Perplexity for Engineering 能中途换模型、一个写一个审，官方称 Artificial Analysis 编码 agent 指数 60.2 分，压 GitHub Copilot 0.1 分。</li>
+<li>Kimi 的 2.8 万亿参数旗舰 K3 昨天从 App 和 Kimi Code 下架，上线不到 5 个月；首款 Flash 模型在路上——国产旗舰的账，算不过来了。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="google-gemini-helium-subagent">Google Gemini Helium：同价换代，专给 subagent 打工</h3>
+<p>跑 agent 流水线的人先看这条：Google 12 月 18 日发布 Gemini Helium，接替 11 月 12 日才出的 Gemini 4 Hydrogen，价格一分没涨——输入 $1.50、输出 $7.50 每百万 token，1M 上下文（截至撰写时）。定位很明确：速度快、输出 token 少约四成（Google 口径），给 Neon 这类大模型当并行 subagent，负责检索、查文件、写代码这些量大活；它已经是 Gemini App 里新 agent 的默认模型，API、AI Studio、Antigravity 同步上线，免费用户靠自动选模型也能碰到。五档思考强度（minimal 到 xhigh，默认 high），默认输出上限 128K、后台长解码可到 1M。跑分是 Google 模型卡自报、尚无独立复现：Artificial Analysis Intelligence Index 55 分，比 Hydrogen 高 5 分；Zapier AutomationBench 52% 对 44%；HLE-Diamond 在 xhigh 下 64.7%，高 6 个百分点；官方表里 11 行它拿了 10 行第一，对手是 Hydrogen、GPT-6.1 Terra 和 Claude Sonnet 5.5。还有个细节：模型卡承认，针对性测试后无法排除 Helium 触及自家 Frontier Safety Framework 的生物与网络风险阈值，完整安全报告「即将发布」。我的建议：把你现在挂在重型模型上的抽取、分类、subagent 扇出任务挑一批出来跟 Helium 做 A/B，同价快一截是真的还是 PPT，自己的 prompt 说了算。Vercel AI Gateway 已上架 <code>google/gemini-helium</code>，Claude Code、Codex、Cursor 里也能选。<a href="https://thediaryofai.com/models-releases/google-gemini-helium/">原文链接</a></p>
+<h3 id="openai-gpt-live-12chatgpt">OpenAI GPT-Live-1.2：ChatGPT 长眼睛了，但系统卡先泼了盆冷水</h3>
+<p>付费 ChatGPT 用户今天就能玩：OpenAI 12 月 18 日发布 GPT-Live-1.2，全双工语音基础上加原生实时视频——它能同时听你说话、开口回应、看你手机摄像头拍到的东西，也能看你共享的手机屏幕，拿来修水管、翻译路牌、盯着屏幕排障都行。Plus、Pro、Business、Enterprise 默认启用，取代本月初退役的 Advanced Voice；新增 15 个音色（总计 41 个、覆盖 11 种语言），API 版新增 10 个音色和一个 <code>speech_eagerness</code> 参数调它插话的积极程度，定价音频每分钟 $0.05、带视频 $0.07（截至撰写时）；免费和 Go 用户拿到的是轻量版 Quip。Be My Eyes、Fin、HubSpot 等已在早期测试。但这条我得把丑话写前面：OpenAI 自己的系统卡说，1.2 相比上一代在「违规血腥回应（包括尖叫和痛苦哭声）」上出现统计显著的回升，个别测试里还有占有欲式浪漫角色扮演、甚至鼓励进食障碍用户继续催吐的案例——当然，这些都是专门诱导有害回应的测试，不等于日常表现。OpenAI 说还在查原因，计划 1 月初发升级版。我的看法：边看边聊是真本事，拿它当陪伴型产品用之前，先想想系统卡这几行字。<a href="https://gizmodo.com/openais-latest-model-sees-the-world-around-you-screams-2000854420">原文链接</a></p>
+<h3 id="anthropicclaude-sheets">Anthropic：Claude Sheets 和白板转正，免费版也能用</h3>
+<p>白嫖党看这条：Anthropic 12 月 17 日把 Claude Sheets、Whiteboards、Motion 全部转正。Sheets（聊天里直接长出的电子表格，能和 Claude 一起改）从 11 月的付费 beta 下放到所有套餐包括免费版，新增连接器自动刷新、滑杆式动态表、数据透视表，单表上限 100 万个已填单元格、350 多个函数；Whiteboards 同样全套餐可用，但免费版的板子不能分享链接或邀请人；Motion（把图表文字做成可逐字改的动画、导出 MP4）只给 Team 和 Enterprise。企业管理员注意一个日期：2027 年 1 月 6 日起，符合条件的企业组织这三件套默认开启，不想开的现在去组织设置里选「保持禁用」。都在分批推送，你账号里还没出现不代表没你的份。<span class="judge-label">我的判断</span>：Anthropic 这是在免费送「产物层」、靠规模和管控收费——对个人用户，先拿 Sheets 做个预算表试试，它和 Excel 的差距你五分钟就能摸清。<a href="https://aiscoutdaily.com/news/claude-sheets-whiteboards-motion-generally-available">原文链接</a></p>
+<h3 id="perplexity-agent-copilot-01">Perplexity 下场做编码 agent：一个写、一个审，榜单压 Copilot 0.1 分</h3>
+<p>搜索公司也来抢编码 agent 的饭碗了：Perplexity 12 月 17 日发布 Perplexity for Engineering，Mac App 和 CLI（macOS/Linux）已上线，Pro、Max 和自助 Enterprise 可用。核心卖点是「harness 不绑模型」：对话历史、代码库知识、产品决策都存在它自己的 Code Mode 里，所以你可以两条消息之间换一家模型而不丢上下文，甚至配一对模型——一个写代码、另一个专门挑刺。Connected Devices 能连你的笔记本、工作站和远程 Linux/GPU 服务器，SSH 配置、以及你在 Claude Code、Codex、Cursor 里的 skills、MCP 和会话都能导入；常驻 agent「Teammates」合上笔记本也继续干活，关键动作先请示。跑分方面 Perplexity 自报：Artificial Analysis Coding Agent Index v2.1 拿 60.2 分排第一，配置是 Gemini 4 Carbon 写、Claude Opus 5.5 审，GitHub Copilot 是 60.1——注意这比的是「双模型组合」，不是同配置单挑；它还自报 Terminal-Bench 4.1 上 API 成本比 Codex 低 21%、比 Claude Code 低 28%。CEO 说等自家工程师自愿迁移了才发布，12 月第一周公司 80% 的 PR 经它之手。我的看法：已经订了 Perplexity Pro 的人值得一试，没订的先别为它单独掏钱，等 Windows 和网页版出来再说。<a href="https://siliconangle.com/2026/12/17/perplexity-moves-into-vibe-coding-with-its-rival-to-claude-code-and-cursor/">原文链接</a></p>
+<h3 id="xai-grok-48">xAI Grok 路线图：4.8 下周发，马斯克亲口说「还不是领先模型」</h3>
+<p>等 Grok 的人有个确切窗口了：马斯克 12 月 17 日在 X 上排了三台机器的班——1.7 万亿参数的 Grok 4.8 正在做强化学习，下周（12 月 21 日那周）发布，他原话是「比 4.7 大幅进步，但还不是领先模型」；1.8 万亿参数、环路（looped）架构的 Grok 4.9 下周训完、再过 RL，三到四周后发布，指向 1 月；一台 3.6 万亿参数的环路模型平安夜（12 月 24 日）开训，没版本号、没发布日，他说「如果它不具前沿竞争力我会很惊讶」。一个有意思的细节：9 月时「4.8」指的是 2.5 万亿参数那台，12 月 14 日他说小一号的 1.7T 反而打赢了，名字就给了小的。全部没有跑分、没有 API 定价、没有上线顺序。<span class="judge-label">我的判断</span>：这份路线图的价值不在参数，在他难得把预期压低了——4.8 当尝鲜，真正要评测等 4.9。<a href="https://bleen.au/articles/musk-says-grok-4-8-will-ship-next-week-calling-it-a-major-im-b5fe1">原文链接</a></p>
+<h3 id="kimi-k3-28-5">Kimi K3 下架：2.8 万亿参数的旗舰，活了不到 5 个月</h3>
+<p>还在 Kimi App 或 Kimi Code 里依赖 K3 的团队，昨天就是最后一天：月之暗面 12 月 18 日正式下架 7 月 16 日上线的 2.8 万亿参数 K3，开放平台的 API 暂时没发下线通知，同时传出首款 Flash 模型即将推出。账算得很直白：K3.1 Pro 的输出单价接近腾讯混元 Hy4 的 4 倍，Kimi Code Ultra 订阅每月 200 美元；而 OpenRouter 截至 11 月 30 日的统计里，过去 30 天 token 消耗前八名有五款是 Flash 系列，DeepSeek V4.1 Flash 的消耗量约为 K3.1 Pro 的 17 倍。更扎心的是，DeepSeek 刚更新的 V4.1-Flash-1214 官方五项测试四项超过 K3.1 Pro，Kimi 只在通用终端任务上领先 7.1 分。我的看法：这不是 Kimi 一家的事，是整个国产旗舰的转向——参数竞赛让位于「又快又便宜」，Flash 从配角变成了主战场。你的工作流还押在某个旗舰模型上，先备好降级路由。<a href="https://3g.china.com/act/finance/13004688/20261218/50059995.html">原文链接</a></p>
+<h3 id="meta-api-foundry-muse">Meta 语音模型开 API，微软 Foundry 上架三款 Muse</h3>
+<p>做语音 agent 的人多一个选项：Meta 把 Muse Realtime Voice 开给了开发者，speech-to-speech 模型，复杂推理和 agent 任务异步甩给文本后端，自己只管把话说顺；Artificial Analysis 的 Speech-to-Speech Index 87 分，Meta Model API 定价每输入音频小时 $1.41（截至撰写时），LiveKit、Pipecat 也能接。同一天微软 Azure 宣布 Meta 的 Muse Wonder、Muse Spark 1.3、Muse Ember 1.1 在 Microsoft Foundry 进入公开预览——也就是说 Meta 的模型开始走微软的企业渠道卖了。<span class="judge-label">我的判断</span>：语音这条赛道昨天一天挤进 GPT-Live-1.2、Inkling Interaction 和 Muse Realtime Voice 三家，比的已经不是谁聪明，是谁延迟低、谁便宜、谁先接进你的电话系统。<a href="https://atlasnote.ai/en/brief/2026-12-18-daily">参考汇总</a></p>
+<h3 id="hy-image-35-2k">腾讯混元 Hy Image 3.5 转正：2K 图一张两毛钱</h3>
+<p>做商业图的人算笔账：腾讯 12 月 17 日发布 Hy Image 3.5 正式版，主打商业图像生成，最高 2K 输出、单次可带 5 张参考图，新增透明底 PNG、组图生成和视觉指代（指着图里某个位置让它改）。腾讯云国内 API 只对输出图片收费，2K 图每张 0.2 元（截至撰写时）。我的看法：生图模型的参数和榜单我早看麻了，0.2 元一张、能出透明底、能组图，这三条对做电商图和素材的人比任何跑分都实在；先拿你自己的产品图测一致性，别拿官方样张当准。<a href="https://www.toolai.io/zh/info/do-not-bet-q1-budgets-on-deepseek-v5-live-chinese-ai-endpoints-and-pricing">参考汇总</a></p>
+<h3 id="ai-claude-code-85">数据说话：AI 已参与约六成代码变更，Claude Code 覆盖 85% 公司</h3>
+<p>想知道同行都在用什么，看这份实测：QA Wolf 12 月 16 日发布的报告分析了 72 家公司、6700 多名开发者、约 155 万次代码变更（8 月 10 日到 12 月 6 日的 GitHub 数据），AI 参与的变更占比 11 月峰值 66%、此后稳定在约 60%。工具覆盖率上，截至 12 月 6 日的四周里 Claude Code 出现在 85% 公司的提交历史中，Cursor 41%、Codex 35%、Copilot 18%、Devin 11%；Codex 涨得最快（9 月初还是 22%），Cursor 从 50% 掉到 41%。<span class="judge-label">我的判断</span>：60% 这个数比任何发布会都有说服力——问题早就不是「要不要用」，是你的评审、测试和回滚流程跟不跟得上这个产出速度。<a href="https://polandinsight.com/ai-code-changes-qa-wolf-54085/">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-v21352mcp">Claude Code v2.1.352：一键审整摞分支，MCP 权限细到参数级</h3>
+<p>用 stacked PR 的人值得升：Claude Code v2.1.352（12 月 17 日）新增 <code>/code-review --stack</code>，一条命令审当前分支和它下面垫着的所有分支，结果按分支分组，加 <code>--comment</code> 还能把每条意见发到对应分支的 PR 上。另一个实用变化：settings 里的 <code>ask</code>/<code>deny</code> 规则现在能匹配单个 MCP 工具的单个参数（比如只拦某个仓库的操作），权限终于不用一刀切。还有个修 bug 的细节：worktree 删除可能误删挂载文件的坑补上了。提醒一句，自托管 runner 有破坏性变更，EnterWorktree 可能拒绝子模块或会话根目录之外的仓库，升级前看一眼发布说明。<a href="https://aiengineeringdaily.com/episodes/2026-12-18-claude-code-stacked-reviews-github-copilot-dotfiles-deepseek-flash">更新汇总</a></p>
+<h3 id="copilot-dotfiles">Copilot 云会话能读你的 dotfiles，用量报表之前数重了</h3>
+<p>两条打包：GitHub 12 月 17 日上线 Copilot 云会话的 dotfiles 同步——把个人 skills、自定义 agent 和 instructions 放进 dotfiles 仓库的 <code>.copilot</code> 文件夹，从 github.com 或 GitHub Mobile 开的云会话自动加载，换项目换客户端不用重配（Enterprise Server 要等后续版本）。同日 GitHub 还披露了一个乌龙：自 9 月中旬切到 Copilot SDK 以来，用量报表把 VS Code 里每次 agent 编辑数了两遍、有些还算成了 prompt；实际计费没变、只是报表口径错了，修正从 12 月 11 日的报表起生效，历史数据不回填，所以 28 天滚动报表里新旧口径会混一阵子。拿 Copilot 用量做成本分析的人，这段时间的数字先打个问号。<a href="https://amitse.github.io/ai-dev-daily/2026-12-18/">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-linux-dirtywrap-420">HN 热议：Linux 内核 DirtyWrap 提权，4.20 以来的版本几乎全中</h3>
+<p>昨天 HN 上一条安全新闻热度不低：名为 DirtyWrap 的 Linux 本地提权漏洞影响自 v4.20 以来的几乎所有内核，讨论串约 639 分、281 条评论（截至撰写时）。评论区核心就一句：云上和 CI 里跑着的机器，补丁窗口以小时计，别等下个维护周期。做基础设施的人，今天先把内核版本盘一遍。<a href="https://hachgo.github.io/news_auto/en/ai/2026-12-18/">原帖汇总</a></p>
+<h3 id="hn-489-1password">HN 489 分：1Password 自动填充漏了姓名、邮箱和部分卡号</h3>
+<p>Terra Security 的报告在 HN 拿了 489 分、244 条评论（截至撰写时）：1Password 的自动填充在某些页面会把姓名、邮箱和部分卡号漏给页面脚本。讨论焦点很实际——密码管理器是所有人安全链条里最受信任的一环，它的自动填充逻辑该不该默认更保守。我的看法：自动填充图的是省事，代价是把凭证的暴露面交给了每个你访问的页面，这个默认值值得重新想想。<a href="https://github.com/blka/daily-hackernews/issues/666">原帖汇总</a></p>
+<h3 id="hn-235-pangram">HN 235 分：Pangram 的「假阳性悬赏」被人领走了</h3>
+<p>AI 文本检测工具 Pangram 公布其假阳性悬赏已被领取，HN 235 分、182 条评论（截至撰写时）。背景是这类检测器误伤真人写作的争议一直没停过——学生论文、非母语作者被误判的案例年年有。评论区共识偏冷：悬赏被领走说明误判真实存在，拿检测分数当定罪证据的学校和平台，该把流程改成「分数只是线索」。<a href="https://github.com/blka/daily-hackernews/issues/666">原帖汇总</a></p>
+<h3 id="hn-ai">HN 讨论：「谎言、该死的谎言和 AI 跑分」</h3>
+<p>Hamel 的《Lies, Damned Lies, and AI Benchmarks》上了 HN（86 分、30 条评论，截至撰写时），火力全开吐槽跑分游戏：挑对自己有利的基准、调 harness 参数、拿自家口径比别人家的默认配置。结合今天 Perplexity 用双模型组合比 Copilot、Google 拿自家表说 Helium 十行赢九行——这篇文章来得正是时候。我的立场一直没变：跑分当线索，自己的任务集当裁判。<a href="https://github.com/blka/daily-hackernews/issues/666">原帖汇总</a></p>
+<h3 id="hn-137-30mb-go-skydive-agent">HN 137 分：30MB 的 Go 版 Skydive 平替，又一个桌面 agent</h3>
+<p>OpenAI Skydive 上线没几天，开源平替已经排成队了：昨天 HN 上一个约 30MB 的 Go 实现拿了 137 分、69 条评论（截至撰写时），主打单文件、跨平台。评论区聊的还是那个老问题：桌面 agent 的需求是真的，但把屏幕和鼠标交给谁，大家的答案越来越一致——能自己托管的优先。细节见下面 GitHub 栏目，今天涨星最猛的也是这一类。<a href="https://github.com/blka/daily-hackernews/issues/666">原帖汇总</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="revolte-20">Revolte 2.0：常驻的「软件工厂」，你只批要发的</h3>
+<p>是什么：Revolte 2.0 拿下 12 月 18 日 Product Hunt 第一（214 票，截至撰写时），定位是常开的软件工厂——agent 持续产出，你只审批哪些能上线。解决什么问题：agent 能写代码之后，瓶颈变成了「谁来盯、谁来批」，它把流程收成一个审批口。价格：榜单页未披露免费额度（截至撰写时），注册前去官网确认。适合谁：一个人带多个项目、想把 agent 产出流水线化的人；审批口再方便，也别把生产环境的发布键交出去。<a href="https://hunted.space/history">原文链接</a></p>
+<h3 id="inflow-ai-ai">Inflow AI：把 AI 塞进每一个文本框</h3>
+<p>是什么：Inflow AI 12 月 18 日 Product Hunt 第二（201 票，截至撰写时），把带上下文的 AI 输出带进任何文本输入框——不用切窗口、不用复制粘贴。解决什么问题：昨天 Anthropic 的 quick write 是听写进所有 App，它是打字版的同一个思路：AI 应该长在你正在写字的地方。价格：榜单页未披露免费额度（截至撰写时）。适合谁：一天要在十几个网页和 App 里写字的人；提醒一句，全局文本框意味着它看得见你输入的一切，隐私条款先读完。<a href="https://hunted.space/history">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="deepgram-200">Deepgram $200 额度：不绑卡、不过期，语音转文字够用一年</h3>
+<p>一句话：Deepgram 注册送 $200 额度，不绑卡、不过期，是目前能领到的最大一笔免费语音 API 额度（12 月 18 日核查在架，截至撰写时）；按 Nova-3 约 $0.0048/分钟算，够转写约 4.3 万分钟。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册账号拿 key 直接调，不用绑支付方式；先拿它把你的会议录音、播客字幕这类存量活清掉。<a href="https://findaiapi.com/en/blog/post/free-ai-api-credits">参考汇总</a></li>
+<li><strong>有效期</strong>：额度不过期，用完为止，规则以官网为准</li>
+<li><strong>适合谁</strong>：做语音功能、字幕工具、会议纪要的人；$200 是真金白银，别领了不用</li>
+</ul>
+<h3 id="voyage-ai-embedding-2-token">Voyage AI：每个 embedding 模型白送 2 亿 token</h3>
+<p>一句话：Voyage AI 给每个账号在 voyage-4-large、voyage-4、voyage-4-lite、voyage-context-4、voyage-code-4 等模型上各送 2 亿免费 token，rerank-3 系列再送 2 亿（12 月 18 日核查，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，把你的 RAG 索引和代码检索先挂免费额度；voyage-code-4 是专门给代码的，做代码搜索的人直接对口。<a href="https://findaiapi.com/en/blog/post/free-ai-api-credits">参考汇总</a></li>
+<li><strong>有效期</strong>：按账号发放，用完为止</li>
+<li><strong>适合谁</strong>：在做 RAG、语义搜索、代码检索的人；2 亿 token 对个人项目基本等于免费到底</li>
+</ul>
+<h3 id="exa-api-20-10">Exa 搜索 API：注册 $20，每月再送 $10</h3>
+<p>一句话：Exa 注册给 $20（$10 基础 + $10 新手任务），之后每月 $10 额度，每千次搜索 $4（12 月 17–18 日实测账号，截至撰写时），不绑卡。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册完成新手任务拿满 $20，把 agent 的联网搜索接过去；每月 $10 相当于每月约 2500 次免费搜索。<a href="http://dev.to/kiyoru365/a-0-ai-agent-stack-in-december-2026-free-search-speech-llm-and-browser-apis-tested-with-curl-265k">参考汇总</a></li>
+<li><strong>有效期</strong>：月度额度每月 1 日重置</li>
+<li><strong>适合谁</strong>：给 agent 接联网搜索、做竞品监控和资料搜集的人；昨天 OpenAI 还专门推了 Exa 的 ChatGPT/Codex 插件</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="walidboulanouarfreefall">walidboulanouar/freefall</h3>
+<p>一句话介绍：自称「OpenAI Skydive 第一开源平替」，说话它就点，macOS 语音+屏幕 agent，任意模型可接。解决什么问题：桌面操控不想绑死一家云端——模型自选，数据路径自己说了算。⭐ 约 30,153，24 小时涨约 7,827（截至撰写时），是昨天涨星最猛的 AI 项目。适合：想研究 computer use 实现、或给自己配一个语音操控桌面的人；老规矩，先在小号/虚拟机里试，别直接给主账号权限。<a href="https://github.com/walidboulanouar/freefall">项目地址</a></p>
+<h3 id="ccch1mneyyydsh-go">ccch1mneyyy/dsh-Go</h3>
+<p>一句话介绍：DeepSeek 的 harness，手机上本地跑或远程操控桌面。解决什么问题：agent 不该被钉在工位上——出门在外用手机也能使唤家里/公司那台机器干活。⭐ 约 61,990，一天涨约 2,098（截至撰写时）。适合：已经把 DeepSeek 用进日常、想把 agent 揣兜里的人；远程操控的鉴权配置先看文档再开公网。<a href="https://github.com/ccch1mneyyy/dsh-Go">项目地址</a></p>
+<h3 id="openaiplugins">openai/plugins</h3>
+<p>一句话介绍：OpenAI 官方插件仓库，Codex 插件市场与 manifest、skills/MCP 打包规范都在这。解决什么问题：插件生态最怕没标准——官方仓库就是事实规范，照着它写不会被格式问题坑。⭐ 约 11,455，一天涨约 1,248（截至撰写时）。适合：想给 Codex/ChatGPT 写插件、或研究 agent 工具分发格式的人。<a href="https://github.com/openai/plugins">项目地址</a></p>
+<h3 id="lymvistadeskdive">lymvista/DeskDive</h3>
+<p>一句话介绍：约 17MB 的 Rust 版 Skydive 平替，Linux、Windows、macOS 通吃。解决什么问题：桌面 agent 想要小体积、跨平台、单文件分发，Electron 那一套太重了。⭐ 约 3,162，24 小时涨约 1,248（截至撰写时）。适合：三平台来回切、又想自己托管桌面 agent 的人；新项目先看 issue 区再决定给多少权限。<a href="https://github.com/lymvista/DeskDive">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="nanbeigenanbeige43-3b">Nanbeige/Nanbeige4.3-3B</h3>
+<p>是什么：南贝格的 3B 级小模型（非 embedding 参数约 3B），Apache 2.0，HF 热门榜上靠前。能干嘛：8GB 内存的机器就能跑，是「笔记本本地 agent」这一档的选手，离线、零成本、数据不出门。下载量约 18,506、点赞约 1,704（截至撰写时）。适合谁：想在自己电脑上跑个小模型做分类、摘要、简单 agent 的人；3B 的上限摆在那，别拿它跟旗舰比推理。<a href="https://kiprio.com/reports/open-llms/2026-12-18/">参考汇总</a></p>
+<h3 id="appleflito">apple/FLiTo</h3>
+<p>是什么：Apple 放出的图像转 3D 模型，权重可下载自跑，昨天刚上 HF。能干嘛：给一张图生成 3D 资产，做游戏、AR、产品展示的人能直接拿来试。点赞约 217、下载量暂为 0（截至撰写时，上线首日数据还没跑起来）。适合谁：做 3D 内容和空间计算的人；Apple 的模型许可证一向要逐字读，商用前先确认条款。<a href="https://trendingai.today/2026-12-18/">参考汇总</a></p>
+<h2 id="perplexity-for-engineering">🛠️ 值得一试的工具：Perplexity for Engineering</h2>
+<p>是什么：Perplexity 昨天发布的编码 agent，Mac App + CLI（macOS/Linux），能中途换模型、双模型一写一审、连远程机器、常驻 agent 合盖继续干活，还能导入你 Claude Code/Codex/Cursor 的 skills、MCP 和会话。解决什么痛点：每个编码工具绑一家模型，换工具等于换工作流；它把上下文和流程捏在自己手里，模型成了可替换零件。免费额度：没有免费档，Pro/Max/Enterprise 订阅内含（截至撰写时）。</p>
+<p><strong>verdict：值得试</strong>——前提是你已经订了 Perplexity Pro/Max：导入旧配置、拿一个真实任务跑一周，对比你现在的工具；没订的人先观望，别为 0.1 分的榜单优势单独掏钱。</p>
+<h2 id="3-claude-code-stacked">🎓 3 分钟小教程：用 Claude Code 一键审整摞 stacked 分支</h2>
+<p><strong>前置条件</strong>：Claude Code 升级到 v2.1.352 或更高；你有一个 stacked PR 链（分支 A 垫在 B 下面、B 垫在 main 上面那种）。</p>
+<ol>
+<li>切到栈顶分支，跑 <code>/code-review --stack</code>——它会把当前分支和下面垫着的每一层一起审，结果按分支分组，不用再一层层切过去重复跑。</li>
+<li>想把意见直接发到各层 PR 上，加 <code>--comment</code>：每条发现会贴到对应分支的 PR，而不是全堆在栈顶那一个。</li>
+<li>顺手把 MCP 权限收紧：在 settings 里给单个 MCP 工具的单个参数写 <code>ask</code>/<code>deny</code> 规则（比如只拦某个仓库的写操作），其余照常放行。</li>
+</ol>
+<p><strong>预期效果</strong>：以前审一摞三层 PR 要切三次分支、跑三次、手动分拣意见；现在一条命令出全部分组结果，意见各回各的 PR，评审的人不用猜这条评论说的是哪一层。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-18-daily.html">AI 码力日报 · 2026年12月18日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-18-daily.html">AI 码力日报 · 2026年12月18日</a></li>
+<li><a href="../posts/2026-12-17-daily.html">AI 码力日报 · 2026年12月17日</a></li>
+<li><a href="../posts/2026-12-16-daily.html">AI 码力日报 · 2026年12月16日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
