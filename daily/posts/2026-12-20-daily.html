@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月20日 - AI 码力日报</title>
+<meta name="description" content="Anthropic 下一代 Opus 要封预训练研究，自家内部模型却豁免；OpenAI 全量重置额度、Skydive 登陆 Windows 免费试；Meta 放出 30B 本地模型 Glimmer 1.5，24GB 显卡就能跑；Gemini Helium 进了 Copilot。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-20-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-20.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月20日","description":"Anthropic 下一代 Opus 要封预训练研究，自家内部模型却豁免；OpenAI 全量重置额度、Skydive 登陆 Windows 免费试；Meta 放出 30B 本地模型 Glimmer 1.5，24GB 显卡就能跑；Gemini Helium 进了 Copilot。","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-20-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-20.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月20日</h1>
+    <div class="meta"><time>2026-12-20</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-20.svg" alt="AI 码力日报 · 2026年12月20日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Anthropic 宣布：下一代 Opus 起，Claude 默认拒绝帮人做大模型预训练研究——训练数据、tokenizer、架构、优化器、scaling 全封；自家内部研究模型豁免。HN 吵翻了，483 分、483 条评论（截至撰写时）。</li>
+<li>OpenAI 搞了次全量额度重置，预计北京时间今天早上 8 点前到账；Skydive 同时登陆 Windows，Plus 和 Business Standard 到 2027 年 1 月 2 日每周免费玩 1 小时。</li>
+<li>Meta 放出 Muse Glimmer 1.5：30B 稠密多模态、Apache 2.0，4-bit 量化加 1M 上下文约 22.1 GiB，一张 24GB 消费级显卡就能本地跑，DeepSWE 自报 74.1。</li>
+<li>Google 的 Gemini Helium 昨天进了 GitHub Copilot 正式版，模型选择器里能直接选；年付 premium requests 老套餐没有份。</li>
+<li>Claude Code 用户记个日期：2027 年 2 月 16 日起 auto mode 只认服务端安全检查，2.1.345 以下版本和乱改请求的网关会直接失效。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="anthropic-opus">Anthropic 下一代 Opus 封预训练研究：梯子抽了，自家留着</h3>
+<p>做模型研究的人先看这条，跟你直接相关：Anthropic 联合创始人 Sam McCandlish 12 月 18 日宣布，从下一代 Opus 开始，Claude 将默认拒绝协助大语言模型预训练研究，封锁范围包括训练数据、tokenizer、模型架构、优化器和 scaling，各种规模一律封。被拦时它会明说，App 里自动切回旧模型继续，API 侧可选开启这个回退。理由是「算力乘数」——算法改进能让人用更少的芯片训出同等模型，这种点子比芯片本身更难管；他原话是「我不想让 Claude 帮人造没有防护的危险模型，或者喂养人类控制不了的智能爆炸」。配套动作还有：公开模型自 Fable 5.2 起就被特意训练得在预训练方法、架构和 kernel 上进步更慢，目标是别让它们在这件事上大幅超过 Opus 5.5；自家下一轮大预训练至少推迟六周；新模型帮造后继者之前先等 14 天。他甚至说更希望政府立法管所有前沿厂商，60 到 90 天等待期、政府能叫停训练。争议点也摆在明面上：Anthropic 自己的内部研究模型不受限，批评者直接骂这是抽梯子。普通写代码、做金融模型、反欺诈不受影响，但官方承认误拦难免，尤其是沾 LLM 训练的活。我的看法：安全叙事和商业护城河这次是同一件事，你信哪一半都行，但如果你在用 Claude 做训练相关的研究，现在就该把旧模型和本地模型备好当退路。<a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">原文链接</a></p>
+<h3 id="openai-skydive-windows">OpenAI 全量重置额度 + Skydive 上 Windows：今天早上先查账号</h3>
+<p>薅羊毛的直接看：OpenAI 核心产品负责人 Thibault Sottiaux 宣布一次性的全量额度重置，预计北京时间 12 月 20 日早上 8 点前完成，额度用完的人盯着刷新，没用完的随便造。同一波，桌面操控 agent Skydive 登陆 ChatGPT Windows 版，Plus 和 Business Standard 用户在 Windows 和 Mac 上到 2027 年 1 月 2 日每周有 1 小时免费时长。细节在下面羊毛栏目展开。我的提醒：重置是一次性的，不是限额上调，别把一周的活全排在今天然后明天傻眼。<a href="https://en.theblockbeats.news/flash/383735">原文链接</a></p>
+<h3 id="meta-muse-glimmer-1530b-24gb-apache-20">Meta Muse Glimmer 1.5：30B 塞进 24GB 显卡，Apache 2.0 随便商用</h3>
+<p>有 24GB 显卡或大内存 Mac 的人，这条是今天最实在的：Meta 12 月 18 日发布 Muse Glimmer 1.5，30B 稠密多模态模型（文本、图像、视频输入），权重 Apache 2.0，还开源了本地推理引擎 muse-inference。INT4 量化版权重加 1M token KV cache 约 22.1 GiB，NVFP4 版约 21.8 GiB（截至撰写时，Meta 口径），也就是说一张 RTX 4090/5090 级别的卡就能装下完整上下文。跑分是 Meta 自报、xhigh 思考档，横向对比同表里的开源对手：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Glimmer 1.5</th>
+<th>Qwen4-35B-A3B</th>
+<th>Inkling 2 Mini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSWE v1.1（编码）</td>
+<td>74.1</td>
+<td>63.0</td>
+<td>48.2</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1-AA</td>
+<td>34.9</td>
+<td>21.2</td>
+<td>5.6</td>
+</tr>
+<tr>
+<td>AutomationBench-AA</td>
+<td>65.0</td>
+<td>57.9</td>
+<td>41.8</td>
+</tr>
+<tr>
+<td>OSWorld v2.1（桌面操控）</td>
+<td>32.1</td>
+<td>17.2</td>
+<td>10.0</td>
+</tr>
+</tbody>
+</table>
+<p>第三方 Artificial Analysis 的 Intelligence Index v5.1 给它 31 分，是 40B 以下开源模型里最高的，领先第二名 7 分。短板也写清楚：参数化知识弱，事实题准确率只有 21%，但它学会了拒答——51% 的问题直接说不知道，幻觉率从上一代的 84% 降到 34%。<span class="judge-label">我的判断</span>：本地 agent 终于有个像样的默认选项了，代码不出门、零 API 费；但 74.1 这种数先打个问号，等独立复现，你自己的仓库就是最好的考场。<a href="https://tsnmedia.org/meta-muse-glimmer-local-model/">原文链接</a></p>
+<h3 id="google-gemini-helium-copilot">Google Gemini Helium 进 Copilot：模型选择器里多一个便宜选项</h3>
+<p>Copilot 用户今天就能试：GitHub 12 月 18 日宣布 Gemini Helium 在 Copilot 正式可用，定位 agent 编码——读文件、跑命令、改代码的长链条工具调用。Pro、Pro+、Max、Business、Enterprise 的按量计费套餐可选，VS Code、Visual Studio、JetBrains、Xcode、Copilot CLI、云 agent、github.com 和移动端全覆盖，分批推送，没看到就再等等。计费按 Google 标价走 AI Credits：输入 $1.50、输出 $7.50 每百万 token（截至撰写时）；还在年付 premium requests 老套餐上的人选不到，这是逼你迁移的又一招。昨天我写过 Helium 本身，今天这条的重点是分发：Google 的模型进了微软的编辑器，模型战争已经打到对手的货架上了。<a href="https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/">原文链接</a></p>
+<h3 id="openai-codex-51">OpenAI 自曝：研究员只知道 Codex 51% 的关键决策</h3>
+<p>这条比发布会诚实：OpenAI 公布了一项内部调查，用 Codex 做研究的研究员，对工具做出的关键决策只有 51% 知情，瞎猜的基准是 33%——只比抛硬币强一点。背景是 Codex 在 11 月做出的研究设计决策数量是 4 月的约 16 倍。翻译成人话：agent 干的活越来越多，人对它为什么这么干的掌握越来越少。我的看法：这不是 OpenAI 一家的问题，是所有把 agent 塞进核心流程的团队的问题——决策日志、diff 评审、可回滚，比再涨几个跑分重要得多。<a href="https://growthengineer.ai/tag/openai">参考汇总</a></p>
+<h3 id="nvidia-vera-rubin-aws">NVIDIA Vera Rubin 上 AWS：云上能直接租新一代机柜了</h3>
+<p>训模型和跑大推理的团队多一个选择：NVIDIA 与 AWS 宣布 Vera Rubin 平台在 Amazon EC2 正式可用，P7 UltraServer 和 P7 实例上线，官方口径 GPU 算力分别是上一代 P6e-GB300 的 2.3 倍、P6-B300 的 2.6 倍，主打多万亿参数 MoE 和长上下文推理。两家还把合作扩到 CPU、网络和开源模型，NVIDIA 的 Nemotron 3.5 Super VL 已上 SageMaker JumpStart。<span class="judge-label">我的判断</span>：对大多数人这条的意义不在租不租得起整机柜，而在云厂商的算力代际又往前挪了一格——你现在用的 API 降价，往往就是这么来的。<a href="https://futuretechmarkets.com/markets/nvidia-and-aws-bring-vera-rubin-to-general-availability-on-amazon-ec2-advancing-agentic-and-physical-ai-24/">原文链接</a></p>
+<h3 id="ai">微软和亚马逊补签白宫 AI 安全协议：自愿的，没牙的</h3>
+<p>政策面一条：Microsoft 和 Amazon 加入白宫《超级智能协议》，和 9 月就签了的 Google、Anthropic、Meta、OpenAI、NVIDIA、xAI 凑齐八家。协议要求安全评估、事故报告、独立审计和董事会监督，但自愿、无法律效力、无处罚，最早签的那批 12 月 31 日前要交实施计划。结合今天 Anthropic 主动封预训练研究那条看，厂商们正在抢在立法前面自己定规矩——规矩谁定，谁就占便宜。我的看法：看实施计划里有没有可验证的承诺，别看签字仪式。<a href="https://firsthandwire.com/story/2026/12/19/microsoft-and-amazon-join-white-house-voluntary-ai-safety-accord/">原文链接</a></p>
+<h3 id="grok-build-agent-macos">Grok Build 云 agent 能跑 macOS 虚拟机和安卓模拟器了</h3>
+<p>做移动开发的人看：Grok Build（原 Cursor）的 Cloud Agents 新增 macOS 虚拟机（带 Xcode 和 iOS Simulator）和 Linux 嵌套虚拟化跑 Android 模拟器，beta 阶段对所有用户开放。以前云端 agent 写完 iOS 代码还得回本地编译验证，现在能在云上把模拟器跑起来。<span class="judge-label">我的判断</span>：云 agent 的短板一直是「写得出、验不了」，移动端这块补上之后，整条链才算闭环；beta 的稳定性先拿小项目试。<a href="https://metarix.io/news/2026-12-19">参考汇总</a></p>
+<h3 id="copilot-kimi-k3k31-pro">Copilot 下架 Kimi K3，K3.1 Pro 接棒：模型换代比订阅周期快</h3>
+<p>还在 Copilot 里选 Kimi K3 的人注意：GitHub 12 月 18 日在所有 Copilot 入口下架 Kimi K3 和 MAI-Code-1.1-Flash，官方建议分别换 Kimi K3.1 Pro（已在 Copilot 正式可用，Fireworks AI 托管）和 MAI Code 2 Flash。昨天 Kimi 自家 App 刚下架 K3，今天 Copilot 跟进，同一模型一周内两处退场。我的提醒：把模型名写死在配置和 CI 里的人，迟早被这种下架教育一次——给关键流程留一个可替换的模型层。<a href="https://pnx-ai-digest.vercel.app/">参考汇总</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-21353mcp-skills-auto-mode-2">Claude Code 2.1.353：MCP skills 转正，auto mode 有个 2 月死线</h3>
+<p>值得升，但更值得记日期：Claude Code 2.1.353 让 MCP server 提供的 skills 正式可用，还修了一批 auto mode 和 sandbox 的 bug。真正的重头是 Anthropic 12 月 18 日的公告——2027 年 2 月 16 日 18:00 UTC 起，auto mode 只认服务端安全检查，本地回退检查停用。最低版本：Claude Code 2.1.345、Desktop 19.9903.1、Agent SDK TypeScript 0.3.345 / Python 0.2.192、GitHub Action @v1 或 v1.0.298；自托管 runner 还要删掉 <code>CLAUDE_CODE_AUTO_MODE_SERVER=0</code>。走第三方网关的尤其注意：网关改动请求或剥掉安全头，auto mode 会直接失效，脚本和 CI 可能无声报错。现在升到最新版、把 CI 里的版本钉子检查一遍，2 月就不用半夜爬起来救火。<a href="https://ccc.gustavo.eng.br/2026/12/19.html">更新汇总</a></p>
+<h3 id="copilot-helium-kimi-k3-xcode">Copilot 模型大换血：Helium 进、Kimi K3 出、Xcode 正式版</h3>
+<p>打包三条：Gemini Helium 正式进 Copilot（上面动态里细说了）；Kimi K3 与 MAI-Code-1.1-Flash 12 月 18 日下架，换 K3.1 Pro 和 MAI Code 2 Flash；Copilot 在 Xcode 27.3 的内置编码助手里正式可用，不用再装 beta 版 Xcode。我的看法：Copilot 正在变成「模型超市」，货架换得越勤，你越该把提示词和工作流做成模型无关的。<a href="https://pnx-ai-digest.vercel.app/">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-483-anthropic">HN 483 分：Anthropic 封预训练，评论区一半骂抽梯子一半喊早该如此</h3>
+<p>昨天 HN 最吵的一帖就是 Anthropic 的预训练封锁，483 分、483 条评论（截至撰写时），评论数追平分数在 HN 很少见。核心分歧：一方认为这是真安全——算法点子确实比芯片难管；另一方认为内部模型豁免就是护城河，安全只是包装。我的立场：两个动机可以同时为真，判断标准是它愿不愿意接受对所有人一视同仁的立法，它说愿意，那就等它兑现。<a href="https://hn.due.io/2026/12/19/0800/">原帖汇总</a></p>
+<h3 id="hn-494-glimmer-15">HN 494 分：Glimmer 1.5 让本地模型党过年了</h3>
+<p>Muse Glimmer 1.5 在 HN 拿了 494 分、154 条评论（截至撰写时），讨论焦点很实际：22 GiB 装下 1M 上下文是不是真的、INT4 降级 2% 可不可信、跟 Qwen4-35B-A3B 比谁更适合当本地编码 agent。已经有人在帖子里报自己机器上的实测速度。我的看法：本地模型的讨论从「能不能跑」变成「跑多快、降多少」，这本身就是进步。<a href="https://hn.due.io/2026/12/19/0800/">原帖汇总</a></p>
+<h3 id="hn-443-anthropic-rattleparser-bug">HN 443 分：Anthropic 的形式化验证语言 Rattle，parser 被找出三个 bug</h3>
+<p>Anthropic 刚开源的 Rattle 语言主打「证明你的系统代码到底干了什么，一路证到机器码」，结果 HN 上有人在它的 parser 里找出三个 bug，443 分、104 条评论（截至撰写时）。好在 README 从没声称 parser 本身被验证过，三个 bug 也都是拒绝合法代码而非放行坏代码。评论区共识：这正是形式化方法该有的打开方式——边界写清楚，bug 摆在台面上。做系统软件的人，这个仓库值得盯。<a href="https://hn.due.io/2026/12/19/0800/">原帖汇总</a></p>
+<h3 id="hn-329-cockroachdb">HN 329 分：CockroachDB 新版本转闭源，开源数据库又少一家</h3>
+<p>CockroachDB 宣布新版本转闭源，HN 329 分、201 条评论（截至撰写时）。老话题新案例：云厂商白嫖开源数据库卖托管，作者最后只能改协议或闭源。评论区在盘点还剩多少真正宽松协议的分布式数据库，以及「开源转闭源」对已部署用户的实际影响。我的看法：选基础设施时把协议当技术指标的一部分，BSL 和「源码可见」都不是开源，别等迁移那天才看清。<a href="https://hn.due.io/2026/12/19/0800/">原帖汇总</a></p>
+<h3 id="hn-250-redis-github">HN 250 分：Redis 官方确认 GitHub 被攻破，签名密钥中招</h3>
+<p>Redis 12 月 16 日确认：两名工程师的 GitHub token 被盗，12 月 14 日有人用它们往至少九个公开仓库推了 27 个 commit，还碰到了签名密钥，HN 250 分、99 条评论（截至撰写时）。讨论焦点是供应链老问题：单个工程师的 token 权限为什么能推这么多仓库、签名密钥为什么没有多人仪式保护。我的提醒：你依赖的每个开源项目，安全上限就是维护者账号的防护水平——锁版本、验签名、别无脑跟最新版。<a href="https://hn.due.io/2026/12/19/0800/">原帖汇总</a></p>
+<h2 id="ai_1">🛠️ AI 应用新品</h2>
+<h3 id="raycast-agents-mac-claude-chatgpt">Raycast Agents：免费 Mac 应用，接你现有的 Claude / ChatGPT 订阅</h3>
+<p>是什么：Raycast 新出的 Agents 应用，Mac 上用你已有的 Claude 或 ChatGPT 订阅跑编码和办公 agent，还能把 Claude Code、Codex 的现有项目和会话导入进来。解决什么问题：agent 工具越装越多，每个都要单独配、单独付费；它想做统一入口，订阅不重复买。价格：应用免费（截至撰写时），模型费用走你自己的订阅。适合谁：Mac 上同时用 Claude Code 和 Codex、受够了在几个终端窗口之间切的人；新应用先拿非核心项目试导入效果。<a href="https://metarix.io/news/2026-12-19">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="wring-20-ai">Wring 2.0：粘贴进 AI 之前，先在本地把密钥抹掉</h3>
+<p>是什么：Wring 2.0 上了 12 月 19 日 Product Hunt 榜单，Mac 本地离线运行，帮你在把日志、配置、报错粘进 AI 之前自动脱敏密钥和敏感信息。解决什么问题：多少人把带 token 的 .env 和完整日志直接甩给模型，自己都不知道。价格：榜单页未披露免费额度（截至撰写时），下载前去官网确认。适合谁：天天拿日志问 AI 排障的人；脱敏工具自己也要看清权限，离线运行是它最大的卖点，别装个要联网的「脱敏」工具。<a href="https://orangebot.ai/product-hunt-today">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="openai-8">OpenAI 全量额度重置：预计今天早上 8 点前到账，查你的账号</h3>
+<p>一句话：OpenAI 宣布一次性全量额度重置，预计北京时间 12 月 20 日早上 8 点前完成（截至撰写时），额度见底的人有望满血复活。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用领，打开 ChatGPT/Codex 看额度有没有刷新；把攒着的大任务排在今天跑。<a href="https://en.theblockbeats.news/flash/383735">原文链接</a></li>
+<li><strong>有效期</strong>：一次性重置，不是限额上调；各套餐是否全覆盖以账号实际显示为准</li>
+<li><strong>适合谁</strong>：这周把额度造完、还有活没干完的人</li>
+</ul>
+<h3 id="skydive-windows-1-1-2">Skydive Windows 版 + 每周免费 1 小时：到 1 月 2 日</h3>
+<p>一句话：Skydive 登陆 ChatGPT Windows 版，Plus 和 Business Standard 用户 Windows/Mac 双平台到 2027 年 1 月 2 日每周免费 1 小时（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：更新 ChatGPT 桌面版，在应用里开启 Skydive，拿它试语音/文字操控电脑；1 小时够测清它在你的工作流里值不值。<a href="https://www.fulcruminsights.io/ai-news/2026-12-19">参考汇总</a></li>
+<li><strong>有效期</strong>：2027 年 1 月 2 日截止，之后按套餐规则计费</li>
+<li><strong>适合谁</strong>：想试桌面 agent 又不想先掏钱的人；给它权限前先想清楚它能点到什么</li>
+</ul>
+<h3 id="unstructured-150">Unstructured $150 额度：文档解析白送，不绑卡</h3>
+<p>一句话：Unstructured 个人版注册送 $150 额度，不绑卡（12 月 18 日核查在架，截至撰写时），做 RAG 文档预处理的人够用很久。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，把 PDF、Word、HTML 的解析切分接过去，先清你积压的文档库。<a href="https://findaiapi.com/en/blog/post/free-ai-api-credits">参考汇总</a></li>
+<li><strong>有效期</strong>：额度用完为止，规则以官网为准</li>
+<li><strong>适合谁</strong>：在做知识库、RAG、文档问答的人；解析质量先拿自己的脏文档测，别信样例</li>
+</ul>
+<h3 id="speechmatics-100-12">Speechmatics $100 额度：语音转文字，12 个月有效</h3>
+<p>一句话：Speechmatics 注册送 $100 额度，不绑卡，有效期 12 个月，免费版含 2 路并发实时会话（12 月 18 日核查，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，接实时字幕或会议转写；昨天推的 Deepgram $200 如果已经领了，这家当第二路备份。<a href="https://findaiapi.com/en/blog/post/free-ai-api-credits">参考汇总</a></li>
+<li><strong>有效期</strong>：12 个月，过期作废，领了就排进使用计划</li>
+<li><strong>适合谁</strong>：做字幕、会议纪要、语音 agent 的人；并发要高的话免费版 2 路是天花板</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="anthropicsrattle">anthropics/rattle</h3>
+<p>一句话介绍：Anthropic 的研究预览语言，Rust 风格语法加依赖类型，函数带 requires/ensures 契约，工具链把证明一路查到 x86 机器码。解决什么问题：系统代码「我觉得没问题」不算数，它让你把正确性证出来，还附带给编码 agent 用的 skills 帮你写证明。⭐ 约 19,019，单日涨约 13,109（截至撰写时），是昨天涨星最猛的仓库。适合：做系统软件、安全关键代码的人；官方明说未审计、研究预览，别上生产。<a href="https://github.com/anthropics/rattle">项目地址</a></p>
+<h3 id="jonathanmullernomodem">jonathanmuller/NoModem</h3>
+<p>一句话介绍：把 5 美元的 ESP32-S3 Wi-Fi 芯片变成 LTE 调制解调器，不用 SIM 卡，靠 SoftSIM 配置。解决什么问题：物联网设备想联网又不想办卡、不想加模组成本。⭐ 单日涨约 2,947（截至撰写时）。适合：玩嵌入式和硬件极客的人；合规问题先想清楚，射频这事每个国家规矩不一样。<a href="https://github.com/jonathanmuller/NoModem">项目地址</a></p>
+<h3 id="stablyaiorca">stablyai/orca</h3>
+<p>一句话介绍：在独立 Git worktree 里并排跑多个编码 agent，横向比较谁干得好。解决什么问题：Claude Code、Codex、Grok Build 各说各话，同一任务派给几个 agent 并排看 diff，选最好的合并。⭐ 单日涨约 2,170（截至撰写时）。适合：手里有多个订阅、想认真做 agent 选型的人；并行跑的 token 账单也是并行的，心里有数。<a href="https://github.com/stablyai/orca">项目地址</a></p>
+<h3 id="popostaipopost">PopostAI/popost</h3>
+<p>一句话介绍：让你的编码 agent 照着爆款参考，把社交视频或图文轮播用自己的文案和产品重做一版。解决什么问题：内容创作者想跟热点格式，又不想手动拆解每条爆款的结构。⭐ 单日涨约 1,397（截至撰写时）。适合：做短视频和社交运营的人；学格式可以，搬内容不行，版权线自己守。<a href="https://github.com/PopostAI/popost">项目地址</a></p>
+<h3 id="google-geminigemini-skills">google-gemini/gemini-skills</h3>
+<p>一句话介绍：Google 官方的 Gemini skills 仓库，教 agent 怎么正确用 Gemini API、SDK 和模型能力。解决什么问题：agent 调 API 全靠猜，官方 skills 把正确用法喂给它，少踩参数和版本坑。⭐ 约 6,646，单日涨约 718（截至撰写时）。适合：在用 Gemini 做开发、又用编码 agent 写代码的人，装上等于给 agent 配了官方说明书。<a href="https://github.com/google-gemini/gemini-skills">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="meta-modelsmuse-glimmer-15-30b">meta-models/Muse-Glimmer-1.5-30B</h3>
+<p>是什么：Meta 昨天发布的 30B 稠密多模态模型权重，Apache 2.0，全精度和两种 4-bit 量化版都在 HF 上。能干嘛：本地跑编码和 agent 任务，INT4 版约 22.1 GiB 装下权重加 1M 上下文，24GB 显卡或大内存 Mac 可跑；不想本地跑也能走第三方 API。下载量约 4,645、点赞约 723（截至撰写时，上线两天）。适合谁：想把代码和数据留在自己机器上的人；先看上面动态里的跑分表和短板再下载，20 多 GB 不是小文件。<a href="https://upcurrent.dev/daily/2026-12-19.html">参考汇总</a></p>
+<h3 id="deepseek-aideepseek-v41-flash-1214">deepseek-ai/DeepSeek-V4.1-Flash-1214</h3>
+<p>是什么：DeepSeek V4.1 Flash 的 1214 版权重，MIT 协议，1M 上下文，支持图文交错输入和并行工具调用，HF 热门榜第一。能干嘛：API 直接调是主流，自部署要服务器级显存（权重文件约 475GB，截至撰写时），个人机器别想了。下载量约 110,420、点赞约 4,027（截至撰写时）。适合谁：做 agent 应用、要便宜大上下文模型的人；昨天 Kimi K3 下架的背景就是 Flash 类模型把量吃光了，这就是那个量。<a href="https://upcurrent.dev/daily/2026-12-19.html">参考汇总</a></p>
+<h2 id="raycast-agents">🛠️ 值得一试的工具：Raycast Agents</h2>
+<p>是什么：Raycast 新出的免费 Mac 应用，用你现有的 Claude 或 ChatGPT 订阅跑 agent，能导入 Claude Code、Codex 的项目和会话。解决什么痛点：编码 agent 工具越装越多，入口、配置、订阅全是碎的；它想把这层收成一个。免费额度：应用本身免费（截至撰写时），模型费用走你自己的订阅，不重复掏钱。</p>
+<p><strong>verdict：值得试</strong>——Mac 用户、已经订了 Claude 或 ChatGPT 的，下载导入一个现有项目跑半天就知道顺不顺手；Windows 用户和没订阅的人先观望。</p>
+<h2 id="3-copilot-gemini-helium">🎓 3 分钟小教程：在 Copilot 里切到 Gemini Helium 干长链条活</h2>
+<p><strong>前置条件</strong>：Copilot Pro、Pro+、Max、Business 或 Enterprise 的按量计费套餐（年付 premium requests 老套餐选不到）；VS Code、JetBrains、Xcode 或 Copilot CLI 任一入口。</p>
+<ol>
+<li>打开 Copilot Chat，在模型选择器里找 Gemini Helium——分批推送中，没看到就是还没轮到你，过两天再看。</li>
+<li>挑一个多步骤任务给它：比如「读这三个文件、跑测试、把失败的用例修好」，Helium 的定位就是这种连续工具调用的 agent 活，价格输入 $1.50、输出 $7.50 每百万 token（截至撰写时）。</li>
+<li>同一个任务再用你平时主力模型跑一遍，对比耗时、AI Credits 消耗和改动质量；Business/Enterprise 管理员记得先在 Copilot 策略设置里确认模型已启用。</li>
+</ol>
+<p><strong>预期效果</strong>：三分钟摸清 Helium 在你的代码库上是真便宜好用还是只有标价好看，以后批量改代码、跑长链条任务时知道该派给谁。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-19-daily.html">AI 码力日报 · 2026年12月19日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-19-daily.html">AI 码力日报 · 2026年12月19日</a></li>
+<li><a href="../posts/2026-12-18-daily.html">AI 码力日报 · 2026年12月18日</a></li>
+<li><a href="../posts/2026-12-17-daily.html">AI 码力日报 · 2026年12月17日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

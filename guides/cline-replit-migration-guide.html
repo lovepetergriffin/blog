@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cline 被 Replit 收购后还能用吗？Credits 与 ClinePass 停用时间、退款和迁移全指南 - 互联网指南</title>
+<meta name="description" content="Cline 2026 年 12 月 16 日被 Replit 收购：开源扩展还能继续用，但 Cline 账号、Credits 和 ClinePass 将在 2027 年 1 月 15 日停用。本文讲清时间表、退款入口，以及切到自带 API Key、OpenRouter 或本地模型的完整步骤。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/cline-replit-migration-guide.html">
+<meta property="og:title" content="Cline 被 Replit 收购后还能用吗？Credits 与 ClinePass 停用时间、退款和迁移全指南 - 互联网指南"><meta property="og:description" content="Cline 2026 年 12 月 16 日被 Replit 收购：开源扩展还能继续用，但 Cline 账号、Credits 和 ClinePass 将在 2027 年 1 月 15 日停用。本文讲清时间表、退款入口，以及切到自带 API Key、OpenRouter 或本地模型的完整步骤。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cline 被 Replit 收购后还能用吗？Credits 与 ClinePass 停用时间、退款和迁移全指南 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 上手教程</div>
+    <h1>Cline 被 Replit 收购后还能用吗？Credits 与 ClinePass 停用时间、退款和迁移全指南</h1>
+    <div class="meta"><time>发布于 2026-12-20</time><span class="difficulty">新手</span><a class="tag" href="/guides/">Cline</a><a class="tag" href="/guides/">Replit</a><a class="tag" href="/guides/">ClinePass</a><a class="tag" href="/guides/">AI 编程</a><a class="tag" href="/guides/">VSCode</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>Cline 本身没死，死的是 Cline 自己的账号付费服务。</strong> 2026 年 12 月 16 日 Replit 宣布收购 Cline，VS Code 扩展、JetBrains 插件、CLI 和桌面应用继续开源、继续能用；但 Cline Credits 和 ClinePass 只用到 2027 年 1 月 15 日，之后必须换成你自己的模型服务商。一直用自带 API Key 的人，基本什么都不用改。</p>
+<p>跟你有啥关系：如果你冲着 ClinePass 的包月价入的坑，或者账户里还躺着没用完的 Credits，现在就得做两件事——决定钱是花掉还是退掉，再把模型来源切走。拖到 1 月 15 日之后，登录和账户后台一起关，退款入口也跟着没了。下面我按官方过渡页的时间表，把每一步讲清楚。价格与日期截至撰写时（2026 年 12 月 19 日），以 Cline 官方文档为准。</p>
+<h2 id="cline">Cline 被收购后，到底什么停、什么不停？</h2>
+<p>先把两件事分开，这是很多人看新闻看糊涂的地方：</p>
+<p><strong>不停的：软件本身。</strong> Cline 是 Apache 2.0 开源项目，源码和文档继续留在 GitHub。VS Code 扩展、JetBrains 插件、CLI、桌面应用都跑在你自己电脑上，接哪个模型服务商由你选。你的任务历史、设置、已保存的 API Key、规则文件和 MCP 配置都在本地，不受这次收购影响。</p>
+<p><strong>停的：Cline 自己的账号体系。</strong> 也就是「注册一个 Cline 账号、往里充 Credits 或订 ClinePass、由 Cline 转卖模型用量」这条路。Replit 买的是 Cline 的团队和技术，显然不想继续经营这门转卖生意的账。</p>
+<p>所以判断自己受不受影响就一个问题：<strong>你在 Cline 设置里选的 API Provider 是不是 Cline 或 ClinePass？</strong> 是，就得迁移；选的是 DeepSeek、Anthropic、OpenAI、OpenRouter 或本地模型，那就没你的事，更新一下扩展版本即可。</p>
+<h2 id="_1">时间表是怎样的？三个日期别错过</h2>
+<p>官方过渡页给了三个时间点：</p>
+<p><strong>2026 年 12 月 16 日（已生效）：</strong> 新账号注册关闭（老账号还能登录）；不能再买 Credits、新订 ClinePass 或新建组织；订阅自动续费和 Credits 自动充值都已停掉；Cline Cloud 任务被弃用，不能新建，已有的云端会话也不再在应用里显示；Teams 计划的在付订单自动退款，计划本身可用到 1 月 15 日。</p>
+<p><strong>2027 年 1 月 15 日（关键截止日）：</strong> Credits 和 ClinePass 正式结束，并从应用的服务商列表里消失；还指着它们的任务会停下来提示你换服务商。同一天，账号登录、账户后台、桌面应用里的连接器（比如 Gmail）全部停用。</p>
+<p><strong>2027 年 2 月 12 日之前：</strong> 账号数据删除（法律、税务等必须保留的除外）。本地的任务历史和设置不在删除范围，因为它们本来就存在你自己电脑上。</p>
+<p>还有一个容易踩的坑：<strong>老版本 Cline 不知道这次停用。</strong> 官方明确提醒，旧版在 1 月 15 日之后用 Credits 发请求会无声失败、不给任何解释。先把扩展更新到最新版，新版会在界面里显示停用日期并引导你换服务商。</p>
+<h2 id="credits-clinepass">Credits 和 ClinePass 里的钱怎么办？</h2>
+<p>已有的 Credits 和当前 ClinePass 订阅（此前是 9.99 美元/月）都能用到 2027 年 1 月 15 日，只是不会再续费。用不完的，走官方退款申请页——入口在账户后台里。</p>
+<p>这里有个时间陷阱：<strong>退款页在后台里，后台 1 月 15 日关闭。</strong> 所以退款申请必须在那之前提交，别想着「等停用了再说」。我的建议很简单：</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<ul>
+<li>余额不多、平时用得勤：这几周正常花掉，省得走流程。</li>
+<li>余额明显用不完、或刚订了年付：现在就去提交退款，别拖。</li>
+<li>Teams 用户不用动手，在付订单会自动退。</li>
+</ul>
+<h2 id="1-15-cline">1 月 15 日之后怎么继续用 Cline？四条路选一条</h2>
+<p>官方推荐了三条路，我再补上对国内用户最实在的第四条。换服务商不影响你的任务历史、规则和 MCP 配置，换完接着干活。</p>
+<h3 id="api-key">路线一：自带 API Key（我最推荐国内用户走这条）</h3>
+<p>你手里有任何一家的 Key——DeepSeek、Anthropic、OpenAI、Gemini 都行——在 Cline 设置里把 API Provider 切到对应服务商，粘贴 Key，选模型，完事。</p>
+<p>国内用户首选 DeepSeek：官网直连、人民币充值、按量付费，Agent 编程的实际账单比包月订阅低一截。完整配置和成本账我写在 <a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程</a> 里，照着配半小时搞定；只想先搞懂价格，看 <a href="/guides/deepseek-api-pricing-guide.html">DeepSeek API 价格全攻略</a>。</p>
+<h3 id="openrouter">路线二：OpenRouter（官方默认推荐）</h3>
+<p>一个账号通吃几百个模型，包括免费模型。步骤：打开 Cline 设置，API Provider 选 OpenRouter，点「Get OpenRouter API Key」跳转授权，Key 会自动填回来；然后把模型改成 <code>openrouter/free</code>——注意默认选中的是付费模型，没充钱的话必须手动改。</p>
+<p>免费模型的坑要知道：OpenRouter 对免费模型有每日请求次数限制，而 Cline 每执行一步就发一次请求，一个长任务可能把当天额度吃光。偶尔用用可以，天天写代码还是得充钱或换路线一。也可以在模型列表里搜 <code>free</code>，挑 ID 以 <code>:free</code> 结尾的具体模型。</p>
+<h3 id="vercel-ai-gateway">路线三：Vercel AI Gateway</h3>
+<p>有 Vercel 账号的话，在其后台的 AI Gateway 里建一个 API Key，回到 Cline 设置里选 Vercel AI Gateway 粘贴进去，再选模型。Vercel 有免费层模型清单，具体额度和价格以 Vercel 官网为准。这条路适合本来就在用 Vercel 部署项目的人，少管一个账号。</p>
+<h3 id="_2">路线四：本地模型（完全免费，但吃内存）</h3>
+<p>用 Ollama 或 LM Studio 在自己电脑上跑模型，不要账号、不要 Key、代码不出本机。VS Code 里在 Cline 设置选 Local Models，桌面应用选 Provider → Local，CLI 跑 <code>cline local</code>，Cline 会检测你的硬件并推荐、下载合适的模型。</p>
+<p>门槛摆在这：官方说最小的推荐模型也要约 10GB 内存，全能型约 23GB。16GB 内存的机器能跑小模型，但写复杂代码的效果和云端大模型没法比。适合代码敏感、完全不能出网的场景，日常开发我不建议当主力。</p>
+<h2 id="cline_1">新装 Cline 的人要注意什么？</h2>
+<p>欢迎界面可能还留着需要 Cline 账号的选项，比如 Absolutely Free、Frontier Model、ClinePass、Sign in with Cline。注册已经关闭，这些全是死胡同，直接跳过，选「用自己的 API Key」或「本地模型」那一项往下走。</p>
+<h2 id="cline_2">要不要干脆换掉 Cline？</h2>
+<p>没必要因为收购就跑路。软件开源、本地运行、能接任何模型，这三条恰恰是它最抗风险的地方——这次停用的正是「把用量托管给一家公司」的那部分，换成自带 Key 之后，你的依赖就只剩模型服务商本身。真要比较同类工具，Roo Code、Kilo Code 是同思路的 VS Code 扩展；想看全景选型，读我的 <a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南</a>。订阅制工具的免费额度怎么算，可以对照 <a href="/guides/github-copilot-free-vs-pro.html">GitHub Copilot 免费版 vs 付费版</a>。</p>
+<p>我的做法：扩展更新到最新版，Provider 切到自带 Key，Credits 余额该退的这周就退。剩下的，照常写代码。</p>
+<p>信息口径截至 2026-12-19，时间表与迁移步骤来自 Cline 官方过渡文档（docs.cline.bot 的 joining-replit 页），收购消息来自 Replit 2026 年 12 月 16 日的公告；日期和政策如有变动，以官方页面为准。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/antigravity-cli-guide.html">Antigravity CLI 教程：Gemini CLI 停服后怎么迁移，免费额度到底有多少</a></li><li><a href="/guides/claude-opus-4-5-guide.html">Claude Opus 4.5 上手指南：降价三分之二之后，什么时候值得用它写代码</a></li><li><a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略：安装、配置国产模型与高频命令详解</a></li><li><a href="/guides/claude-unban-guide.html">Claude 账号被封了怎么办：申诉解封与防再封全流程</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

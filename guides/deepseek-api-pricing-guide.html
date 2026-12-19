@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek API 价格全攻略：Flash 与 V4 Pro 多少钱、高峰闲时怎么算、5 种省钱姿势 - 互联网指南</title>
+<meta name="description" content="DeepSeek API 价格截至 2026 年 12 月：deepseek-flash 高峰输入 0.30 美元、输出 1.20 美元/百万 token，闲时半价，缓存命中只要 0.006 美元。本文讲清高峰时段换算成北京时间、缓存怎么省钱、Flash 和 V4 Pro 怎么选，附真实账单测算。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/deepseek-api-pricing-guide.html">
+<meta property="og:title" content="DeepSeek API 价格全攻略：Flash 与 V4 Pro 多少钱、高峰闲时怎么算、5 种省钱姿势 - 互联网指南"><meta property="og:description" content="DeepSeek API 价格截至 2026 年 12 月：deepseek-flash 高峰输入 0.30 美元、输出 1.20 美元/百万 token，闲时半价，缓存命中只要 0.006 美元。本文讲清高峰时段换算成北京时间、缓存怎么省钱、Flash 和 V4 Pro 怎么选，附真实账单测算。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DeepSeek API 价格全攻略：Flash 与 V4 Pro 多少钱、高峰闲时怎么算、5 种省钱姿势 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 羊毛攻略</div>
+    <h1>DeepSeek API 价格全攻略：Flash 与 V4 Pro 多少钱、高峰闲时怎么算、5 种省钱姿势</h1>
+    <div class="meta"><time>发布于 2026-12-20</time><span class="difficulty">新手</span><a class="tag" href="/guides/">DeepSeek</a><a class="tag" href="/guides/">API 价格</a><a class="tag" href="/guides/">省钱</a><a class="tag" href="/guides/">AI 编程</a><a class="tag" href="/guides/">免费额度</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>DeepSeek API 是现在个人开发者能用到的最便宜的正经模型接口，没有之一。</strong> 主力模型 deepseek-flash 高峰时段输入 0.30 美元、输出 1.20 美元（每百万 token），闲时直接半价；Agent 编程里最占量的重复输入走缓存命中价，只要 0.006 美元。日常写代码一个月几美元到十几美元，比 20 美元/月的订阅制工具便宜，而且不用的时候一分钱不花。</p>
+<p>跟你有啥关系：2026 年 12 月 14 日 DeepSeek 把 deepseek-flash 背后换成了新版 DeepSeek-V4.1-Flash-1214，调用方式和价格都没变——你什么都不用改，模型已经升级了。这篇把官方价格表翻译成人话：高峰到底是北京时间几点、缓存命中为什么是省钱大头、Flash 和 V4 Pro 怎么分工、以及我自己在用的省钱姿势。所有价格截至撰写时（2026 年 12 月 19 日），来自 DeepSeek 官方定价页，充值前建议再瞄一眼官网。</p>
+<h2 id="deepseek-api">DeepSeek API 现在有几个模型，分别多少钱？</h2>
+<p>官方在售就两个模型，价格按每百万 token 计，分高峰、闲时两档，闲时一律半价：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输入（缓存未命中）高峰/闲时</th>
+<th>输入（缓存命中）高峰/闲时</th>
+<th>输出 高峰/闲时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deepseek-flash（V4.1-Flash-1214）</td>
+<td>$0.30 / $0.15</td>
+<td>$0.006 / $0.003</td>
+<td>$1.20 / $0.60</td>
+</tr>
+<tr>
+<td>deepseek-v4-pro（V4-Pro-0813）</td>
+<td>$1.32 / $0.66</td>
+<td>$0.044 / $0.022</td>
+<td>$3.96 / $1.98</td>
+</tr>
+</tbody>
+</table>
+<p>几个规格要点：两个模型上下文都是 1M token，最大输出 384K；Flash 支持看图（Vision），V4 Pro 不支持；并发上限 Flash 是 2500、V4 Pro 是 500，个人用绰绰有余。接口同时兼容 OpenAI 和 Anthropic 两种格式，base_url 分别是 <code>https://api.deepseek.com</code> 和 <code>https://api.deepseek.com/anthropic</code>，这意味着很多给 Claude Code、Codex 写的工具改个地址就能接 DeepSeek。</p>
+<p>老模型名 <code>deepseek-v4-flash</code> 还能用，但请求会被转到新版 Flash 并按 Flash 价格计费，新项目直接写 <code>deepseek-flash</code> 就行。</p>
+<h2 id="_1">高峰时段是北京时间几点？</h2>
+<p>官方定义：周一到周五（中国法定节假日除外）的 UTC 01:00–04:00 和 06:00–10:00 是高峰，其余全是闲时。换算成北京时间（UTC+8）：</p>
+<ul>
+<li><strong>高峰：工作日 09:00–12:00 和 14:00–18:00</strong></li>
+<li><strong>闲时：工作日午休、晚上、凌晨，以及周末和节假日全天</strong></li>
+</ul>
+<p>说白了就是上班时间贵、下班和周末半价。学生党和晚上写代码的夜猫子，天然大部分时间在闲时档；上班族白天在公司用，基本全程高峰。这个时间表是后面省钱姿势的地基，先记住。</p>
+<h2 id="agent">缓存命中是什么，为什么 Agent 编程靠它省钱？</h2>
+<p>这是理解 DeepSeek 账单的关键。Agent 工具（Cline、Claude Code 这类）干活的方式是每一步都把整个对话历史和读过的代码重新发给模型，一天下来输入 token 动辄几百万、上千万。如果全按 0.30 美元算，账单会很难看。</p>
+<p>缓存机制解决的就是这个：和之前请求重复的前缀部分，DeepSeek 直接从缓存里读，按缓存命中价收费——Flash 高峰 0.006 美元，只有正常输入价的五十分之一。代码库不变、对话前缀不变的部分，基本都走这个价。</p>
+<p>算一笔具体的账。假设一个任务输入 100 万 token、输出 20 万 token：</p>
+<ul>
+<li>全部未命中、高峰：输入 $0.30 + 输出 $0.24 = <strong>$0.54</strong></li>
+<li>其中 90% 命中缓存、高峰：输入约 $0.035 + 输出 $0.24 = <strong>约 $0.28</strong></li>
+<li>同样 90% 命中、闲时：<strong>约 $0.14</strong></li>
+</ul>
+<p>看出门道了吧：缓存命中后，账单大头变成输出 token。所以真正烧钱的是让模型没完没了地输出长篇大论，而不是它读了多少代码。</p>
+<h2 id="flash-v4-pro">Flash 和 V4 Pro 怎么选？</h2>
+<p>我的分工很简单：<strong>默认 Flash，卡住再上 Pro。</strong></p>
+<p>Flash 是主力：便宜四倍多、支持看图、并发高，日常写功能、改 bug、读代码、跑批量任务都够用。12 月 14 日换上的 1214 新版就是冲着 Agent 编程去的，老用户无感升级。</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<p>V4 Pro 留给真正难的活：复杂架构设计、跨多文件的疑难重构、Flash 反复改不对的问题。它的价格是 Flash 的 4.4 倍左右，全天开着用账单会明显涨一截，但偶尔开一两次解决关键问题，花的钱仍然比订阅制工具的月费零头还少。</p>
+<p>反过来提醒一句：别因为 Pro 贵就永远不用。一次失败的长任务烧掉的 token，往往比直接上 Pro 一次解决还贵。</p>
+<h2 id="5">5 种省钱姿势，照着做就行</h2>
+<p><strong>1. 能闲时跑的活，挪到闲时。</strong> 批量任务、代码库全量分析、生成文档这类不急的活，放到晚上或周末跑，直接半价。白天交互式写代码没法挪，就别纠结高峰价了，缓存命中后差距没那么大。</p>
+<p><strong>2. 别频繁开新对话，也别中途大改系统提示。</strong> 缓存靠前缀匹配，你每开一个新会话、每改一次规则文件，前缀就变了，缓存要重新攒。同一件事在一个会话里做完，规则文件定好就别天天改。</p>
+<p><strong>3. 让输出变短。</strong> 输出是账单大头。在规则里写明「先给结论、代码只给改动部分、不要复述需求」，能实打实省钱，也省你的阅读时间。</p>
+<p><strong>4. 小活别上 Pro，难活别硬扛 Flash。</strong> 按上面的分工走，模型选错是第二大浪费来源。</p>
+<p><strong>5. 充值小额多次，别一次充一大笔。</strong> 官方定价页明说了价格可能调整。API 余额不是存款，按一两个月的用量充，价格战打起来你随时能享受新价，也不怕余额沉淀。扣费顺序是先扣赠送余额、再扣充值余额，赠送额度别浪费。</p>
+<h2 id="_2">官网直连和第三方平台，哪个划算？</h2>
+<p>先说结论：<strong>个人用户直接用官网。</strong> DeepSeek 开放平台国内网络直连，注册、充值都不需要代理，这是它相对 Claude、OpenAI 最大的优势。第三方聚合平台（比如 OpenRouter 这类一个 Key 通吃多家的）胜在方便——一个账号切换几百个模型，Cline 官方这次迁移也把 OpenRouter 列为默认推荐（背景见 <a href="/guides/cline-replit-migration-guide.html">Cline 被 Replit 收购后的迁移指南</a>）——但同一模型在聚合平台的价格通常不低于官网，还多一层服务商。我的用法：主力 DeepSeek 走官网直连，需要临时试别家模型时才走聚合平台。</p>
+<p>把 DeepSeek 接进编辑器的完整步骤，看 <a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程</a>；想横向比较各家 AI 编程工具的订阅价和免费额度，看 <a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南</a> 和 <a href="/guides/github-copilot-free-vs-pro.html">GitHub Copilot 免费版 vs 付费版</a>。</p>
+<h2 id="_3">常见问题</h2>
+<p><strong>Q：DeepSeek API 有免费额度吗？</strong>
+A：官方以充值按量付费为主，赠送余额以平台活动为准、会变，注册时看一眼控制台最准。别指望靠免费额度长期跑 Agent——好消息是它的单价低到「付费也像薅羊毛」，一个月几美元的账单不需要免费额度来救。</p>
+<p><strong>Q：一个月大概花多少钱？</strong>
+A：普通强度每天写几小时代码、主力 Flash，多在每月 5–15 美元区间，晚上和周末用得多还会更低。全天高峰重度跑 Pro 的人才会摸到几十美元——那种强度换任何订阅制工具也早就触顶限速了。</p>
+<p><strong>Q：价格以后会涨吗？</strong>
+A：官方保留调价权利，历史上几次大版本更新都是降价或持平（这次 1214 升级价格不变）。小额充值就是对冲这个风险的最好办法。</p>
+<p>价格与规格截至 2026-12-19，来自 DeepSeek 官方定价页（api-docs.deepseek.com 的 Models &amp; Pricing）与 2026 年 12 月 14 日官方更新日志；厂商改价快，充值前请以官网为准。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/cursor-grok-build-pricing-guide.html">Cursor 改名 Grok Build 了：2026 年 12 月最新价格与免费额度全解析</a></li><li><a href="/guides/gemini-cli-free-guide.html">Gemini CLI 免费额度变天了：1000 次/天已停，2026 年 11 月还能怎么免费/低价用</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
