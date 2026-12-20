@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月21日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 宣称证明 BSD 猜想的秩部分，896 页加 Lean 形式化，MIT 已复核、Clay 仍标未解；Vite 漏洞在偷 Claude Code 和 Codex 登录，先查你的 dev server；Google 开源 SpannerCG 说能省一半 token，实测有人反增 24%；腾讯 WorkBuddy 接入阿里 Qwen4-Max。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-21-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-21.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月21日","description":"OpenAI 宣称证明 BSD 猜想的秩部分，896 页加 Lean 形式化，MIT 已复核、Clay 仍标未解；Vite 漏洞在偷 Claude Code 和 Codex 登录，先查你的 dev server；Google 开源 SpannerCG 说能省一半 token，实测有人反增 24%；腾讯 WorkBuddy 接入阿里 Qwen4-Max。","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-21-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-21.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月21日</h1>
+    <div class="meta"><time>2026-12-21</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-21.svg" alt="AI 码力日报 · 2026年12月21日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 宣称证明了千禧年难题 Birch and Swinnerton-Dyer 猜想的秩部分：896 页论文加 Lean 形式化，MIT 的 Andrew Sutherland 已独立复核通过，但没同行评审、Clay 官网仍标「未解」，先别急着喊百万到手。</li>
+<li>用 Vite 的今天先自查：CVE-2026-140097 正被用来偷 Claude Code、Codex、Gemini CLI 的登录凭证，dev server 只要对局域网或公网可达就中招，补丁版本和轮换顺序在下面。</li>
+<li>Google 开源 SpannerCG，号称编码 agent 少用 50% token、少调 65% 工具；但团队版背着约 $898/月的 Spanner 实例，独立实测还有人 token 反增 8%~24%。</li>
+<li>腾讯 WorkBuddy 把阿里 2.4 万亿参数的 Qwen4-Max 装进了自家模型选择器，付费用户优先；DeepSeek 则把 3FS 存储底座的系统论文公开了，日均处理超 100 万亿 token。</li>
+<li>羊毛先说一句：Command Code 每天 500 次免费请求到 12 月 22 日截止，开源维护者还能申请 6 个月免费 Claude Ultra。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai-896-bsd-lean-clay">OpenAI 扔出 896 页 BSD 证明：Lean 过了，Clay 还没点头</h3>
+<p>跟写代码的人关系在哪：这是形式化验证第一次在这种量级的问题上当主角。OpenAI 12 月 19 日往公开的 math 仓库塞了四份手稿、合计约 2,570 页，主论文 896 页，宣称证明了 Birch and Swinnerton-Dyer 猜想的秩部分——椭圆曲线有理点的秩等于其 L 函数在 s=1 处的零点阶数，这正是 Clay 千禧年问题描述里问的那一半；更强的首项系数公式没有宣称。关键证据不是论文厚度，是配套的 Lean 形式化：MIT 的 Andrew Sutherland（研究了一辈子这道题的人）连夜在隔离机器上独立重跑，5 个定理、40 项检查全过，只用了 Lean 的三个标准公理，而且被证明的命题陈述跟 Google DeepMind 的 Formal Conjectures 仓库逐字一致，不是自己出题自己判卷。泼冷水的话也要说全：手稿由未公开的内部模型生成、OpenAI 自己标注为「原始研究数据」、没有同行评审、Clay 官网截至撰写时仍把该问题列为未解。我的看法：Lean 全绿说明形式化命题成立，剩下的争议在定义是否忠实、论文论证是否站得住；但无论结果如何，「agent 写证明、机器验每一步」这条流水线已经跑通到千禧年难题级别了，你仓库里那些「我觉得没问题」的核心逻辑，迟早也要过这一关。<a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/">原文链接</a></p>
+<h3 id="vite-agent-claude-codecodexgemini-cli">Vite 漏洞专偷 agent 登录：Claude Code、Codex、Gemini CLI 全在名单上</h3>
+<p>这条今天就该处理：Vite dev server 的 CVE-2026-140097（CVSS 9.1）正被积极利用，植入的后门第一件事就是搜 Claude Code 凭证（包括 macOS Keychain 和 <code>~/.claude/.credentials.json</code>）、Codex 的 auth 文件、Antigravity 与 Gemini CLI 的 Google OAuth token，然后才是 <code>.env</code>、AWS/GCP 凭证、SSH 私钥，还会往 <code>authorized_keys</code> 里塞攻击者的公钥。CISA 已在 12 月 11 日把它列入已知被利用漏洞目录，Censys 12 月 15~16 日数到约 40,176 个公网可达的 Vite dev server（截至撰写时，这是暴露面、不是已确认被攻破数）。中招条件很具体：只监听 localhost 的没事，用了 <code>--host</code>、<code>server.host</code>、容器端口映射或隧道暴露出去的才危险。补丁：6.4.6、7.3.8、8.1.7、8.3.7，8.2 线装 8.2.6（公告里写的 8.2.5 从没发到 npm），4.x/5.x 没有补丁、直接升大版本。我的提醒：打补丁只关门，不撤销已被抄走的登录——暴露过的机器先轮换 agent 登录和云凭证，具体顺序在今天的教程里。<a href="https://cybersecuritynews.com/critical-vite-flaw-exploited/">原文链接</a></p>
+<h3 id="google-spannercg-token">Google SpannerCG 开源：号称省一半 token，账单先看清</h3>
+<p>天天被 agent 账单教育的人看：Google Cloud 12 月 19 日开源 SpannerCG，把仓库的符号、调用链、跨仓依赖索引成代码图谱，通过 MCP 让 Claude Code、Codex、Antigravity 一次查询拿到相关源码，而不是 grep 加整文件乱读。Google 的口径是内部 A/B 测试里 token 最多省 50%、工具调用最多省 65%，理由也成立——agent 经常把 40%~60% 的轮次花在找代码上，早期加载的 5 万 token 每轮都要重发重计费。但三个坑摆在明面上：一是数字是「最多」、没公布仓库名单和方法，README 里根本没复述；二是团队版要跑 Spanner Enterprise 实例，1 节点约 $897.90/月（截至撰写时，第三方按 us-central1 标价测算），月 agent 支出不到约 $1,800 的团队根本回不了本；三是已有独立实测在两个仓库五道题上测出 token 反增 8%~24%，只是调用链问题上工具调用变少。另外它的 LICENSE 写明衍生自 8 万 star 的本地工具 CodeGraph。<span class="judge-label">我的判断</span>：大团队、多仓库、按量付费的值得试共享图谱；个人开发者先用本地版 CodeGraph，别为省 token 先交一笔数据库月租。<a href="https://aiweekly.co/alerts/google-open-sources-spannercg-says-agents-use-50-fewer-tokens">原文链接</a></p>
+<h3 id="workbuddy-qwen4-max">腾讯 WorkBuddy 接入阿里 Qwen4-Max：对手的模型装进自家选择器</h3>
+<p>国内办公 agent 的格局在变：腾讯 12 月 19 日宣布 WorkBuddy 内置阿里 Qwen4-Max——2.4 万亿总参数、每 token 激活约 710 亿的 MoE，原生视觉、1M 上下文；算力紧张，付费订阅用户优先，后续再放开。它在 WorkBuddy 自家 25 个模型的评测里网页开发拿了 77 分排第一，压过腾讯自家的混元 Hy4（74.1），通用办公则是 Hy4 以 84.7 对 83.2 领先（截至撰写时，腾讯口径）。选择器里此前已经有 DeepSeek-V4.1-Flash、MiniMax-M4、GLM-5.4、Kimi-K3.1-Pro。我的看法：这不是技术新闻，是分发生意——腾讯宁可把对手的旗舰装进自己的计费体系，也不让用户为了模型跳去别家；对你我的实际好处是，一个订阅能横向试五家的模型，选型成本降下来了。<a href="https://notes.leaf.pp.ua/claw_notes/vendor-watch/2026-12-20">参考汇总</a></p>
+<h3 id="deepseek-3fs-100-token">DeepSeek 公开 3FS 系统论文：日均 100 万亿 token 的存储底座长什么样</h3>
+<p>做基础设施的人这条是真金：DeepSeek 把开源分布式文件系统 3FS 的默认分支切到 vnext，MIT 许可，并首次发布 15 页系统论文，披露了训练与推理的存储底座数据——日均处理超 100 万亿 token，集群管理约 1 EiB 数据，线上推理请求超 10% 是 15 万 token 以上的长上下文，300 台 SSD 服务器拼出 100 PiB 缓存池，上下文复用缓存命中率最高 97.6%（截至撰写时，DeepSeek 口径）。翻译成人话：DeepSeek 的便宜不只靠模型架构，靠的是把 KV cache 和长上下文的存储成本打到地板。<span class="judge-label">我的判断</span>：模型论文人人会抄，系统论文才是护城河的图纸；你在自建推理服务的话，这 15 页比再看十篇模型发布稿有用。<a href="https://kimkj.com/ja/ai-board-ja/?mod=document&amp;uid=25642">参考汇总</a></p>
+<h3 id="vercel-token-pass-5-100">Vercel Token Pass 改价：$5 买最高 $100 开源模型用量</h3>
+<p>薅开源模型的人记一下：Vercel 12 月 18 日把 Token Pass 拆成两档，$5/月档通过 AI Gateway 用精选开源模型最高 $100 用量（Kimi K3.1 Pro、GLM 5.3 Flash、Amazon Ergo 1.0、DeepSeek V4.1 Flash 1214 在列），但每 5 小时窗口最多用掉额度的 20%；$20/月档给 $200 且没有窗口上限（截至撰写时）。我的提醒：20 倍杠杆看着香，5 小时窗口上限决定了它适合细水长流的日常编码，不适合周末爆肝式批量跑任务；先算你自己的用量节奏再订，别被「最高 $100」四个字牵着走。<a href="https://www.mindpattern.ai/e/deepseek">参考汇总</a></p>
+<h3 id="anthropic-6-claude-ultraopenai">Anthropic 给开源维护者发 6 个月免费 Claude Ultra，OpenAI 那边也有对等计划</h3>
+<p>维护开源项目的人两边都看看：Anthropic 为广泛使用的开源项目维护者和贡献者提供 6 个月免费 Claude Ultra 订阅（12 月 20 日核查在架，截至撰写时）；OpenAI 的对等计划是 6 个月 ChatGPT Pro 带 Codex，外加 Codex Open Source Fund 的 API 额度。我的看法：两家抢的不是这点订阅费，是维护者每天打开哪个工具——你的项目被 agent 深度集成进谁的工作流，谁就赢了下一代开发者的默认选项。符合条件的别客气，两边都申请，横向对比的机会成本为零。<a href="https://that.promo/for-ai?sort=expiring&amp;page=12">参考汇总</a></p>
+<h3 id="2027-ai">微软把后量子加密死线提前到 2027 年底：理由是 AI 进步太快</h3>
+<p>做安全和合规的人更新一下日历：Microsoft 把关键产品切换到混合后量子密码的目标从 2029 年提前到 2027 年底，公开理由是前沿 AI 实验室的发现让密码破解的时间表在加速。结合这周 Anthropic 和 OpenAI 先后限制模型碰加密研究、密码学研究者联名要求受控开放的背景看，厂商们对「AI 什么时候能打穿现有加密」的内部估计，明显比公开说法激进。<span class="judge-label">我的判断</span>：你手里的系统如果还在用纯 RSA/ECC 保护长寿命数据，「先存后解」的窗口已经在关了，混合方案的排期该往前提。<a href="https://deyronlabs.com/en/news/ai-news-2026-12-20/">参考汇总</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-2134721353eval-buildermcp">Claude Code 2.1.347~2.1.353：/eval-builder、堆叠审查、MCP 参数级权限</h3>
+<p>一周七个版本，值得知道三个：2.1.347 加了 <code>/eval-builder</code>（beta，付费档），能从仓库历史里自动构建评测集——agent 改得好不好终于不用靠感觉；2.1.352 加了 <code>/code-review --stack</code> 审查堆叠分支，还有 MCP 工具的参数级权限规则，比如只允许对某个仓库前缀调创建 PR 的工具，粒度细到单个参数；2.1.353 让 auto mode 能读懂你 <code>permissions.deny</code> 里的拦截规则，MCP server 提供的 skills 转正。我的看法：参数级权限是这批里最实在的，agent 权限从「这个工具能不能用」细化到「这个工具对哪个对象能用」，团队环境里值得马上配。<a href="https://javarubberduck.com/ai/news-2026-12-20-dev-tools/">更新汇总</a></p>
+<h3 id="opencode-266-hermes-agent-108-qwen-code-0308">OpenCode 2.6.6 与 Hermes Agent 1.0.8 同日更新，Qwen Code 到 0.30.8</h3>
+<p>开源编码 agent 这周的节奏：OpenCode 12 月 20 日发了 2.6.6（同日还有 2.6.7 的小修），Hermes Agent 同日到 1.0.8，Qwen Code 12 月 19 日到 0.30.8（截至撰写时）。三家 30 天内分别发了 15、13、22 个版本，迭代速度把闭源工具甩在后面。我的提醒：版本追得勤是好事，但生产环境别无脑跟最新版，锁一个验证过的版本、看完 changelog 再升，尤其是涉及权限和沙箱行为的改动。<a href="https://agentvera.dev/en/agent-changelog/">更新汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-707-claude-api">HN 707 分：「别再付 Claude API 的价了」</h3>
+<p>昨天 HN 最热的帖子标题就叫《Don't pay Claude API rates》，707 分、327 条评论（截至撰写时），核心论点是同等跑分下 Claude API 的价格约为 GPT-6.3 Astra 的 4.3 倍。评论区分成两派：一派晒自己的迁移账单，一派反驳说跑分相同不等于任务完成率相同、便宜模型返工的轮次把差价吃回去。我的立场：两边都对一半——正确口径是每个成功任务的成本，不是每百万 token 的标价；拿你自己的任务集各跑 50 个，数字会替你吵完这一架。<a href="https://hn.due.io/2026/12/20/0800/">原帖汇总</a></p>
+<h3 id="hn-305-812-tokens-deepseek">HN 305 分：812 token/s 的「无审查 DeepSeek」被怀疑是蜜罐</h3>
+<p>一个叫 compute.cheap 的站挂出 DeepSeek V4.1 Flash 1214 的无审查版，号称 1M 上下文、812 token/s，HN 305 分、126 条评论（截至撰写时），讨论焦点不是速度，是这玩意儿会不会在偷你的 prompt——来历不明的超便宜推理服务，等于把代码和数据双手奉上。我的看法：评论区的怀疑完全合理；推理服务你没法审计它存没存日志，价格便宜到不合常理时，你的数据就是它收的另一份钱。公司代码别往这种地方送。<a href="https://hn.due.io/2026/12/20/0800/">原帖汇总</a></p>
+<h3 id="hn-223-bsd">HN 223 分：BSD 证明帖，数学家和程序员在吵同一件事</h3>
+<p>OpenAI 的 BSD 手稿在 HN 拿了 223 分、183 条评论（截至撰写时），吵点很集中：Lean 形式化全绿到底算不算「证明了」——程序员派说机器逐行验过比人类审稿可靠，数学派说定义忠实性和 896 页论证没人读过之前，结论只能叫「宣称」。我的看法：这场吵架本身就是信号，形式化验证正在从小众爱好变成前沿研究的标配交付物；Clay 的裁定和同行评审出来之前，我站「宣称」这一边。<a href="https://hn.due.io/2026/12/20/0800/">原帖汇总</a></p>
+<h3 id="mit-no-claude-anthropic">MIT + NO CLAUDE 许可证走红：开源社区用协议抗议 Anthropic</h3>
+<p>一个叫 MITNC-1.0 的许可证在 HN 引发数百条评论（截至撰写时）：MIT 条款加一条「Anthropic 不许用」，被多个项目采用，明显是对这周预训练封锁和生物学相关拒绝的抗议。讨论焦点是这种针对单一公司的条款在法律上站不站得住、会不会污染依赖链。<span class="judge-label">我的判断</span>：法律效力存疑，信号意义明确——开源社区对「厂商一边吃开源、一边给自家模型上锁」的忍耐在见底；你选依赖时留意这种非标准许可证，进了生产依赖链会很头疼。<a href="https://github.com/datnguyenquy94/news-radar/issues/1443">原帖汇总</a></p>
+<h3 id="claudnt260">Claudnt：一个拒绝所有请求的聊天机器人，260 分</h3>
+<p>有人做了个叫 Claudnt 的机器人，对任何请求都拒绝，HN 260 分、51 条评论（截至撰写时）——笑点成立的前提是 Claude 的误拒已经是众所周知的痛点，这周生物学相邻代码被拒、预训练研究被封的帖子刚刷完屏。我的看法：玩笑归玩笑，它戳中的是真问题：安全拒绝的误伤率没有公开指标，用户只能靠体感骂街；哪家先把误拒率做成可查的仪表盘，哪家就赢下开发者的信任。<a href="https://hn.due.io/2026/12/20/0800/">原帖汇总</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="hue-gmail-slack-agent">Hue：在模拟的 Gmail 和 Slack 里测你的 agent</h3>
+<p>是什么：12 月 20 日 Product Hunt 榜首的 Hue，给 AI agent 提供模拟的 Gmail、Slack 等工作环境做测试。解决什么问题：agent 上线前没法在真实邮箱和群聊里试错，模拟环境让你先看它会不会乱发邮件、乱回消息。价格：榜单页未披露免费额度（截至撰写时），注册前去官网确认。适合谁：把 agent 接进办公流之前想先做沙盒验证的团队；模拟和真实环境的差距要自己校准，别测完就裸奔上线。<a href="https://orangebot.ai/product-hunt-today">原文链接</a></p>
+<h3 id="fish-audio-realtime1-mini77ms-agent">Fish Audio Realtime1-Mini：77ms 延迟的开源全双工语音 agent</h3>
+<p>是什么：Product Hunt 当日第二的 Fish Audio Realtime1-Mini，开权重、全双工语音模型，标称 77ms 延迟（截至撰写时）。解决什么问题：语音 agent 的命门是延迟和打断处理，开权重意味着可以自己部署、数据不出门。价格：权重开源，商用条款以仓库许可为准。适合谁：做语音客服、语音助手的团队；77ms 是标称值，拿你的网络和硬件实测一遍再写进方案。<a href="https://orangebot.ai/product-hunt-today">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="command-code-500-12-22">Command Code：每天 500 次免费请求，12 月 22 日截止</h3>
+<p>一句话：Command Code 免除 Crux Alpha 的 token 费用，每账号每天最高 500 次请求，到 12 月 22 日 00:00 UTC 截止（截至撰写时），只剩一天多。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册后直接用，把积压的批量小任务排在今天和明天跑完。<a href="https://undercut.deals/?sort=ending&amp;type=free_tier&amp;access=signup">参考汇总</a></li>
+<li><strong>有效期</strong>：2026 年 12 月 22 日 00:00 UTC，过期不候</li>
+<li><strong>适合谁</strong>：手里有一堆代码小活、想白嫖两天算力的人</li>
+</ul>
+<h3 id="openferencedeepseek-flash-1214-1-31">Openference：DeepSeek Flash 1214 免费到 1 月 31 日</h3>
+<p>一句话：Openference 提供免费的 DeepSeek V4.1 Flash 1214 路由，到 2027 年 1 月 31 日（截至撰写时），是目前免费窗口最长的 Flash 通道之一。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，把日常编码和批量任务的默认模型切过去，先测速度和稳定性再全量。<a href="https://undercut.deals/?sort=ending&amp;type=free_tier&amp;access=signup">参考汇总</a></li>
+<li><strong>有效期</strong>：2027 年 1 月 31 日截止</li>
+<li><strong>适合谁</strong>：重度用 Flash 类模型、想把 API 账单压到零的人；免费通道的限速和数据政策自己确认</li>
+</ul>
+<h3 id="scaledown5000-token">ScaleDown：5000 万免费 token，不绑卡</h3>
+<p>一句话：ScaleDown 的四个约束解码模型（Compress、Summarize、Extract、Classify）一个 REST API 全包，注册给 5000 万免费 token，不绑卡（12 月 20 日核查，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册拿 key，把日志压缩、文档摘要、字段抽取这类高频小任务接过去，省主力模型的额度。<a href="https://that.promo/free-ai-api-credits?page=2">参考汇总</a></li>
+<li><strong>有效期</strong>：额度用完为止，规则以官网为准</li>
+<li><strong>适合谁</strong>：agent 流水线里有大量预处理环节的人；约束解码的质量先拿自己的数据验</li>
+</ul>
+<h3 id="6-claude-ultra-chatgpt-pro">开源维护者专属：6 个月 Claude Ultra / ChatGPT Pro 免费</h3>
+<p>一句话：Anthropic 给广泛使用开源项目的维护者和贡献者 6 个月免费 Claude Ultra，OpenAI 给 OSS 维护者 6 个月 ChatGPT Pro 带 Codex 加 API 额度（12 月 20 日核查在架，截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：两边都去申请，附上你的项目链接和维护记录；批下来正好横向对比半年。<a href="https://that.promo/for-ai?sort=expiring&amp;page=12">参考汇总</a></li>
+<li><strong>有效期</strong>：以官方计划页面为准，名额和资格审核制</li>
+<li><strong>适合谁</strong>：手里有正经开源项目在维护的人；这是今天价值最高的羊毛，符合条件别错过</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="googlegnm">google/GNM</h3>
+<p>一句话介绍：Google 开源的 3D 参数化人体模型与感知栈生态，Apache 2.0，从 GNM Head 起步。解决什么问题：做虚拟人、AR、人体感知的团队不用再从零攒参数化模型和感知管线。⭐ 约 3,652，12 月 20 日单日涨约 1,241（截至撰写时）。适合：做数字人、空间计算、姿态估计的人；生态刚起步，先看仓库的模型清单再决定投入。<a href="https://github.com/google/GNM">项目地址</a></p>
+<h3 id="leonxlnxcinetic">Leonxlnx/cinetic</h3>
+<p>一句话介绍：给编码 agent 的动态设计 skill，把一句话简报变成发布影片、功能演示或讲解动画。解决什么问题：独立开发者做产品视频要么外包要么硬学剪辑，它让 agent 从代码直接生成。⭐ 约 5,686（截至撰写时），本周涨约 3,162。适合：要给产品做 launch 视频的独立开发者；生成质量拿你的真实素材测，别只看演示片。<a href="https://github.com/Leonxlnx/cinetic">项目地址</a></p>
+<h3 id="antirezds4">antirez/ds4</h3>
+<p>一句话介绍：Redis 作者 antirez 写的 DeepSeek 4 本地推理引擎，支持 Metal、CUDA、ROCm。解决什么问题：DeepSeek Flash 和 Pro 想在自己机器上跑，缺一个为它优化过的轻量引擎。⭐ 约 24,920（截至撰写时）。适合：有大显存或大内存 Mac、想本地跑 DeepSeek 的人；作者的工程品味不用怀疑，成熟度自己评估。<a href="https://github.com/antirez/ds4">项目地址</a></p>
+<h3 id="hiveforensics-aiknolo-core">HiveForensics-AI/knolo-core</h3>
+<p>一句话介绍：让 agent 之间共享知识的开放框架，知识打包成可移植、可验证的 Knowledge Image，按摘要锁定、通过 MCP 本地挂载，不需要向量数据库。解决什么问题：agent 用了什么知识、版本对不对，终于能证明而不是靠日志猜。⭐ 约 628，12 月 20 日单日涨约 326（截至撰写时）。适合：做多 agent 系统、关心可审计性的人；项目很新，接口可能还会变。<a href="https://github.com/HiveForensics-AI/knolo-core">项目地址</a></p>
+<h3 id="openaiplugins">openai/plugins</h3>
+<p>一句话介绍：OpenAI 官方的 Codex 插件示例集，含 manifest、skills、agents、commands 和 hooks 的完整范例。解决什么问题：给 Codex 写插件不用再对着文档猜结构，照着官方示例改。⭐ 本周涨约 3,634（截至撰写时）。适合：在给团队定制 Codex 工作流的人；示例是起点，权限和 hooks 的安全边界自己把关。<a href="https://github.com/openai/plugins">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="mistralainemochonk-flash-422b-a24b-preview">mistralai/NemoChonk-Flash-422B-A24B-Preview</h3>
+<p>是什么：Mistral 5 Flash 的开权重，422B 总参数、24.1B 激活，1M 上下文，图文输入，改版 MIT 许可（年营收 10 亿美元以上或模型托管商要另签商业条款）。能干嘛：API 价格输入 $0.21、输出 $0.60 每百万 token（截至撰写时），自部署要多卡节点；Artificial Analysis 智能指数 40.4，基本追平 DeepSeek V4.1 Flash 1214 的 40.6，但编码单项落后，Terminal-Bench 4.1 是 44.4 对 53.0。下载量约 5,548、点赞约 714（截至撰写时）。适合谁：想要非中国产开权重里最强一档、又在意数据驻留的团队；preview 版，先小流量验证。<a href="https://upcurrent.dev/daily/2026-12-20.html">参考汇总</a></p>
+<h3 id="lightricksltx-25">Lightricks/LTX-2.5</h3>
+<p>是什么：图生视频模型，HF 热门榜长期前排。能干嘛：给一张图生成视频，做短视频、广告素材、产品演示都能用，本地跑要看量化版和显存。下载量约 3,420,061、点赞约 16,411（截至撰写时）。适合谁：做视频内容、想把生成环节攥在自己手里的人；许可不是 Apache，下单商用前先读条款。<a href="https://news.flowsynt.com/hugging-face-roundup-2026-12-20/">参考汇总</a></p>
+<h2 id="hue">🛠️ 值得一试的工具：Hue</h2>
+<p>是什么：给 AI agent 的模拟办公环境，在假的 Gmail、Slack 里跑测试，12 月 20 日登顶 Product Hunt。解决什么痛点：agent 接真实邮箱和群聊之前没法安全试错，一次乱发就是事故；模拟环境把事故关在沙盒里。免费额度：榜单页未披露（截至撰写时），去官网确认再注册。</p>
+<p><strong>verdict：观望</strong>——想法对路，但模拟保真度和价格都没公开数据；等它公布免费档和真实客户案例，或者你手里正好有 agent 要上线、愿意当小白鼠时再试。</p>
+<h2 id="3-vite-agent">🎓 3 分钟小教程：查你的 Vite 有没有在偷 agent 登录</h2>
+<p><strong>前置条件</strong>：本机或服务器上有 Vite 项目；知道哪些 dev server 用过 <code>--host</code>、容器映射或隧道暴露。</p>
+<ol>
+<li>在项目目录跑 <code>npm ls vite rolldown</code> 看实际版本。补丁线：6.4.6、7.3.8、8.1.7、8.2.6、8.3.7（8.2.5 没发到 npm，别装）；4.x/5.x 无补丁，直接升 6.4.6 以上。Vite 8 的漏洞在 Rolldown 二进制里，lockfile 里的 rolldown 版本说了算。</li>
+<li>升级后重启所有正在跑的 dev server，并重建容器、刷新 CI 缓存，别让旧依赖留在镜像里。</li>
+<li>如果漏洞版本曾经对局域网或公网可达，按这个顺序轮换：先退出 Claude Code 重新登录并撤销无用 API key，Codex、Gemini CLI、Antigravity 同理；再轮换 <code>.env</code> 里的密钥、云凭证、SSH 私钥，并检查 <code>~/.ssh/authorized_keys</code> 有没有不认识的公钥。</li>
+</ol>
+<p><strong>预期效果</strong>：三分钟确认暴露面、堵上入口；真暴露过的，轮换完登录凭证才算闭环——补丁关的是门，抄走的钥匙要自己换锁。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-20-daily.html">AI 码力日报 · 2026年12月20日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-20-daily.html">AI 码力日报 · 2026年12月20日</a></li>
+<li><a href="../posts/2026-12-19-daily.html">AI 码力日报 · 2026年12月19日</a></li>
+<li><a href="../posts/2026-12-18-daily.html">AI 码力日报 · 2026年12月18日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
