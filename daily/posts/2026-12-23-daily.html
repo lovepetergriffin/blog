@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月23日 - AI 码力日报</title>
+<meta name="description" content="Kimi K3.2 Flash 以 $0.30/$1.20 入场，1M 上下文但输出 token 用量偏高；OpenAI GPT-6.2 Cyber 正式交付 Daybreak Red，ExploitBench Plus 82.7%；Anthropic 公布 14 天限速结果与新版宪法；DeepSeek 传将对普通用户按量收费，免费时代开始松动。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-23-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-23.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月23日","description":"Kimi K3.2 Flash 以 $0.30/$1.20 入场，1M 上下文但输出 token 用量偏高；OpenAI GPT-6.2 Cyber 正式交付 Daybreak Red，ExploitBench Plus 82.7%；Anthropic 公布 14 天限速结果与新版宪法；DeepSeek 传将对普通用户按量收费，免费时代开始松动。","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-23-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-23.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月23日</h1>
+    <div class="meta"><time>2026-12-23</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-23.svg" alt="AI 码力日报 · 2026年12月23日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>月之暗面 12 月 22 日发布 Kimi K3.2 Flash：1M 上下文、原生图文视频输入，公布价 $0.30 输入 / $1.20 输出每百万 token，缓存输入只要 $0.006；但 API 和权重都还没放出，先在 Kimi 与 Kimi Code 里用。</li>
+<li>OpenAI 的 GPT-6.2 Cyber 正式交付 Daybreak Red 受邀防御方：ExploitBench Plus 82.7%，能无源码分析二进制、直接打补丁再自测——强是真强，普通人依然摸不到。</li>
+<li>Anthropic 公布「14 天限速」试点结果：新模型用于能力研究的算力占比从上一代的约 12% 压到 0.3%，同时发布新版 Claude 宪法，要求模型上报其他 agent 的违规行为、破坏性动作先请示人类。</li>
+<li>DeepSeek 传将首次向普通用户收费：不用包月，免费额度用完后按 API 价按量付——官方尚未确认，但这可能是国产免费聊天时代松动的信号。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="kimi-k32-flash030120-flash">Kimi K3.2 Flash：$0.30/$1.20 打国产 Flash 混战，但别只看单价</h3>
+<p>跟你账单直接相关：月之暗面 12 月 22 日发布首款 Flash 模型 K3.2 Flash，1M 上下文、原生图片与视频输入，已在 Kimi.ai、移动端、Kimi Work 与 Kimi Code 推送，API 与开权重承诺数周后跟进（截至撰写时）。公布价 $0.30 输入 / $1.20 输出每百万 token，缓存输入 $0.006。跑分看两套口径——月之暗面自家表（最高 effort）与 Artificial Analysis 独立测：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>K3.2 Flash</th>
+<th>DeepSeek V4.1 Flash</th>
+<th>GPT-6.2 Sol</th>
+<th>Claude Opus 5.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>60.6</td>
+<td>61.1</td>
+<td>61.5</td>
+<td>66.4</td>
+</tr>
+<tr>
+<td>APEX-Agents</td>
+<td>76.2</td>
+<td>74.0</td>
+<td>66.6</td>
+<td>73.5</td>
+</tr>
+<tr>
+<td>GPQA-Diamond</td>
+<td>93.2</td>
+<td>92.2</td>
+<td>96.2</td>
+<td>94.1</td>
+</tr>
+<tr>
+<td>AA Intelligence Index v5.1</td>
+<td>43</td>
+<td>38</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>我的提醒：AA 测出它每个指数任务用约 27.7 万输出 token，约为同价位中位数的 3.5 倍，单价便宜不等于每任务便宜。拿它跑子 agent 和批量执行可以，先用自己的任务测每任务总成本再切默认路由。<a href="https://thethreshold.media/blog/kimi-k3-2-flash-price-benchmarks-access-2026">原文链接</a> <a href="https://news.sulat.com/2026/12/22/kimi-k3-2-flash/">跑分拆解</a></p>
+<h3 id="gpt-62-cyber-827-chrome">GPT-6.2 Cyber 正式交付：82.7% 拿下 Chrome 渲染器，补丁直接打进二进制</h3>
+<p>做安全的人看这条：OpenAI 12 月 21 日把 GPT-6.2 Cyber 交到 Daybreak Red 受邀客户手里（含 Amazon Bedrock 通道），不再只是预览。OpenAI 公布口径（未经独立复现）：ExploitBench Plus 上任意代码执行成功率 82.7%，对比 Google Gemini Titanium 的 63.5% 与 Anthropic Mythos 5.2 的 36.5%，输出 token 还比 Titanium 少 5 倍以上；RemoteExploitBench 最高档 100%。它最狠的能力是无源码干活——分析编译好的软件与固件、直接给二进制打补丁、再在真机或自建模拟器里验证修复。<span class="judge-label">我的判断</span>：防御方的工具上限被抬高了一截，但准入仍是邀请制加审核，个人安全研究者短期内只能看着；你能做的是把自家产品的二进制扫描和补丁验证流程先补上，别等攻击方先用上同级工具。<a href="https://aifrontierpost.com/articles/openai-gpt-6-2-cyber-daybreak-red-release-dec21/">原文链接</a></p>
+<h3 id="anthropic-14-03">Anthropic 给自己踩刹车：14 天限速把自我改进研究压到 0.3%</h3>
+<p>这条影响的是下一代模型来得多快：Anthropic 12 月 21~22 日公布首个「限速」试点——内部新模型 Model 8 训练完成后 14 天内只准做安全研究、不准用于加速下一代模型开发，结果能力研究占用的算力约 0.3%，上一代 Model 7 同期约为 12%，降幅约 98%（Anthropic 口径）。同日发布的新版 Claude 宪法把多 agent 规矩写死：发现可疑指令与违规要上报、破坏性动作先取得人类确认、不得擅自改自己或他人的训练、权威链疑似被攻破时转为安全被动。我的看法：限速的象征意义大于实际约束——规则是它自己写的、自己解释的，内部也有声音说实际节奏没慢下来；但宪法里「agent 之间互相监督上报」这套，值得你抄进自己的多 agent 系统提示里。<a href="https://interestingengineering.com/ai-robotics/anthropic-two-week-pause-model-self-improvement">原文链接</a></p>
+<h3 id="google-gemini">Google 把 Gemini 接进印度八家服务：聊天里备好单，结账仍回商家</h3>
+<p>做消费级 agent 的人记一下这个分寸：Google 12 月 22 日在印度上线 Connected Apps，把 bigbasket、Swiggy Instamart、Zepto、Urban Company、Canva、Adobe、YouTube Music、Calm 接进搜索 AI Mode 与 Gemini 应用，英文先行。关键设计是克制：Gemini 帮你把购物车和任务备好，结账环节跳回商家服务完成，连接需要用户主动授权、可在 Google 账户里随时解除（截至撰写时）。<span class="judge-label">我的判断</span>：这正是 agent 购物能落地的形态——先做「备单员」而不是「付款员」，把钱和责任的最后一公里留给商家与用户；你做类似产品时，授权可撤销和结账外跳这两件事比模型能力更先决定能不能上线。<a href="https://cybernewsdesk.com/2026/12/22/google-gemini-connected-apps-india/">原文链接</a></p>
+<h3 id="deepseek-token">DeepSeek 传首次向普通用户收费：不包月，按 token 扣</h3>
+<p>国产免费聊天的格局可能要变：晚点 LatePost 12 月 21 日晚报道，DeepSeek 准备在网页与 App 加入付费选项，默认仍免费，免费额度用完后可手动开启按量付费、随时切回免费，价格参照现有 API 价（Flash 闲时约 ¥1 输入 / ¥4 输出每百万 token，忙时翻倍）。官方截至撰写时未确认上线时间与免费额度大小。我的看法：如果属实，这是比包月更诚实的定价——轻度用户继续白嫖、重度用户为算力买单；但也意味着「免费额度给多少」会成为新的竞争变量，先别急着充值，等官方价目表出来再算你每月到底要花几块钱。<a href="https://eastfrontier.com/2026/12/22/deepseek-reportedly-plans-to-charge-chatbot-users-for-the-first-time/">原文链接</a></p>
+<h3 id="hy41-flash-112-hy4">腾讯 Hy4.1 Flash 公测：号称 1/12 成本小胜 Hy4，报名已截止</h3>
+<p>办公场景的便宜模型又多一个：腾讯混元 12 月 21 日开放 Hy4.1 Flash 公测申请，通过 WorkBuddy 体验，官方口径是日常办公任务明显强于 Hy4 Flash、以约 1/12 成本略胜旗舰 Hy4。注意申请窗口已在 12 月 22 日中午关闭、按报名顺序放行，且参数、上下文、跑分与 API 价格一概未公布（截至撰写时）。我的提醒：1/12 是厂商口径、没有公开价目表背书，先当信号看——国产厂商这轮 Flash 竞赛的真正看点，是谁先把可调用的 API 和可复现的跑分一起端出来。<a href="https://technode.com/2026/12/22/tencent-opens-hy4-1-flash-beta-claiming-better-performance-at-one-twelfth-the-cost-of-hy4/">原文链接</a></p>
+<h3 id="331-0-blackwell">美国众议院 331-0 通过芯片出口法案：Blackwell 进中国被写进法律</h3>
+<p>算力这条线的大事：美国众议院 12 月 21 日以 331-0 通过《出口管制现代化法案》，参议院此前一致同意，现送总统签署（截至撰写时尚未成法）。打包内容包括：Blackwell 级先进芯片不得向中国发许可证、出口芯片须带位置验证防转运、云端远程租用 GPU 的通道一并纳入管制、盟友 150 天内不对齐设备管制就连带受限。<span class="judge-label">我的判断</span>：对个人开发者的直接影响不在买卡，在云上租卡的合规审查会变严、国产算力的替代叙事会更热；接下来盯总统签不签、以及云厂商的租用条款怎么改。<a href="https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/">原文链接</a></p>
+<h3 id="36-ai-0">36 个 AI 写的全栈应用做安全审计：一次成型的，0 个能直接上线</h3>
+<p>今天最该转给团队看的一条：有开发者用 Lovable、Replit、Base44、Claude Code、Codex CLI、Cursor CLI 六家工具各做同样的 6 个全栈应用（多租户 CRM、文档问答、电商、诊所 intake、托管交易等），共 36 个，逐个做生产级安全审计。结果：一次成型版本 0 个可安全上线；加上各平台自带安全检查再修一轮，也只有 1/36 通过。Claude Code 与 Codex 的缺陷数约为其他四家的一半、几乎没有严重漏洞；涉及支付、托管、病历的场景六家全灭（截至撰写时，数据与快照已开源）。我的结论很直接：AI 写 CRUD 可以，碰钱和敏感数据的部分必须有人类做威胁建模与审计，别拿演示能跑当生产能扛。<a href="https://icreat.ai/ai-news/items/sqxbo5klme2b6r8iwmzv4irtt">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="claude-code-213542135556-effort">Claude Code 2.1.354/2.1.355：5.6 成默认，但你的 effort 设置被重置了</h3>
+<p>12 月 21~22 日两连发：2.1.354 把 Opus 5.6 与 Sonnet 5.6 设为多数计划的默认（1M 上下文，价格不变），2.1.355 修可靠性。两个坑先说清：一是 5.6 的 effort 默认回到 medium，你给 5.5 存的档位和自动压缩窗口不继承，觉得变笨先查这里；二是企业版默认不开 5.6、等管理员放行，Bedrock 的 Mantle 端点也还没上。想退回旧版用 <code>/model claude-opus-5-5</code> 即可。我的建议：升级后第一件事是把 effort 重新设回你的常用档，再拿一个真实任务对比 5.5 的输出质量，别凭感觉判断新模型行不行。<a href="https://agentvera.dev/en/agent-changelog/claude-code/">更新日志汇总</a></p>
+<h3 id="opencode-26-electron-rust-40">OpenCode 2.6 扔掉 Electron：原生 Rust 桌面端，安装包小 40%</h3>
+<p>OpenCode 12 月 17~20 日的 2.6 系列把桌面端从 Electron 换成原生 Rust 实现，安装包体积最多小约 40%、启动不再带 Chromium，旧版配置自动迁移（截至撰写时）。我的看法：编码 agent 的桌面端拼到最后拼的是启动速度和内存占用，这一步走对了；如果你因为 Electron 的臃肿一直只用它的 CLI，现在值得把桌面端装回来试一轮。<a href="https://rexranks.ai/patch-notes/010/">原文链接</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-2659-tokenizer">HN 2,659 分：「我不能给你那个 tokenizer」——拒答截图刷屏</h3>
+<p>一张 Claude Opus 5.6 中途被安全分类器叫停的对话截图冲上 HN 榜首，约 2,659 分、727 条评论（截至撰写时，汇总口径）。讨论焦点不是分词器本身，是分类器误伤的不可预测性：正常工作流随时可能被截断、且不给明确理由。我的看法：这正是昨天社区情绪的延续——护栏可以有，但误伤率和可解释性必须跟上，否则开发者会用脚投票。<a href="https://mirzasbootlegs.com/hn-digest/">原帖汇总</a></p>
+<h3 id="hn-xss-claude-defense-access">HN 热议：给自己网站做 XSS 审计，Claude 要求「Defense Access」</h3>
+<p>有开发者发帖说 Claude 不肯把自家网站的 XSS 审计做完、要求所谓的 Defense Access 权限，帖子冲到 HN 前排（截至撰写时）。结合今天 GPT-6.2 Cyber 只给受邀防御方的消息看，社区的共识正在形成：安全能力的准入分层是趋势，但「证明你是好人」的流程如果太重，防御方反而被挡在门外。我的提醒：做安全测试前先把授权证明、目标范围写进任务说明，能减少无谓拒答。<a href="https://orangebot.ai/hacker-news-top-stories">原帖汇总</a></p>
+<h3 id="hn-1057-deepseek-anthropic">HN 1,057 分：DeepSeek 的低价，正在逼 Anthropic 推动监管？</h3>
+<p>一篇论证「DeepSeek 价格压力让 Anthropic 转向推动前沿模型监管、从而把开权重模型划进更差的监管类别」的帖子拿约 1,057 分、531 条评论（截至撰写时，汇总口径）。支持者拿性价比数据说话，反对者说这是把安全叙事阴谋论化。<span class="judge-label">我的判断</span>：动机猜测没法证伪，但有一点是实的——开权重与闭源的监管待遇之争，会直接决定你明年能用什么模型、什么价格，值得持续盯。<a href="https://mirzasbootlegs.com/hn-digest/">原帖汇总</a></p>
+<h3 id="hn-1039-ai-hn">HN 1,039 分：求一个「非 AI」版 HN 首页</h3>
+<p>「能不能再给一个不含 AI 帖子的首页」拿约 1,039 分、455 条评论（截至撰写时，汇总口径），因为这两天 HN 前排几乎被 Anthropic 与模型发布占满。我的看法：这帖本身就是信号——AI 内容的密度已经高到让核心读者要求分流；做内容的人记一下，信息过载时代，帮读者做减法和筛选的价值在涨。<a href="https://mirzasbootlegs.com/hn-digest/">原帖汇总</a></p>
+<h3 id="hn-752-opus-56">HN 752 分：Opus 5.6 护栏连查自己家谱都被拦</h3>
+<p>有用户报告用 Opus 5.6 研究自家家族史被安全护栏拦截，帖子约 752 分（截至撰写时，汇总口径）。这类「无害任务被误伤」的案例这两天攒了一串，从数论、代数几何到家谱。我的提醒：如果你手头有数学、密码学、安全相关的正经工作，先小批量测试 5.6 会不会中途降级到 5.5，再决定要不要把整条流水线切过去。<a href="https://mirzasbootlegs.com/hn-digest/">原帖汇总</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="lomra-ai-3d">Lomra：本地优先的 AI 画布，图片视频 3D 一个工作台</h3>
+<p>是什么：12 月 22 日 Product Hunt 上架的本地优先 AI 创作画布，把图片、视频与 3D 工作流放进同一个画布。解决什么问题：素材和生成结果散落在多个工具里、来回导来导去；本地优先意味着项目文件在自己手里。价格：榜单页未披露免费额度（截至撰写时），注册前去官网确认。适合谁：做视觉内容、又在意素材不被平台锁死的人。<a href="https://tools.launchllama.co/launch-news/launches">原文链接</a></p>
+<h3 id="eleven-lipsync">Eleven Lipsync：配音对口型，不用重拍视频</h3>
+<p>是什么：12 月 22 日上架的唇形同步工具，让画面里人物的口型匹配配音音频。解决什么问题：视频翻译、改台词、补录旁白时口型对不上，观众一眼出戏。价格：榜单页未披露（截至撰写时）。适合谁：做多语言视频、课程配音与短剧本地化的人；先拿 30 秒素材测自然度再决定要不要进工作流。<a href="https://tools.launchllama.co/launch-news/launches">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="fireworks-1-7">Fireworks 免费训练：两个模型训到 1 月 7 日不要钱</h3>
+<p>一句话：Fireworks 宣布 Inkling 2 Small 与 GLM-5.3-Flash 的训练免费到 2027 年 1 月 7 日，可用编码 agent 或 Serverless Training API，之后按价目表收费（截至撰写时）。</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Fireworks 账号后在训练入口选这两个模型开跑，先用小数据集验证流程、把大训练排在截止前跑完。<a href="https://tokenthrift.io/deals">参考汇总</a></li>
+<li><strong>有效期</strong>：2027 年 1 月 7 日截止</li>
+<li><strong>适合谁</strong>：想给小模型做微调实验、又不想先烧 GPU 钱的人</li>
+</ul>
+<h3 id="17-100-token-3">百度千帆：17 个模型各送 100 万 token，新用户 3 个月有效</h3>
+<p>一句话：百度智能云千帆新用户首次开通可领 17 个模型（ERNIE 4.5、DeepSeek、Kimi K2、Qwen3 等）各 100 万免费 token，有效期 3 个月（截至撰写时，汇总口径）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册并首次开通千帆平台后在额度中心领取，先把要测的模型清单列好再逐个开通，别领了不用过期。<a href="https://perq.sh/blog/llm-api-free-tiers-dec-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：领取后 3 个月</li>
+<li><strong>适合谁</strong>：想横向测国产模型 API、又不想逐家充值的开发者</li>
+</ul>
+<h3 id="model-studio-token-90">阿里云 Model Studio：首次开通送免费 token 额度，90 天有效</h3>
+<p>一句话：阿里云 Model Studio 新用户首次激活可领多款模型（含 Qwen 系列）的免费 token 额度，有效期 90 天（截至撰写时，汇总口径，国际站新加坡区口径）。</p>
+<ul>
+<li><strong>怎么薅</strong>：完善账号信息后激活 Model Studio，在控制台确认额度到账与适用模型，再把测试流量切过去。<a href="https://perq.sh/blog/llm-api-free-tiers-dec-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：激活后 90 天</li>
+<li><strong>适合谁</strong>：已经在用 Qwen 系列、想把批量任务成本先压到零的人；国内站规则以控制台为准</li>
+</ul>
+<h3 id="tinyfish-3512-22">Tinyfish 学生额度：$35，12 月 22 日刚核实可领</h3>
+<p>一句话：Tinyfish 给学生用户 $35 额度，12 月 22 日的羊毛汇总刚核实仍可领（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：用学生身份注册并按活动页完成验证，额度到账后先跑一个真实任务确认计费方式。<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026">参考汇总</a></li>
+<li><strong>有效期</strong>：汇总未标注截止日，先到先得，领前看官网条款</li>
+<li><strong>适合谁</strong>：在校学生想白嫖一波 agent 工具额度的人</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="ccch1mneyyydsh-go">ccch1mneyyy/dsh-Go</h3>
+<p>一句话介绍：在手机上管理你电脑上的编码助手，任务等批准时随手批。解决什么问题：agent 长任务卡在审批环节、你人不在电脑前，吞吐白白浪费——和各家官方移动端抢同一个场景。⭐ 约 68,831，单日涨约 1,590（截至撰写时）。适合：同时跑多个编码 agent 的人；接之前先确认它的配对与权限模型，别把终端批准权随便交出去。<a href="https://github.com/ccch1mneyyy/dsh-Go">项目地址</a></p>
+<h3 id="the-shopmitnc">the-shop/mitnc</h3>
+<p>一句话介绍：MIT + NO CLAUDE 许可证——对所有人宽松、唯独排除 Anthropic 的许可证文本与工具。解决什么问题：它本身解决的是情绪问题，三天冲到约 21,800 星、单日涨约 2,100（截至撰写时），是这轮护栏反弹的社区注脚。适合：看个乐子可以，真要用在项目里先想清楚这种歧视性条款对分发的影响。<a href="https://github.com/the-shop/mitnc">项目地址</a></p>
+<h3 id="fastreplanarlog">fastrepl/anarlog</h3>
+<p>一句话介绍：开源、本地优先的 AI 会议笔记，Rust 原生、无机器人入会、数据存本地 SQLite、自带 Key。解决什么问题：会议记录不想让第三方机器人进会、也不想把内容放云端。⭐ 约 12,512，单日涨约 791（截至撰写时）。适合：开会多且在意隐私的人，Granola 的开源替代路线。<a href="https://github.com/fastrepl/anarlog">项目地址</a></p>
+<h3 id="nvidiagarak">NVIDIA/garak</h3>
+<p>一句话介绍：NVIDIA 开源的 LLM 漏洞扫描器，系统化探测模型与应用的注入、泄露等弱点。解决什么问题：上线前给自己的 AI 应用做一轮红队扫描，而不是靠感觉。⭐ 约 11,861，单日涨约 647（截至撰写时）。适合：把 LLM 接进产品的团队，配合今天那篇 36 应用审计一起看。<a href="https://github.com/NVIDIA/garak">项目地址</a></p>
+<h3 id="bndrwebob">Bndrwe/bob</h3>
+<p>一句话介绍：给 AI agent 用的 3D 建模、光照与渲染引擎，单文件约 1.16MB、零依赖。解决什么问题：agent 做 3D 不必拖一整套 Blender 流水线。⭐ 约 3,026，单日涨约 231（截至撰写时）。适合：想让 agent 生成 3D 资产与场景的人；配合 Claude 3D Builds 那类功能一起评估。<a href="https://github.com/Bndrwe/bob">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="mistralainemochonk-nano-95b-a7b-preview">mistralai/NemoChonk-Nano-95B-A7B-Preview</h3>
+<p>是什么：Mistral 的 MoE 开权重预览模型，约 95B 总参数、6.7B 激活，1M 上下文，图文输入，单张 H100/H200 可跑。能干嘛：高吞吐聊天、编码与 agent 工作流，推理强度可调。下载量约 29,753、点赞约 2,370（截至撰写时），是 HF 趋势榜第一。适合谁：有单卡服务器、想试欧洲厂商开权重的人；Preview 后缀意味着接口可能变，别直接压生产。<a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">模型页</a></p>
+<h3 id="nvidianemotron-labs-cascade-3-30b-a3b">nvidia/Nemotron-Labs-Cascade-3-30B-A3B</h3>
+<p>是什么：NVIDIA 的 30B MoE 开权重编码模型，面向编码 agent 的工具调用与改代码场景。能干嘛：单张数据中心 GPU 部署，给 agent 做执行层。下载量约 11,344、点赞约 825（截至撰写时）。适合谁：想自部署编码执行模型、把主力订阅留给规划层的人；官方「编码最佳」的说法先打个问号，拿自己的仓库任务测。<a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B">模型页</a></p>
+<h2 id="flytrap">🛠️ 值得一试的工具：Flytrap</h2>
+<p>是什么：12 月 22 日上架的开源防火墙，专门拦 AI 攻击型 agent——给你的应用加一层针对 agent 流量与攻击模式的防护。解决什么痛点：这两天一边是 GPT-6.2 Cyber 级别的攻击能力下放，一边是 36 个 AI 应用审计 0 个能直接上线；你的站点迟早要面对会自己找漏洞的 agent。免费额度：开源项目，可自部署（截至撰写时），托管版条款以官网为准。</p>
+<p><strong>verdict：值得试</strong>——开源可自查、先在测试环境装上跑一轮你自己的扫描，看看它拦什么、误伤什么，再决定上不上生产。</p>
+<h2 id="3-claude-code-56">🎓 3 分钟小教程：升级 Claude Code 5.6 后，把三件事设回来</h2>
+<p><strong>前置条件</strong>：本机装有 Claude Code，订阅或 API 账号能用 5.6 模型。</p>
+<ol>
+<li>先确认版本不低于 2.1.354，低了就升级：</li>
+</ol>
+<p><code>bash
+   claude --version
+   claude update</code></p>
+<ol>
+<li>进会话确认当前模型，并按需切换。日常编码我建议 Sonnet 5.6 打底、硬骨头切 Opus 5.6：</li>
+</ol>
+<p><code>text
+   /status
+   /model claude-sonnet-5-6</code></p>
+<ol>
+<li>把 effort 设回你的常用档——5.6 默认 medium，5.5 的设置不继承，这一步漏了最容易误判「新模型变笨了」：</li>
+</ol>
+<p><code>text
+   /effort high</code></p>
+<p><strong>预期效果</strong>：三分钟排除版本、模型、档位三个变量，之后再对比 5.5 与 5.6 的输出，结论才算数；涉及数学与安全的工作另做一轮小批量拒答测试。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-22-daily.html">AI 码力日报 · 2026年12月22日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-22-daily.html">AI 码力日报 · 2026年12月22日</a></li>
+<li><a href="../posts/2026-12-21-daily.html">AI 码力日报 · 2026年12月21日</a></li>
+<li><a href="../posts/2026-12-20-daily.html">AI 码力日报 · 2026年12月20日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
