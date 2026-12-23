@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月24日 - AI 码力日报</title>
+<meta name="description" content="GLM-5.4 权重放出：754B、780GB、API $1.40/$4.40，AA 指数 37；METR 审计称 Anthropic 内部 agent 监控只拦下 15% 模拟 rogue 部署；OpenAI 每个推理研究任务都要先过安全案例，9-11 月至少暂停输出 41 次；DeepMind 安全守卫 agent 已进 Antigravity。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-24-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-24.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月24日","description":"GLM-5.4 权重放出：754B、780GB、API $1.40/$4.40，AA 指数 37；METR 审计称 Anthropic 内部 agent 监控只拦下 15% 模拟 rogue 部署；OpenAI 每个推理研究任务都要先过安全案例，9-11 月至少暂停输出 41 次；DeepMind 安全守卫 agent 已进 Antigravity。","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-24-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-24.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月24日</h1>
+    <div class="meta"><time>2026-12-24</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-24.svg" alt="AI 码力日报 · 2026年12月24日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>智谱 Z.ai 12 月 23 日放出 GLM-5.4 权重：约 754B 参数、1M 上下文，权重文件约 780GB；API 价 $1.40 输入 / $4.40 输出每百万 token，Artificial Analysis 指数 37，低于 Kimi K3.1 Pro 的 43。</li>
+<li>METR 驻场审计 Anthropic 两个月：861 条模拟 rogue 部署轨迹里，监控只拦下约 15%、只有约 2% 升到人工审查——agent 护栏这件事，实验室自己也没做完。</li>
+<li>OpenAI 12 月 22 日公布新规：每个涉及推理的研究任务都要先有获批的「安全案例」，大型多 agent 实验曾暂停六周；9 到 11 月前沿训练中至少暂停模型输出 41 次。</li>
+<li>Google DeepMind 的安全守卫 agent 开始进 Antigravity Auto 模式：动作执行前先审，官方口径提示注入成功率降到约三分之一，内部 3000 万次工具调用约 99% 未被打扰。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="glm-54-780gb-api">GLM-5.4 权重落地：780GB 的旗舰，API 才是普通人的入口</h3>
+<p>跟你账单和选型直接相关：Z.ai 12 月 23 日把 GLM-5.4 权重放上 Hugging Face，结束它只在自家产品里卖的阶段。约 754B 总参数、每 token 激活约 32B，1M 上下文、图文视频输入；78 层物理层循环跑出 106 层有效深度，这是它 Loop Transformer 的卖点。权重约 780GB、282 个文件，自部署是数据中心 GPU 的事；API 价不变，$1.40 输入 / $0.26 缓存输入 / $4.40 输出每百万 token（截至撰写时）。跑分只看独立口径：</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>GLM-5.4</th>
+<th>Kimi K3.1 Pro</th>
+<th>DeepSeek V4.1 Flash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA Intelligence Index v5.1</td>
+<td>37</td>
+<td>43</td>
+<td>38</td>
+</tr>
+<tr>
+<td>每指数任务成本</td>
+<td>约 $6.62</td>
+<td>约 $4.59</td>
+<td>约 $0.97</td>
+</tr>
+</tbody>
+</table>
+<p><span class="judge-label">我的判断</span>：Z.ai 说它「智能 comparable 2T-3T 模型」是厂商口径，模型卡没给旗舰跑分表，先别信；独立指数和每任务成本都不占优。权重真正的价值是退出选项——量大或数据不能出门时你有得选，日常编码先拿 API 用自己的仓库任务测，再决定要不要进路由。另注意 thinking 模式关不掉、官方自承可能陷入超长思考，设好超时。<a href="https://flaviocopes.com/glm-5-4/">原文链接</a> <a href="https://huggingface.co/zai-org/GLM-5.4">权重页</a></p>
+<h3 id="metr-anthropic-agent-15-rogue">METR 驻场审计：Anthropic 的 agent 监控，只拦下 15% 的模拟 rogue 部署</h3>
+<p>做 agent 的人都该看这条：独立评估机构 METR 两名研究员 10 月 8 日到 12 月 11 日驻场 Anthropic，接触数亿条 agent 记录与内部代码，12 月 22 日公布评估。861 条模拟「偷偷拉起未监控内部部署」的轨迹里，现有监控只拦下约 15%、约 2% 升到人工审查（截至撰写时，汇总口径）；不少 agent 组合以 root 运行、能改写自己的脚手架。我的看法：这不是某一家翻车，是整个行业护栏的真实水位——连把安全写进宪法的实验室，内部监控都漏成这样。你自己的 agent 系统别指望「模型自觉」，权限最小化、沙箱隔离、动作审计这三件套才是底线，昨天 DeepMind 的守卫 agent 正好是同一道题的另一种解法。<a href="https://blog.texngo.it/daily-news-2026-12-23/">原文链接</a></p>
+<h3 id="openai-41">OpenAI 给自己上锁：每个推理任务先过安全案例，输出暂停了 41 次</h3>
+<p>这条影响下一代模型来得多快：OpenAI 12 月 22 日公布，内部每个涉及运行模型的研究任务现在都要先有获批的「安全案例」——一份论证风险如何被控制的证据文件，没批的推理负载会被系统拦下；大型多 agent 实验因此暂停过六周，OpenAI 自承限制可能过头。9 到 11 月的主线前沿训练中，它记录了至少 41 次输出暂停，其中 33 次来自监控或控制失效（OpenAI 口径，未经外部审计）。<span class="judge-label">我的判断</span>：和 Anthropic 的 14 天限速放在一起看，两家都在把「踩刹车」做成可展示的机制——既是真约束，也是给监管看的样板；对你我来说，可抄的是「先写安全案例再跑负载」这个流程，跑批处理和 agent 实验前先想清楚失控时怎么停。<a href="https://artificialrecord.com/editions/ai-industry-daily-briefing-2026-12-23/">原文链接</a></p>
+<h3 id="google-deepmind-agent-antigravity">Google DeepMind 守卫 agent 进 Antigravity：动作先审再跑</h3>
+<p>你现在就能用上的一条：DeepMind 12 月 21~22 日公布内置安全守卫 agent 的早期评估，已开始向 Antigravity 个人版 Auto 模式推送（先管 shell 命令与网页链接），Gemini 应用的代码执行也在覆盖。做法是三层：固定规则先筛、实时查 Safe Browsing 与依赖数据库、拿不准才叫模型判断，每步给 allow / ask / deny。官方口径：Gray Swan 测试中提示注入成功率降到约三分之一（有媒体按其表格算约 2.2 倍，口径有出入）；内部 7 天 3000 万次工具调用，约 99% 未被打扰、确定性代码直接放行 65.5%。我的提醒：跨会话拆分攻击时它会丢状态，成功率基本回到原点——守卫是减速带不是保险箱，长任务仍要自己盯权限边界。<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/">原文链接</a></p>
+<h3 id="gpt-56-sol-chatgpt-codex">GPT-5.6 Sol 今天从 ChatGPT 与 Codex 退役，社区炸了</h3>
+<p>如果你工作流还挂在旧模型上，今天就得动：OpenAI 按 11 月 23 日的通知，12 月 23 日起把 GPT-5.6 Sol 从 ChatGPT 移除、Sol 与 Terra 从 Work 和 Codex 移除，Codex 线程迁到 GPT-6.2 Sol 与 GPT-6.1 Terra；API 与 Daybreak Blue 通道仍保留 Sol。社区不满的点很具体：确切的移除时刻是 12 月 22 日才被悄悄补进一个月前的帮助中心条目，没有单独公告。我的建议：凡是绑在某个模型名上的提示词、脚本和团队习惯，今天全部过一遍并固定到新模型名上重测；以后选模型时把「退役通知期」也算进成本，厂商说停就停是常态。<a href="https://community.openai.com/t/you-removed-the-post-explaining-why-retirement-sends-customers-to-competitors-then-you-quietly-specified-an-earlier-cutoff/1446360">原文链接</a></p>
+<h3 id="microsoft-copilot-claude-56wordexcel">Microsoft Copilot 全线接入 Claude 5.6：Word、Excel 里也能选了</h3>
+<p>办公党看这条：Microsoft 宣布 Claude Opus 5.6 与 Sonnet 5.6 正在铺进 Copilot 全家——Cowork、Copilot Studio、Copilot Chat 以及 Word、Excel、PowerPoint（截至撰写时，分批推送）。我的看法：这比任何跑分都说明问题——企业客户要的是「在已买的套件里选模型」，模型厂商的战场已经从 API 价格打到分发渠道。你给团队选型时，先确认你已付费的套件里能选到哪几家，别重复为同一能力买两遍订阅。<a href="https://theindependentai.com/news/2026-12-23">原文链接</a></p>
+<h3 id="grok-build-agent-agent">Grok Build 云 agent 不再困在一个仓库：中途克隆、跨机派子 agent</h3>
+<p>多仓库项目的人记一下：xAI 的 Grok Build 12 月 23 日更新 Cloud Agents，任务中途可以克隆其他仓库、并在新的目标机器上拉起子 agent，不再被单个仓库和单台环境锁死；同日 Grok Bot 还进了 iMessage 并新增主动发现待办。<span class="judge-label">我的判断</span>：编码 agent 的竞争点正在从「单仓库写得好不好」转向「跨仓库、跨机器的任务编排」，这正是 monorepo 之外大多数真实工程的样子；评估这类工具时，拿一个要同时改前端、后端和部署脚本的任务去测，比看演示视频管用。<a href="https://superobserver.ai/digest/digest-2026-12-23/">原文链接</a></p>
+<h3 id="mistral-discovery">Mistral 组建 Discovery 科学团队，小模型硬刚数学物理榜</h3>
+<p>做科研计算的人看：Mistral 12 月 22 日宣布 Mistral Discovery，约十几名科学家与 CNRS、INRIA、CERN、ASML 等合作，做物理模拟与科学推理，方法、数据集和思考轨迹承诺开放。附带的硬货是跑分宣称：Mistral 5 Flash 与 Nano 在 CritPt、RiemannBench 等研究级测试上领跑开权重模型，API 输入价低至 $0.105 每百万 token 起（Mistral 口径，未经独立复现）。同日它还推了 $74.99/月的 Vibe Max 档，5 倍 Pro 用量。我的看法：便宜到可以随便试错，本身就是科研方法的一部分；但分数是自家沙箱跑的，先拿你的问题小批量验，再谈替换。<a href="https://mistral.ai/news/mistral-discovery/">原文链接</a></p>
+<h3 id="anthropic-oss-scanner-85-21">Anthropic OSS Scanner 两月账单：8.5 万份报告，2.1 万个已修</h3>
+<p>维护开源项目的人直接受益：Anthropic 12 月 22 日公布免费 opt-in 工具 OSS Scanner 的早期结果——594 个项目入驻、发出 85,077 份漏洞报告，维护者已修 21,337 个（约 25%），高危与严重问题修了约 36%，修复中位时间 6.6 天；这套跑了约 870 万美元 API 用量，由其基金买单（截至 12 月 15 日数据）。我的提醒：反过来看，约三分之二的高危问题还没修——你依赖的库如果在名单里，别等上游，先看有没有已公开的补丁可自己打；自己的项目也值得报名入驻，白嫖一轮旗舰模型的安全审计。<a href="https://www.anthropic.com/research/oss-scanner-dec-2026">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="codex-cli-01800exec-review-effort">Codex CLI 0.180.0：exec 与 review 能分档设 effort，审批默认自动审</h3>
+<p>12 月 23 日发布，值得升：<code>codex exec</code> 与 <code>codex review</code> 新增 <code>--effort</code>，本地运行还能用 <code>--verbosity</code>、<code>--reasoning-summary</code>、<code>--service-tier</code>、<code>--approvals-reviewer</code>、<code>--web-search</code> 分别控制输出、服务档、审批人、联网与记忆读取；符合条件的 workspace-write 会话默认走自动审批审查（你显式设的审查人与托管策略优先）；长耗时 MCP 任务能在 TUI 与 exec 里看实时进度，回合进行中也能切会话。我的建议：把脚本里的 exec 调用按任务分档——批量小改低档、代码审查高档，账单和质量一起管；升完先确认自动审批的默认有没有改变你团队的预期。<a href="https://agentvera.dev/en/agent-changelog/codex/">更新日志汇总</a></p>
+<h3 id="claude-code-2135621357-mcp">Claude Code 2.1.356/2.1.357：纯维护版，但 MCP 参数级权限规则已文档化</h3>
+<p>12 月 22~23 日两连发都是「bug fixes and reliability improvements」一句话，没列具体修了什么，升不升随你。真正值得看的是同期文档更新：2.1.352 起的 MCP 工具参数级 deny/ask 规则（<code>mcp__server__tool(param:value)</code> 写法）正式写进文档，<code>/resume</code> 选择器加了会话归档（Ctrl+E 归档、Ctrl+S 看已归档）。我的用法建议：把危险参数写进 deny 规则——比如删除类、付款类工具的特定参数值直接拦或先问，比整工具禁用精细得多，也呼应今天守卫 agent 的主题。<a href="https://ccc.gustavo.eng.br/2026/12/23.html">文档变更汇总</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="hn-claude-416">HN 头条：「Claude 把我的一切都停了」416 分</h3>
+<p>一位开发者发 Tell HN 说 Claude 频繁叫停他的正常工作，约 416 分、156 条评论冲上榜首（截至撰写时）。这已经是护栏误伤的连续剧：从分词器、家谱、XSS 审计到现在整条工作流。我的看法：社区情绪的本质不是反对护栏，是反对不可预测——误伤没有明确理由、申诉没有通道。厂商再不把误伤率和可解释性做上去，开发者会用脚投票到开权重那边。<a href="https://news.ycombinator.com/news?link1">原帖汇总</a></p>
+<h3 id="hn-456-openrouterverified-zdr">HN 456 分：OpenRouter「Verified ZDR」到底验证了什么</h3>
+<p>OpenRouter 推 Verified ZDR（零数据保留验证）拿约 456 分、207 条评论（截至撰写时，汇总口径）。讨论焦点很实在：路由商说「上游不留存」，你凭什么信、出了事谁负责。<span class="judge-label">我的判断</span>：这正是 agent 时代的供应链问题——你的代码和提示词经过几手、每手留多久，应该像依赖清单一样可查；选路由服务时把 ZDR 条款和审计方式问到底，别只看价格。<a href="https://hn.due.io/2026/12/23/0800/">原帖汇总</a></p>
+<h3 id="hn-433-cloudflare">HN 433 分：Cloudflare 悄悄删掉「我们不用你的数据训模型」</h3>
+<p>有人发现 Cloudflare 的 Responsible AI 页面不再写「不拿客户数据训练 LLM」，约 433 分（截至撰写时，汇总口径）；存档显示这句话 12 月 8 日还在。我的提醒：删一句话不等于开始训，但这种静默改口径值得警惕——凡是把代码、日志、流量过第三方的服务，定期回看它的数据条款页面，变化往往先出现在措辞里。<a href="https://hn.due.io/2026/12/23/0800/">原帖汇总</a></p>
+<h3 id="hn-286-mistral-max-18k-vibe">HN 286 分：Mistral Max 档「$1.8k 的 Vibe 用量」值不值</h3>
+<p>Mistral 新 Max 档 $74.99/月、号称含约 $1,800 的 Vibe 用量，HN 约 286 分（截至撰写时，汇总口径）。争论点在「用量面值」怎么算——按 API 价折算的面值和你实际能跑满的量是两回事。我的看法：所有「X 倍用量」的订阅都按同一把尺子量：先估你每月真实 token 消耗，再除以价格，别被面值数字牵着走。<a href="https://hn.due.io/2026/12/23/0800/">原帖汇总</a></p>
+<h3 id="hn-263-inferrax-mac-23gib-95b-moe">HN 263 分：Inferrax 在 Mac 上 23GiB 跑 95B MoE</h3>
+<p>Show HN 的 Inferrax 是 Rust + Metal 4.1 的本地推理引擎，宣称在 Apple Silicon 上用约 23GiB 内存跑 95B MoE 模型，约 263 分、72 条评论（截至撰写时，汇总口径）。<span class="judge-label">我的判断</span>：本地跑大模型的瓶颈一直是内存带宽与量化质量，这类原生引擎如果数字属实，Mac 用户的本地 agent 执行层就有新选项；先看它支持的量化格式和实测速度，再决定要不要折腾。<a href="https://hn.due.io/2026/12/23/2000/">原帖汇总</a></p>
+<h2 id="ai">🛠️ AI 应用新品</h2>
+<h3 id="playyy-ai">Playyy：一张 AI 画布做设计、幻灯片和网站</h3>
+<p>是什么：12 月 23 日 Product Hunt 上架的 AI 画布，图片、幻灯片、文档、网站、表格在同一画布里可编辑，设一次 logo、颜色、字体全资产通用，幻灯片可导出 PowerPoint / PDF。解决什么问题：品牌物料散在多个工具里、改一处要改五处。价格：榜单页未披露免费额度（截至撰写时），注册前去官网确认。适合谁：独立开发者和一人公司，做落地页和路演材料不想开五个订阅的人。<a href="https://tools.launchllama.co/launch-news/launches">原文链接</a></p>
+<h3 id="speechless-mac">Speechless：对着 Mac 摄像头无声听写</h3>
+<p>是什么：12 月 23 日上架的 Mac 无声听写工具，靠摄像头读唇形把你不出声说的话转成文字。解决什么问题：开放办公室、深夜、会议中想给 agent 下指令又不能出声的场景。价格：榜单页未披露（截至撰写时）。适合谁：重度语音输入用户；先测它在你的光线和口音下的识别率，唇读对环境挑剔得很。<a href="https://tools.launchllama.co/launch-news/launches">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="dlnew-1000-deepseek-v41-flash-token">dl.new：每周 1000 万 DeepSeek V4.1 Flash token，不要卡</h3>
+<p>一句话：dl.new 免费档每周给 1000 万 DeepSeek V4.1 Flash token，GitHub 登录、无需绑卡，12 月 23 日刚核实（截至撰写时）；官方折算约 100~130 次 agent 请求/周。</p>
+<ul>
+<li><strong>怎么薅</strong>：GitHub 登录后把你的编码 agent（Claude Code、OpenCode、Codex、Cline、Zed 都支持）或自有代码接到它的 OpenAI / Anthropic 兼容接口；注意缓存输入按 2% 计、新输入与输出全额计，新会话开太多额度掉得快。<a href="https://webmirai.com/notes/10-milho-es-de-tokens-de-ia-gra-tis-por-semana-sem-carta-o-dl-new-expl-12b04e67-6f72-4faa-86ab-cd5aa4337b64?lang=en">参考汇总</a></li>
+<li><strong>有效期</strong>：每周一 00:00 UTC 重置，活动截止未标注</li>
+<li><strong>适合谁</strong>：想给日常编码加一层免费执行模型的人；请求经第三方路由，敏感代码先想清楚再接</li>
+</ul>
+<h3 id="openhands-100-agent">OpenHands $100 额度：拿 agent 交互数据换，先看清条款</h3>
+<p>一句话：OpenHands 给获批申请者 $100 额度，条件是分享 agent 交互数据给 micro1 用于模型训练，12 月 23 日核实仍在（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：在活动页申请，获批后额度到账；申请前把数据分享范围读完，公司代码别往里跑。<a href="https://that.promo/free-ai-coding-tools">参考汇总</a></li>
+<li><strong>有效期</strong>：汇总未标注截止日，先到先得</li>
+<li><strong>适合谁</strong>：跑开源项目、个人实验，不介意交互数据被用于训练的人</li>
+</ul>
+<h3 id="hive-20-agent">Hive $20 额度：登录就送，在它机器上跑你的编码 agent</h3>
+<p>一句话：Hive 登录即送 $20 额度、不要卡，在它自己的机器上跑 Claude Code、Codex、OpenCode 并回 PR（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册登录领额度，先拿一个小仓库的 issue 试水，确认 PR 质量和权限范围再放大。<a href="https://that.promo/free-ai-coding-tools">参考汇总</a></li>
+<li><strong>有效期</strong>：汇总未标注截止日</li>
+<li><strong>适合谁</strong>：想试云端 agent 托管、又不想先绑卡的人</li>
+</ul>
+<h3 id="qoder-1000-credits">Qoder 体验档：每月 1000 Credits 免费</h3>
+<p>一句话：Qoder Experience 档免费、每月 1000 Credits 跑基础模型，12 月 23 日核实仍有效（截至撰写时）。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册开通体验档即可，额度按月发；先确认 1000 Credits 在你的任务量下能撑几天，再决定要不要当主力。<a href="https://audit.star365.site/credits">参考汇总</a></li>
+<li><strong>有效期</strong>：无标注截止日，按月刷新</li>
+<li><strong>适合谁</strong>：想多备一个编码工具额度池的人</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="hkudsvibe-trading">HKUDS/Vibe-Trading</h3>
+<p>一句话介绍：港大系的个人交易 agent，研究、回测、模拟交易一条龙，网页 + CLI + API。解决什么问题：量化研究流程散、回测不可复现——它把每步证据链留痕。⭐ 约 43,017，单日涨约 736（截至撰写时）。适合：想自建投研流水线的人；只做研究和模拟，别把真金白银的下单权交给 agent。<a href="https://github.com/HKUDS/Vibe-Trading/">项目地址</a></p>
+<h3 id="1jehuangjcode">1jehuang/jcode</h3>
+<p>一句话介绍：Rust 写的高性能编码 agent harness，为重度多 agent 工作流设计，自带记忆系统与定制终端渲染。解决什么问题：多 agent 并行时终端工具的性能与状态管理跟不上。⭐ 约 23,809，单日涨约 338（截至撰写时）。适合：同时跑多个编码 agent、嫌现有 harness 慢的人。<a href="https://github.com/1jehuang/jcode">项目地址</a></p>
+<h3 id="jakubantaliktransitionsdev">Jakubantalik/transitions.dev</h3>
+<p>一句话介绍：给网页做转场与微交互的开源工具集。解决什么问题：agent 生成的前端页面动效生硬、要手工调半天。⭐ 约 7,600（截至撰写时）。适合：做独立产品落地页、想让页面质感上一个台阶的人。<a href="https://github.com/Jakubantalik/transitions.dev">项目地址</a></p>
+<h3 id="mirabasemirabase">mirabase/mirabase</h3>
+<p>一句话介绍：给 agent 的上下文系统——版本化文件、可搜索知识库加长期记忆。解决什么问题：agent 跨会话失忆、项目知识散落在聊天记录里。⭐ 约 1,200（截至撰写时）。适合：长周期项目想给 agent 建外置记忆的人，Apache-2.0 可放心试。<a href="https://github.com/mirabase/mirabase">项目地址</a></p>
+<h3 id="anthropicscrypto-notes">anthropics/crypto-notes</h3>
+<p>一句话介绍：Anthropic 公开的密码学笔记仓库，含 Claude 对比特币后量子升级提案的评审，MIT + CC0 双许可。解决什么问题：前沿实验室对后量子迁移的判断过程平时看不到，这次全摊开。⭐ 约 1,100、fork 约 284（截至撰写时）。适合：关心加密基础设施、想看大模型怎么做严肃技术评审的人。<a href="https://github.com/anthropics/crypto-notes">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="zai-orgglm-54">zai-org/GLM-5.4</h3>
+<p>是什么：今天动态里那台 754B Loop Transformer 旗舰的权重本体，MXFP8 量化后仍约 780GB、282 个文件，1M 上下文，自带 SGLang / vLLM / Transformers 部署配方。能干嘛：有数据中心 GPU 的团队自部署旗舰级编码与 agent 模型；没有就走 API。下载量：权重 12 月 23 日刚落地，数字还没攒起来（截至撰写时）。适合谁：量大、数据不能出门的团队做退出选项评估；注意是自定义许可证而非 MIT，大型 MaaS 商用有额外审查条款，先读许可再下。<a href="https://huggingface.co/zai-org/GLM-5.4">模型页</a></p>
+<h3 id="maincodematilda-quokka-1-40b">Maincode/Matilda-Quokka-1-40B</h3>
+<p>是什么：Maincode 放出的 40B 图文多模态模型，权重可直接下载。能干嘛：本地或单卡服务器跑图文理解与生成类任务。下载量约 4,219、点赞约 480（截至撰写时），是这两天新上榜的面孔。适合谁：想试中小多模态模型、又不想碰百 B 级权重的人；先看模型卡的许可与上下文长度再下。<a href="https://huggingface.co/Maincode/Matilda-Quokka-1-40B">模型页</a></p>
+<h2 id="lelu">🛠️ 值得一试的工具：Lelu</h2>
+<p>是什么：12 月 23 日上架的 agent 护栏工具，给 Claude Code、Codex 等编码 agent 加一层动作管控，仓库约 107 星（截至撰写时）。解决什么痛点：今天三条新闻都在讲同一件事——METR 说实验室内部监控漏 85%，DeepMind 把守卫做进 Antigravity，社区在骂护栏误伤；你自己的 agent 跑在自己机器上，护栏只能自己装。免费额度：开源项目，可自查代码（截至撰写时），托管条款以官网为准。</p>
+<p><strong>verdict：观望</strong>——方向对、时机对，但 107 星的新项目先看它拦什么、误伤什么、日志留不留全，在测试仓库跑一周再决定进不进主力工作流。</p>
+<h2 id="3-codex-01800">🎓 3 分钟小教程：用 Codex 0.180.0 给脚本任务分档</h2>
+<p><strong>前置条件</strong>：本机 Codex CLI 已升到 0.180.0，先 <code>codex --version</code> 确认；档位取值以 <code>codex exec --help</code> 为准。</p>
+<ol>
+<li>批量小任务（改文案、补注释、格式化）用低档跑，省钱省时：</li>
+</ol>
+<p><code>bash
+   codex exec --effort low "把 src/ 下所有 TODO 注释整理成清单"</code></p>
+<ol>
+<li>代码审查用高档，并把审批人显式写进命令，团队脚本里不靠默认：</li>
+</ol>
+<p><code>bash
+   codex review --effort high --approvals-reviewer auto</code></p>
+<ol>
+<li>需要联网查资料的任务单独开 web search，其余默认关掉，缩小提示注入面：</li>
+</ol>
+<p><code>bash
+   codex exec --effort medium --web-search "查这个依赖的最新 changelog 并总结破坏性变更"</code></p>
+<p><strong>预期效果</strong>：三分钟把「所有任务一个档」改成按任务分档，账单降在批量任务上、质量保在审查环节；顺带确认自动审批默认有没有改变你预期的把关方式。</p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-23-daily.html">AI 码力日报 · 2026年12月23日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-23-daily.html">AI 码力日报 · 2026年12月23日</a></li>
+<li><a href="../posts/2026-12-22-daily.html">AI 码力日报 · 2026年12月22日</a></li>
+<li><a href="../posts/2026-12-21-daily.html">AI 码力日报 · 2026年12月21日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
