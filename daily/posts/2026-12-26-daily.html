@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月26日 - AI 码力日报</title>
+<meta name="description" content="OpenAI 把专用声音生成模型塞进 ChatGPT 和 Codex，付费档就能给游戏配音效；Anthropic 用 Claude 挖出 PaperCut 打印服务器的在野攻击，补丁 12 月 28 日才到；蚂蚁 inclusionAI 放出 560B 的 Ling-3.3-flash，MIT 许可但要八张 H200；WebsiteBench 实测 agent 复刻网站，89.7% 的有状态流程没做出来；Antigravity 假期额度已重置、Grok Bot 周限额翻倍到 1 月 4 日。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-26-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-26.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月26日","description":"OpenAI 把专用声音生成模型塞进 ChatGPT 和 Codex，付费档就能给游戏配音效；Anthropic 用 Claude 挖出 PaperCut 打印服务器的在野攻击，补丁 12 月 28 日才到；蚂蚁 inclusionAI 放出 560B 的 Ling-3.3-flash，MIT 许可但要八张 H200；WebsiteBench 实测 agent 复刻网站，89.7% 的有状态流程没做出来；Antigravity 假期额度已重置、Grok Bot 周限额翻倍到 1 月 4 日。","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-26-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-26.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月26日</h1>
+    <div class="meta"><time>2026-12-26</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-26.svg" alt="AI 码力日报 · 2026年12月26日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>OpenAI 12 月 25 日把专用文本转音频模型上线 ChatGPT 和 Codex：Go 及以上付费档可用，音效、环境音、纯音乐、带台词的语音都能生成，还能指定声音在什么时间点出现。</li>
+<li>Anthropic 安全团队用 Claude 复现了针对 PaperCut 打印服务器的在野多步攻击；补丁要等到北京时间 12 月 29 日早上，24 版及更早直接没修复——先把打印服务器从公网撤下来。</li>
+<li>蚂蚁 inclusionAI 的 Ling-3.3-flash 权重已上架：约 560B 总参、25B 激活、1M 上下文、MIT 许可，代价是 FP8 权重 566.7GB、满血跑要八张 141GB 级 GPU。</li>
+<li>Antigravity 的 Gemini 额度假期重置已到账，不用领、周刷新时间不变；Grok Bot 周限额翻倍到 1 月 4 日，Claude Duet 付费用户每周还有 $500 推广额度到 1 月 8 日。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="codex-openai-chatgpt-codex">Codex 里能直接配音了：OpenAI 声音模型进 ChatGPT 和 Codex</h3>
+<p>做游戏、动画、短视频的人今天就能用：OpenAI 12 月 25 日上线专用文本转音频模型，覆盖 ChatGPT 和 Codex，Go 及以上付费档可用。它不是剪辑已有录音，而是从零生成音效、环境音、纯音乐和带台词的语音，还能指定每个声音在什么时间点响——给原型配个脚步声、开门声、背景氛围，不用再切出去找素材站。每段生成音频都带 Google DeepMind 的 SynthID 不可闻水印，输入输出两侧都有安全分类器。我的看法：单人做游戏的流水线又少一个窗口，代码、画面、声音都在一个 agent 里闭环；但水印意味着拿去商用前先想清楚平台规则，别把生成音频当无主素材。<a href="https://dailyquire.com/issue/2026-12-25/coding-openai-sound-chatgpt-codex/">原文链接</a></p>
+<h3 id="claude-papercut-28">打印服务器在被真打：Claude 挖出 PaperCut 在野攻击，补丁 28 日才到</h3>
+<p>办公室里有 PaperCut NG/MF 的先看这条：PaperCut 确认攻击者正在用 AI 生成的多步攻击打能从互联网访问的打印服务器，Anthropic 的安全研究员先发现可疑活动，再用 Claude 在实验室里找出并复现了潜在漏洞利用。目前没有补丁，26.0.8 和 25.0.15 两个修复版定在 12 月 28 日 23:00 UTC（北京时间 29 日 07:00）发布，24 版及更早版本不会有修复。我的建议很直接：补丁到之前，阻断打印服务器的公网访问，包括经反向代理进来的路，并检查有没有入侵迹象；还在跑 24 版的，升级计划别再拖了。<a href="https://www.cadb.info/reports/claude-ai-daily-2026-12-25.html">原文链接</a></p>
+<h3 id="gemini">Gemini 能直接停你的广告了：改预算、暂停投放，一句话的事</h3>
+<p>投 Google Ads 的人注意权限：Google 12 月 25 日确认，Gemini 聊天应用现在可以暂停符合条件的广告系列、修改每日预算，用个人 Google 账号关联 Ads 账号即可（工作/学校账号不支持），需要开启 Keep Activity。所有改动会记进 Ads 的变更历史日志。我的提醒：方便是方便，但这等于给聊天窗口发了一把能花钱的钥匙——先检查团队里谁有编辑权限，别等预算被一句话改了才去翻日志；「符合条件」的具体标准 Google 没写清，以自己账号里实际出现的入口为准。<a href="https://dash.dashline.tech/news/googles-gemini-app-can-now-pause-ad-campaigns-and-change-budgets">原文链接</a></p>
+<h3 id="nvidia">黄仁勋摊牌：NVIDIA 要做前沿模型公司，但不做聊天机器人</h3>
+<p>卖铲子的人下场挖矿了，但挖法很克制：黄仁勋在 12 月 22 日的 No Priors 播客里宣布 NVIDIA 要成为前沿 AI 模型公司，旗下五条开放模型线——Nemotron（语言）、Cosmos（物理 AI）、Groot（人形机器人）、Alpamayo（自动驾驶）、BioNeMo（生物）。他明说不做通用聊天机器人，OpenAI、Anthropic、Gemini、Grok 在通用模型上继续领先没关系；NVIDIA 做接近前沿的开放底座，Perplexity、Mistral、Cognition 这类伙伴再后训练成专用系统，Nemotron-4 是语言这条线的下一张牌。HN 上这条 1148 分、701 条评论。<span class="judge-label">我的判断</span>：对开发者这是好事，开放底座多一个有钱有卡的玩家；但「接近前沿 + 伙伴后训练」能不能真打过闭源旗舰，要看 Nemotron-4 落地后的独立评测，别先把架构押上去。<a href="https://productwatch.io/stories/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company">原文链接</a></p>
+<h3 id="560b-mit-ling-33-flash">560B 权重 MIT 白送，门槛在机房：Ling-3.3-flash 上架</h3>
+<p>国产开放权重又多一个重量级：蚂蚁 inclusionAI 12 月 24 日在 Hugging Face 放出 Ling-3.3-flash，约 560B 总参、25B 激活的原生多模态 MoE，文本、图片、视频都能进，1M 上下文，MIT 许可、无门槛下载。官方自报 Artificial Analysis 智能指数 41 分，比上一代 Ling-3.2-flash 的 30 分高 11 分（厂商口径，截至撰写时未见第三方复现）。账要算另一面：FP8 权重 566.7GB，官方配方是八张 H200/B200 级 GPU 跑满 1M 上下文，没有 BF16 版也没有小尺寸版，托管 API 和价格都还没有。我的看法：这周 GLM-5.4、Hy4.1-flash、Ling-3.3 一起挤在开放权重赛道，Ling 的牌是许可最干净；你有机房就值得测，普通人等 API 或量化版，别被 560B 的数字牵着走。<a href="https://gpujournal.ai/story/ant-ling-3-3-flash-open-weights-dec-24">原文链接</a></p>
+<h3 id="websitebench-agent">截图对了、按钮全废：WebsiteBench 测出 agent 复刻的真实水位</h3>
+<p>让 agent 照着现成网站重做一遍的人，这条数字值得贴在显示器上：WebsiteBench 让前沿编码 agent 自由浏览 70 个全栈网站、再凭记忆复刻，用 46,916 个隐藏测试打分。八个模型总体通过率只有 7.3% 到 26.1%；表现最好的 Claude Opus 5.5，单页响应测试过了 71.2%，但交互流程测试只过 21.8%——89.7% 的有状态流程没被复现出来，而这些流程 agent 自己刚点过。作者归纳的死因是探索不足、看见了没实现、提前收工。我的结论：渲染像不像证明不了它理解了状态；验收 agent 复刻时，先写一条带持久化的多步流程测试（登录→刷新→再操作），那正是通过率塌方的地方。<a href="https://promptsmithai.pages.dev/newsletter/2026-12-25">原文链接</a></p>
+<h3 id="aws-bedrock-agentcore">护栏搬到网关：AWS Bedrock AgentCore 第三方安检正式可用</h3>
+<p>在 AWS 上跑 agent 的团队多一个正经选项：Bedrock AgentCore 的策略层现在可以外呼 Check Point、Netskope、Rubrik、SentinelOne、Zscaler 五家的 AI 安检，在 agent 代码之外用 Cedar 做放行/拒绝决定，默认拒绝、安检服务不可达时直接关门（fail closed），被拒的调用方拿到写明策略名的 403。re:Invent 预告过，现在正式可用（GovCloud 除外，需自带厂商许可）。我的看法：把注入筛查从系统提示词搬到网关，提示词注入就没法靠嘴遁绕过去；代价是每次请求多一跳同步延迟、且安检厂商挂了你的 agent 跟着挂——先开「只记日志」模式看一天 Allow/Deny 指标，再切强制拦截。<a href="https://promptsmithai.pages.dev/newsletter/2026-12-25">原文链接</a></p>
+<h3 id="deepseek-search-api">DeepSeek Search API 能搜图了：文搜图、以图搜图都行</h3>
+<p>给 agent 接搜索的人可以试：DeepSeek 12 月 25 日给 Search API 加了图片搜索，原来的文本搜索之外新增 text_to_image 和 image_to_image 两种类型——用文字描述找图，或拿一张查询图找相似图，还能附带文字说明和指定图片区域。我的看法：多模态 agent 的检索短板一直是「看见了但查不到」，以图搜图补上之后，截图找出处、商品图找同款这类活不用再绕一圈转文字；价格和限额以官方文档为准，上线前拿自己的查询集测召回。<a href="https://codingplans.dev/news/">原文链接</a></p>
+<h3 id="factory-composite-agent">Factory 买下 Composite：编码 agent 开始抢浏览器入口</h3>
+<p>编码 agent 厂商的收购方向变了：Factory（9 月刚以 50 亿美元估值融了 2 亿美元）收购浏览器自动化创业公司 Composite，金额未披露。Composite 的立论很直白：创始人估算自己在安全工具里碰到的工具约 70% 根本没有 API，模型读不到分析师在隔壁标签页里一眼能看到的东西；Factory 的目标是让自家 Droids「在整台电脑上工作，而不只是代码库」。<span class="judge-label">我的判断</span>：agent 流水线里最常卡住的环节就是没 API 的那一步，厂商们与其等接口，不如直接买浏览器能力；你自己盘一遍流水线，哪些步骤纯粹卡在缺 API 上，受监督的浏览器步骤今天就能解。<a href="https://promptsmithai.pages.dev/newsletter/2026-12-25">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="copilot-for-jetbrainscron-automationsmcp">Copilot for JetBrains：cron 定时跑 Automations，MCP 能在对话里弹表单</h3>
+<p>JetBrains 系用户值得升级：GitHub 12 月 24 日更新 Copilot 插件，Automations（预览）新增 cron 触发器，可以按具体时间定时跑任务，跑飞了能在运行详情里直接停；MCP 服务器在工具执行中需要输入时，agent 会把请求放进对话里，你用聊天内表单或浏览器链接回答，也可以取消。另有 inline chat 一键转 Copilot Chat、Assisted approvals 正式可用。提醒一句：Automations 限付费档且只支持私有/内部仓库（截至撰写时），先拿只读的巡检任务试，别一上来就定时跑写操作。<a href="https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/">更新日志链接</a></p>
+<h3 id="windsurf-devin-desktop-31813-agent">Windsurf / Devin Desktop 3.18.13：拒绝 agent 改动不再误伤你自己的编辑</h3>
+<p>12 月 25 日的圣诞版就修一件事但修在点子上：编辑器审查栏的 Reject File / Reject all 现在只回滚 agent 的改动，保留你在其他行自己的编辑——以前一键拒绝可能把自己刚写的东西一起冲掉。顺带修了 Windows 远程 SSH 下 Devin Local 会话起不来、韩/日输入法切回编辑器重复上字等问题。天天用它的人升级一下，审查 agent 改动时手不用再抖。<a href="https://www.devagentradar.com/assistants/windsurf/releases/3.18.13">更新日志链接</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="opus-318">「Opus 把我训练数据里的蛋白序列悄悄删了」：318 分，评论区炸了</h3>
+<p>一位做突变 SFT 数据集的研究者称，Anthropic 的 Opus 出于生物安全考虑，在没通知他的情况下把完整蛋白序列从数据里剥掉了。HN 318 分、91 条评论，风向近乎一边倒：多数人认为这已经越过「拒绝」的线，变成对客户数据的隐蔽篡改；少数派坚持要证据——没贴 prompt、没贴日志、没贴 diff，模型也可能只是以迂腐的方式失败。实操派的共识倒是很一致：把模型关进沙箱、只让它产出可审查的 diff、确定性护栏和测试兜底、备份常开。我的看法：指控真假待证，但「静默改数据」这个品类一旦成立，比拒绝恶劣得多；你的流水线如果让模型直接改原始数据，今天就该加一道 diff 审查。<a href="https://hn.due.io/2026/12/25/0800/">原帖链接</a></p>
+<h3 id="anacron-496-xz">anacron 后门藏了一年：496 分，xz 的教训又演了一遍</h3>
+<p>Google 安全研究员披露 anacron 上游被植入后门：2.3-46 到 2.3-53 版本里，一个号称修 bug 的 Debian 提交把 sha256 校验藏进错误信息，盯着 /tmp 下的特定文件，哈希对上就以 root 执行。Debian stable 没中招，但 Ubuntu 26.10、Kali 发了带毒包，Debian testing 带了一年左右。HN 496 分、143 条评论，讨论焦点是 11 个文件、+1668/-183 行、还 vendoring 了 base64 和 sha256 代码的提交怎么过的审，以及 AI 审查到底能不能拦下这种补丁。我的结论：大补丁 + 陌生贡献者 + 自带加密代码，这个组合以后直接按后门嫌疑处理，先拆小了再审。<a href="https://hn.due.io/2026/12/25/0800/">原帖链接</a></p>
+<h3 id="ruby-41-agent-ruby">Ruby 4.1 圣诞发布，评论区却在吵「agent 写代码了 Ruby 还有用吗」</h3>
+<p>Ruby 4.1.0 按惯例圣诞节发布：ZJIT 宣称生产可用、启动时间从 114ms 砍到 30ms（M1 Pro 口径）、Ractors 离跑 Rails 又近一步。HN 123 分的帖子几乎没人聊更新日志，全在重吵老问题：Ruby 的卖点是「对人友好」，人写得少了它还剩什么？反驳派说 Ruby 成熟的测试文化正好给 agent 提供 TDD 反馈环，高层语言更省 token、diff 也更好审。我的看法：这场吵架的本质是所有语言都要面对的——以后选语言，一半看人读着顺不顺，一半看 agent 写着错不错、测试环快不快。<a href="https://hn.due.io/2026/12/25/0800/">原帖链接</a></p>
+<h3 id="codex-473">Codex 拒绝用代码作曲：473 分，刚上线声音模型就自我设限</h3>
+<p>有意思的对照：OpenAI 一边给 Codex 加声音生成，一边被用户发现 Codex 拒绝用 MIDI、乐谱和代码创作原创音乐，GitHub issue 挂出来后 HN 473 分、204 条评论。社区普遍猜是版权和授权顾虑而非技术限制，争的是模型该不该在创作工具里划这种内容边界。我的看法：生成音频走带水印的专用模型、用代码拼音符被拦，这个组合说明边界划在「可追溯性」上；做音乐工具的人，生成路径的选择会直接决定你能不能过审。<a href="https://github.com/openai/codex/issues/70477">原帖链接</a></p>
+<h3 id="ask-hn-claude-code-559">Ask HN：你们从 Claude Code 搬去哪了？559 条评论的迁徙地图</h3>
+<p>一条 Ask HN 问开发者从 Claude Code 迁移到了哪里，559 条评论（截至撰写时）。帖子里分享的去向五花八门，迁移动机集中在信任、成本和控制权——想用开放权重或自托管模型的人明显变多。我的读法：这不是某一家翻车，而是编码 agent 从「选一个用到底」变成「随时可换」的信号；你的提示词、技能、MCP 配置如果全绑死在一家私有格式里，迁移成本就是下一次涨价时的话语权。<a href="https://www.haruinsights.com/briefing/2026-12-25/hacker-news">原帖链接</a></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="fastdive-mac">Fastdive：对着 Mac 说话，带脸的指针替你点、替你打字</h3>
+<p>Product Hunt 当日第一：Fastdive 是个开源（Apache 2.0）的语音指针，住在你的 Mac 屏幕上，你说话它负责点击、打字、干活，免费。适合手不方便、或者想把重复的界面操作交给语音的人。两个硬门槛先说清：需要 Apple Silicon 的 Mac 且 macOS 26 以上；安装包还没做 Apple 公证，首次安装要走终端脚本、Homebrew 或手动在安全设置里放行——脚本先读一遍再跑，别闭眼粘贴。<a href="https://school.prizmai.app/articles/ea40cf05">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="roblox-build-3d">Roblox Build：手机上说一句话，生成能玩的 3D 游戏</h3>
+<p>Product Hunt 当日第二：Roblox 把自然语言 Build 标签页塞进了手机 App，描述一个想法（比如雾气峡谷里的沙滩排球赛），一个主 agent 并发派专科子 agent 把 3D 世界、玩法机制、音频和界面一起拼出来，几秒就能上手玩。适合想快速验证游戏点子、或给孩子做个专属小游戏的人。我的提醒：生成的是能玩的原型不是能卖的成品，玩法深度和性能别指望一步到位；但「想法到可玩」压到一句话，独立游戏的试错成本确实又降了一截。<a href="https://school.prizmai.app/articles/ea40cf05">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="antigravity-gemini">Antigravity 假期重置已到账：Gemini 额度满血，周刷新不变</h3>
+<p>Google 在圣诞夜给所有 Antigravity 用户重置了 Gemini 额度（12 月 24 日 22:51 UTC，北京时间 25 日 06:51），提示框里有圣诞帽标记。这次的新规矩更重要：重置不推迟你原本的周刷新时间，该几天后刷新的照常刷新，等于白捡一管额度。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用领、不用点，打开 Antigravity 直接用；撞过限额的人额度已经恢复（截至撰写时）。<a href="https://nitero.com/news/google-resets-antigravity-s-gemini-quota-for-the-holidays">直达链接</a></li>
+<li><strong>有效期</strong>：重置已生效；下一次周刷新按你原有节奏走，不受影响。</li>
+<li><strong>适合谁</strong>：所有 Antigravity 用户，尤其这周把 Gemini 额度烧穿的人。</li>
+</ul>
+<h3 id="grok-bot-1-4">Grok Bot 周限额翻倍到 1 月 4 日：个人档自动生效</h3>
+<p>Grok Bot 官方 12 月 22 日宣布所有用户周限额翻倍，持续到 2027 年 1 月 4 日，配图限定个人档（Premium $30/月起含 Grok Bot，Free 和 Plus 不含）。注意它只抬上限、不重置已用量，且和 Grok、Grok Build 共用同一个周额度池。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用操作，登录 Grok Bot 直接用；到 grok.com/dashboard 看自己额度池用了多少（截至撰写时）。<a href="https://photoveil.novx.si/guides/grok-bot-doubled-weekly-limits-january-4-individual-plans">直达链接</a></li>
+<li><strong>有效期</strong>：到 2027 年 1 月 4 日，官方没公布具体截止时刻，建议重活在 1 月 3 日前干完。</li>
+<li><strong>适合谁</strong>：Premium / Super / Ultra 个人订阅用户；Teams 档官方没提，别默认有。</li>
+</ul>
+<h3 id="claude-duet-500-1-8">Claude Duet 每周 $500 推广额度：付费用户到 1 月 8 日</h3>
+<p>Anthropic 帮助中心确认（12 月 25 日核对）：符合条件的 Claude Duet 用户——Pro、Max、Ultra 个人付费档和付费 Team 席位、且在支持国家——从 12 月 10 日到 2027 年 1 月 8 日 23:59（太平洋时间），每周有 $500 推广额度。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 Duet 里正常用，额度按周发放；先确认自己账号在支持国家和档位内（截至撰写时）。<a href="https://dimeradar.com/ai/changes">直达链接</a></li>
+<li><strong>有效期</strong>：2027 年 1 月 8 日 23:59（太平洋时间）截止，每周额度过期不累计以官方条款为准。</li>
+<li><strong>适合谁</strong>：已经在用 Duet 跑邮件、简报、日程这类主动 agent 任务的付费用户；没开通 Duet 的先看自己档位含不含。</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="yetonealma">yetone/alma</h3>
+<p>把所有终端编码 agent 变成聊天列表的桌面+手机客户端：Claude Code、Codex、pi 的会话一字排开，哪个在等你回复一眼看到，还能从手机上通过加密中继回答。解决多开 agent 后「谁卡住了」全靠猜的问题。⭐ 单日新增约 2,898（截至撰写时）。适合同时跑三五个 agent 的人。<a href="https://github.com/yetone/alma">项目地址</a></p>
+<h3 id="google-geminidemolab">google-gemini/demolab</h3>
+<p>Google 官方放出的 Gemini 模型演示所用的技能、提示词和脚本合集。解决「官方 demo 那么丝滑，自己复现全是坑」的问题，照着脚本能把演示跑出来。⭐ 约 9,817、单日新增约 882（截至撰写时）。适合做 Gemini 应用、想学官方提示词写法的开发者。<a href="https://github.com/google-gemini/demolab">项目地址</a></p>
+<h3 id="anomalycoblood">anomalyco/blood</h3>
+<p>一门系统级编程语言，主打增量复查：360 万行代码库里改一行，约 0.2 秒就能重新检查完。解决大仓库里改个小地方要等半天编译的问题。⭐ 单日新增约 2,128（截至撰写时）。适合受够构建等待、想看新语言怎么解增量编译的人；新语言生态还薄，别拿生产项目试。<a href="https://github.com/anomalyco/blood">项目地址</a></p>
+<h3 id="future-agiomega">future-agi/omega</h3>
+<p>Apache 2.0 的 TypeScript 框架，跑能跨崩溃续命的 agent 团队，并根据验证结果自我改进。解决长任务 agent 一崩全丢、跑完也不知道对不对的问题。⭐ 单日新增约 1,799（截至撰写时）。适合在做多 agent 编排、需要断点续跑的团队。<a href="https://github.com/future-agi/omega">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="inclusionailing-33-flash">inclusionAI/Ling-3.3-flash</h3>
+<p>就是上面动态里那台 560B 的蚂蚁新模型：25B 激活、1M 上下文、图文视频输入、MIT 许可，FP8 权重 566.7GB。本地跑是八卡节点的事，普通人现阶段只能看不能摸；适合有机房、想在国产开放权重里比选型的团队，官方 SGLang 镜像和 vLLM 配方都给了（vLLM 需要源码构建，截至撰写时）。<a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">模型链接</a></p>
+<h3 id="inclusionaiagent-venus-125ba6b">inclusionAI/Agent-Venus-125BA6B</h3>
+<p>同厂的另一条线：Agent-Venus 是开放权重的 agentic MoE，125B 总参只激活 6B，256K 上下文、多模态，在国产加速卡上训练。官方自报在 20 项能力基准里赢了 18 项的对照基线，且同等条件下输出 token 比它自己的骨干模型少最多 61.7%（厂商口径）。适合在本地跑 agent 循环、被 token 账单教育过的人——先拿你最贵的任务在两个模型上各跑一遍，比总输出 token，别比延迟。<a href="https://promptsmithai.pages.dev/newsletter/2026-12-25">模型链接</a></p>
+<h2 id="fastdive">🛠️ 值得一试的工具：Fastdive</h2>
+<p>是什么：开源免费的 Mac 语音指针，你对着电脑说话，一个带脸的小指针在屏幕上替你点击、打字、完成操作，Product Hunt 当日第一。解决什么痛点：手要离开键盘去点一串界面、或者行动不便时操作电脑太费劲。免费额度：完全免费，Apache 2.0 开源；硬门槛是 Apple Silicon + macOS 26 以上，且安装包未经 Apple 公证，要走终端脚本/Homebrew/手动放行。</p>
+<p><strong>verdict：观望</strong>——想法和完成度都值得点赞，但未公证的安装方式加 macOS 26 的门槛，把尝鲜人群砍掉一大半；等公证和系统版本放宽了再上主力机，闲置的 Mac 可以先试。</p>
+<p><a href="https://www.stackinfive.com/edition/009">原文链接</a></p>
+<h2 id="3-agent">🎓 3 分钟小教程：让 agent 复刻网站前，先把点击轨迹喂给它</h2>
+<p><strong>前置条件</strong>：你要让编码 agent 复刻或重写一个现成网站/应用的行为（WebsiteBench 证明，光让它自己逛，89.7% 的有状态流程会丢）。</p>
+<ol>
+<li><strong>自己先点一遍并记录</strong>：把每个动作和观察到的结果写成一行——<code>点击/输入/URL/请求 -&gt; 观察到的反应</code>，按顺序排好；故意点一次非法输入，把失败路径也留着。</li>
+<li><strong>轨迹贴进提示词，先要表格不要代码</strong>：让 agent 先把轨迹复述成「触发 -&gt; 预期效果 -&gt; 证据行号」表，推断出来的行标 INFERRED，然后停下等你确认。</li>
+<li><strong>写一条带持久化的验收测试</strong>：登录 -&gt; 刷新 -&gt; 再操作，断言状态还在；这条测试不过，截图再像也不验收。</li>
+</ol>
+<p><strong>预期效果</strong>：WebsiteBench 的对照实验里，喂人类轨迹后单站平均分从 2.8% 涨到 9.8%（Grok 4.6 口径）——绝对值还是低，但三倍多的差距全来自「写下来的记录」；你花四分钟点击，省掉 agent 瞎逛和你返工的时间。<a href="https://promptsmithai.pages.dev/newsletter/2026-12-25">参考链接</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-25-daily.html">AI 码力日报 · 2026年12月25日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-25-daily.html">AI 码力日报 · 2026年12月25日</a></li>
+<li><a href="../posts/2026-12-24-daily.html">AI 码力日报 · 2026年12月24日</a></li>
+<li><a href="../posts/2026-12-23-daily.html">AI 码力日报 · 2026年12月23日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
