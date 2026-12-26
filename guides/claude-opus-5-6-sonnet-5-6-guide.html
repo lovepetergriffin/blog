@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Opus 5.6 与 Sonnet 5.6 上手指南：价格没涨、Sonnet 进了免费版，到底该用哪个 - 互联网指南</title>
+<meta name="description" content="Claude Opus 5.6 和 Sonnet 5.6 于 2026 年 12 月 21 日发布，API 价格与 5.5 持平（Opus $4/$20、Sonnet $2/$10 每百万 token），Sonnet 5.6 成为 claude.ai 免费版默认模型，付费计划假期额度最高翻倍到 1 月 3 日。本文讲清跑分、选型和 Claude Code 里的省钱用法。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/claude-opus-5-6-sonnet-5-6-guide.html">
+<meta property="og:title" content="Claude Opus 5.6 与 Sonnet 5.6 上手指南：价格没涨、Sonnet 进了免费版，到底该用哪个 - 互联网指南"><meta property="og:description" content="Claude Opus 5.6 和 Sonnet 5.6 于 2026 年 12 月 21 日发布，API 价格与 5.5 持平（Opus $4/$20、Sonnet $2/$10 每百万 token），Sonnet 5.6 成为 claude.ai 免费版默认模型，付费计划假期额度最高翻倍到 1 月 3 日。本文讲清跑分、选型和 Claude Code 里的省钱用法。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Opus 5.6 与 Sonnet 5.6 上手指南：价格没涨、Sonnet 进了免费版，到底该用哪个 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 选型对比</div>
+    <h1>Claude Opus 5.6 与 Sonnet 5.6 上手指南：价格没涨、Sonnet 进了免费版，到底该用哪个</h1>
+    <div class="meta"><time>发布于 2026-12-27</time><span class="difficulty">新手</span><a class="tag" href="/guides/">Claude</a><a class="tag" href="/guides/">Opus 5.6</a><a class="tag" href="/guides/">Sonnet 5.6</a><a class="tag" href="/guides/">Claude Code</a><a class="tag" href="/guides/">免费额度</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>这次升级最值得薅的不是 Opus，是免费版。</strong> 2026 年 12 月 21 日 Anthropic 同时发布 Claude Opus 5.6 和 Sonnet 5.6，两个模型 API 价格都和上一代持平，而 Sonnet 5.6 直接成了 claude.ai 免费计划的默认模型——不花钱就能用上接近旗舰档的模型。付费用户则赶上假期额度最高翻倍，窗口开到 2027 年 1 月 3 日。</p>
+<p>跟你有啥关系：如果你一直在纠结要不要为 Claude 付 20 美元/月，现在免费版的下限被抬高了一大截，先白嫖再决定完全来得及；如果你已经是 Pro、Max 用户，这两周额度翻倍，是把攒着的大活儿（全库重构、批量文档处理）清掉的好时机。价格与活动截至撰写时（2026 年 12 月 26 日），以 Anthropic 官方发布页为准。</p>
+<h2 id="claude-opus-56-sonnet-56">Claude Opus 5.6 和 Sonnet 5.6 分别多少钱？</h2>
+<p>API 价格一分没涨，这是这次发布最实在的一点：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输入（每百万 token）</th>
+<th>输出（每百万 token）</th>
+<th>免费版可用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Opus 5.6</td>
+<td>$4</td>
+<td>$20</td>
+<td>否</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.6</td>
+<td>$2</td>
+<td>$10</td>
+<td>是，默认模型</td>
+</tr>
+<tr>
+<td>Opus 5.6 Fast mode（Google Cloud）</td>
+<td>$8</td>
+<td>$40</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>几个要点：</p>
+<ul>
+<li><strong>订阅端</strong>：两个模型在所有付费计划（Pro、Max、Ultra、Team、Enterprise）上都能选；免费用户不用做任何设置，打开 claude.ai 默认就是 Sonnet 5.6，但 Opus 5.6 不在免费版里。</li>
+<li><strong>API 端</strong>：模型 ID 是 <code>claude-opus-5-6</code> 和 <code>claude-sonnet-5-6</code>，AWS、Google Cloud、Microsoft Foundry 同步上线。注意两个模型的思考（thinking）都是常开的，请求里关掉会直接报错；以前用 Sonnet 5.5 不开思考跑低延迟场景的，官方建议改成 effort 设 Low 并调高 <code>max_tokens</code>。</li>
+<li><strong>Fast mode</strong>：Opus 5.6 在 Google Cloud 上有快速模式，最高 2.5 倍速、价格翻倍，官方平台版「即将推出」。赶工期时值，日常开着纯属烧钱。</li>
+</ul>
+<h2 id="_1">假期额度翻倍是怎么回事，哪些人能领？</h2>
+<p>Anthropic 这次给了个限时福利：<strong>2026 年 12 月 21 日到 2027 年 1 月 3 日下午 4 点（太平洋时间，换算北京时间是 1 月 4 日早上 8 点）</strong>，符合条件的 Pro、Max、Ultra、Team 和按席位计费的 Enterprise 计划，额度最高翻到平时的 2 倍。</p>
+<p>但有两个门槛，很多人会白高兴：</p>
+<ol>
+<li><strong>账号（或组织）必须在 12 月 21 日上午 10 点（太平洋时间）之前创建。</strong> 活动开始后才新注册、新订阅的，拿不到翻倍。</li>
+<li><strong>是「最高 2 倍」，不是人人 2 倍。</strong> 官方口径是 up to 2x，实际涨幅以你账号里显示的为准。</li>
+</ol>
+<p>另外当时已在付费计划上的用户还拿到了一次免费的额度重置，须在 12 月 24 日前用掉——写这篇时已经过期，没用掉的就当没这回事，别去找客服扯皮。</p>
+<p>我的用法：翻倍窗口里优先跑平时舍不得跑的活——让 Claude Code 通读整个仓库做架构梳理、批量给老代码补测试、长文档逐页核对。窗口一关，额度回到原样，别养成按翻倍后用量规划工作的习惯。</p>
+<h2 id="opus-56">跑分怎么样，Opus 5.6 值得为它升级吗？</h2>
+<p>先把丑话说前面：<strong>下面全是 Anthropic 官方公布的数字</strong>，多数在最高 effort 档测的，第三方复现还没跟上，看看趋势就行，别当圣旨。</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Opus 5.6</th>
+<th>Sonnet 5.6</th>
+<th>对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FrontierCode 2.0（Agent 编程）</td>
+<td>57.6%</td>
+<td>52.1%</td>
+<td>GPT-6.3 Astra 44.1%、Gemini 4 Neon 46.2%</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>73.0%</td>
+<td>67.9%</td>
+<td>GPT-6.3 Astra 67.3%</td>
+</tr>
+<tr>
+<td>AA Intelligence Index v5.1</td>
+<td>65</td>
+<td>59</td>
+<td>GPT-6.3 Astra 61、Gemini 4 Neon 59</td>
+</tr>
+<tr>
+<td>AutomationBench 1.5（业务流程）</td>
+<td>63.0%</td>
+<td>50.0%</td>
+<td>Gemini 4 Neon 71.0%（这一项 Claude 输了）</td>
+</tr>
+</tbody>
+</table>
+<p>读法：编程类基准上 Opus 5.6 拉开的差距是实打实的，Sonnet 5.6 也已经压过不少对手的旗舰；但业务流程类它没赢，说明「最强」要看场景。官方还说 Opus 5.6 在视觉和空间理解上进步明显（读密集图表、做前端、生成 3D 模型），Sonnet 5.6 在高频重复任务上更靠谱——他们举的例子是审计 540 页文档找出 94% 的预埋错误（Sonnet 5.5 是 65%）。</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<p>还有个成本细节容易被忽略：<strong>Sonnet 5.6 在 Claude Code 里默认档会主动多拉工具进上下文，单任务成本比 5.5 高约 10%。</strong> 价格表没变不等于账单没变。官方自己给了省钱法：成本敏感的活把 effort 调到 Low，效果仍强于 Sonnet 5.5。</p>
+<h2 id="opus-56-sonnet-56">日常写代码，Opus 5.6 和 Sonnet 5.6 怎么选？</h2>
+<p>我的分工，和以前用 5.5 时一样，只是免费版这条变了：</p>
+<ul>
+<li><strong>免费用户</strong>：什么都不用选，Sonnet 5.6 已经是默认。先把你的真实任务丢给它跑一周——写功能、改 bug、读陌生代码——它够用就别急着订阅。免费版的限制在额度不在模型，撞墙频率才是要不要付费的判断标准。</li>
+<li><strong>Pro 用户日常</strong>：默认 Sonnet 5.6 干活，卡住、跨多文件疑难重构、架构决策再切 Opus 5.6。Pro 的额度本来就紧，全程 Opus 很容易半天撞限。</li>
+<li><strong>Max / Ultra 或 API 重度用户</strong>：Opus 5.6 当主力没问题，价格和 5.5 一样，没有理由守着旧模型。API 用户直接把模型 ID 换成新版即可，单价不变；唯一要改的是关思考的旧请求会报错，提前检查一遍代码。</li>
+</ul>
+<p>顺带提醒新变化带来的坑：5.6 两个模型都加了更严的安全分类器，生物、网络安全、密码学、以及大模型预训练研究这几类请求可能被自动转给旧模型（Opus 5.6 转 Opus 5.5、Sonnet 5.6 转 Sonnet 5.5），官方承认目前偏保守、会有误伤。正常写代码不受影响，但如果你做密码学或安全研究，突然觉得模型「变笨了」，先看是不是被转去了旧模型，别急着怀疑自己的提示词。</p>
+<h2 id="claude">和站内其他 Claude 指南怎么配合看？</h2>
+<p>想把 Claude Code 本身用顺，看 <a href="/guides/claude-code-china-guide.html">Claude Code 国内使用全攻略</a>；账号安全和防封的老问题看 <a href="/guides/claude-anti-ban-guide.html">Claude 防封号完全指南</a>（免费版也一样适用，账号没了什么模型都白搭）；横向比较各家 AI 编程工具的价格和免费额度，看 <a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南</a>。预算实在紧、想先零成本跑 Agent 的，下一篇 <a href="/guides/openrouter-free-models-guide.html">OpenRouter 免费模型指南</a> 讲怎么白嫖几十个模型。</p>
+<h2 id="_2">常见问题</h2>
+<p><strong>Q：免费版真的能用 Sonnet 5.6 吗，要不要绑卡？</strong>
+A：能，它就是免费计划的默认模型，打开 claude.ai 直接用，不需要做任何设置。限制在用量额度，不在模型档位。</p>
+<p><strong>Q：我现在新订阅 Pro，能赶上额度翻倍吗？</strong>
+A：赶不上。翻倍只给 2026 年 12 月 21 日上午 10 点（太平洋时间）之前创建的账号或组织，新号没有。为了翻倍去新开号更不划算。</p>
+<p><strong>Q：API 价格没变，为什么我感觉账单涨了？</strong>
+A：大概率是 Sonnet 5.6 默认档多拉工具进上下文，单任务成本约涨 10%。把 effort 调到 Low 能压回来，效果仍强于 Sonnet 5.5。</p>
+<p><strong>Q：Opus 4.5、5.5 还能用吗？</strong>
+A：5.5 还在，安全分类器转发的就是它。更老的版本在退役节奏上，站内 <a href="/guides/claude-opus-4-5-guide.html">Claude Opus 4.5 上手指南</a> 里有更新提示，新项目直接从 5.6 起步。</p>
+<p>价格、额度与活动信息截至 2026-12-26，来自 Anthropic 2026 年 12 月 21 日官方发布页《Introducing Claude Opus 5.6 and Claude Sonnet 5.6》；跑分均为官方公布数字，厂商政策变化快，使用前请以官网为准。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/github-copilot-free-vs-pro.html">GitHub Copilot 免费版 vs 付费版：2026 年额度、AI Credits 与价格一次说清</a></li><li><a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南：12 款主流工具横评，选型一次讲清</a></li><li><a href="/guides/cursor-vs-windsurf.html">Cursor vs Windsurf 深度对比：2026 年到底选哪个 AI 编程工具？</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

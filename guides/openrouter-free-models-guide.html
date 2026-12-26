@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenRouter 免费模型指南：一个 Key 白嫖几十个大模型，附 Cline 配置与额度真相 - 互联网指南</title>
+<meta name="description" content="OpenRouter 免费模型截至 2026 年 12 月：模型 ID 带 :free 后缀的全部 0 元，限速 20 次/分钟、50 次/天，累计买过 10 美元额度后升到 1000 次/天。本文讲清 openrouter/free 自动路由、Cline 里的配置步骤，以及免费额度到底够不够跑 Agent 编程。">
+<link rel="canonical" href="https://radar.zsyvoid.com/guides/openrouter-free-models-guide.html">
+<meta property="og:title" content="OpenRouter 免费模型指南：一个 Key 白嫖几十个大模型，附 Cline 配置与额度真相 - 互联网指南"><meta property="og:description" content="OpenRouter 免费模型截至 2026 年 12 月：模型 ID 带 :free 后缀的全部 0 元，限速 20 次/分钟、50 次/天，累计买过 10 美元额度后升到 1000 次/天。本文讲清 openrouter/free 自动路由、Cline 里的配置步骤，以及免费额度到底够不够跑 Agent 编程。"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenRouter 免费模型指南：一个 Key 白嫖几十个大模型，附 Cline 配置与额度真相 - 互联网指南", "inLanguage": "zh-CN"}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">SeanRadar</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">互联网指南 · 羊毛攻略</div>
+    <h1>OpenRouter 免费模型指南：一个 Key 白嫖几十个大模型，附 Cline 配置与额度真相</h1>
+    <div class="meta"><time>发布于 2026-12-27</time><span class="difficulty">新手</span><a class="tag" href="/guides/">OpenRouter</a><a class="tag" href="/guides/">免费模型</a><a class="tag" href="/guides/">Cline</a><a class="tag" href="/guides/">API</a><a class="tag" href="/guides/">羊毛</a></div>
+  </header>
+  <div class="post-body">
+<p>一句话先说结论：<strong>OpenRouter 是现在零成本试遍各家大模型最省事的入口，没有之一。</strong> 一个账号、一个 API Key，模型 ID 后面带 <code>:free</code> 的全部不要钱，不用绑卡；不想自己挑模型就填 <code>openrouter/free</code>，它自动帮你路由到一个合适的免费模型。代价也写在明面上：免费额度限速 <strong>20 次/分钟、50 次/天</strong>，跑 Agent 编程一天就见底——这篇把额度真相和正确用法一次讲清，免得你配完才发现不够用。</p>
+<p>跟你有啥关系：Cline 在 2026 年 12 月被 Replit 收购后，官方给的默认迁移路线就是 OpenRouter（背景看 <a href="/guides/cline-replit-migration-guide.html">Cline 被 Replit 收购后的迁移指南</a>）；加上各家订阅越来越贵、免费档说砍就砍，手里留一条「一个 Key 通吃几十家」的后路，怎么都不亏。额度与名单截至撰写时（2026 年 12 月 26 日），以 OpenRouter 官方免费模型页为准。</p>
+<h2 id="openrouter">OpenRouter 免费模型到底免费到什么程度？</h2>
+<p>官方口径很干脆：免费模型页上每个模型都是 $0 定价，用量不计费。具体分两种，别混为一谈：</p>
+<ul>
+<li><strong><code>:free</code> 后缀的免费变体</strong>：模型 ID 以 <code>:free</code> 结尾，不需要买过任何额度，注册拿 Key 就能调。这类受平台限速（见下）。</li>
+<li><strong>其他 $0 模型</strong>：价格标 0 但不带 <code>:free</code> 的，可能要求账户里有余额才能调。看到 $0 先看 ID 后缀，这是判断「真免费」的唯一标准。</li>
+</ul>
+<p>免费名单一直在变，官方按近 7 天真实用量排名。截至撰写时，榜首是 NVIDIA 的 Nemotron 3.5 Super VL（free）（多模态、1M 上下文）和 Nemotron 3 Ultra（free）这类开源大模型——注意榜单反映的是「用的人多」，不是「模型最强」，官方自己就这么写的。名单会随供应商上下线滚动更新，所以我的建议是：<strong>别把某个免费模型 ID 写死进长期项目</strong>，要么用自动路由，要么定期回来瞄一眼名单。</p>
+<h2 id="50">免费额度每天多少次，50 次够干什么？</h2>
+<p>这是全篇最重要的一张表，数字来自 OpenRouter 官方免费模型页的问答区：</p>
+<table>
+<thead>
+<tr>
+<th>账户状态</th>
+<th>每分钟上限</th>
+<th>每天上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从未买过额度（或累计不足 $10）</td>
+<td>20 次</td>
+<td>50 次</td>
+</tr>
+<tr>
+<td>累计买过 $10 及以上额度</td>
+<td>20 次</td>
+<td>1,000 次</td>
+</tr>
+</tbody>
+</table>
+<p>几个容易踩的细节：</p>
+<ul>
+<li><strong>失败的请求也计数。</strong> 参数写错、模型暂时不可用，这些废请求照样扣当天额度。调试时别无脑重试。</li>
+<li><strong>每天按 UTC 零点重置</strong>，换算北京时间是早上 8 点。晚上把额度用光，第二天早上 8 点才回满。</li>
+<li><strong>$10 是累计门槛，不是订阅。</strong> 历史上总共买过 10 美元额度（官方说为吸收手续费，实际 9 美元就触发），日上限永久升到 1,000 次，买的额度本身还留在账户里可以花在付费模型上。</li>
+<li>账户余额为负时，免费模型也会被挡，先把余额补正。</li>
+</ul>
+<p>50 次/天是什么概念？聊天问答、写小脚本、翻译润色，一天 50 次绰绰有余。但 <strong>Agent 编程是另一回事</strong>：Cline 这类工具每走一步（读文件、改代码、跑命令）就是一次请求，一个中等任务轻松吃掉十几次，50 次撑不过两个任务。所以免费档的正确定位是「试模型、跑小活、做备胎」，不是主力生产力。真想拿它当主力，那 10 美元门槛反而是最划算的一笔：一次买断、日额度翻 20 倍，额度还能花在付费模型上。</p>
+<h2 id="openrouterfree">不想挑模型怎么办？openrouter/free 是什么？</h2>
+<p>填模型 ID 时写 <code>openrouter/free</code>，OpenRouter 会把每次请求自动路由到一个适合的免费模型，你不用追踪名单变化。适合两种人：刚上手先跑通链路的、和把免费档当兜底通道的（主力模型挂了或限速时切过来）。</p>
+<p>代价是每次命中的模型可能不一样，输出风格和能力会飘。需要稳定复现的任务（比如固定提示词批量处理）还是老老实实指定某个 <code>:free</code> 模型；日常随手问，自动路由最省心。</p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="cline-openrouter">在 Cline 里怎么配置 OpenRouter 免费模型？</h2>
+<p>步骤不长，十分钟搞定：</p>
+<ol>
+<li>去 openrouter.ai 注册账号，在 API Keys 页面创建一个 Key（免费和付费模型共用同一个 Key，不用分开建）。</li>
+<li>打开 VS Code 里的 Cline 设置，API Provider 选 <strong>OpenRouter</strong>，点「Get OpenRouter API Key」跳转授权，Key 会自动填回来；也可以手动粘贴。</li>
+<li><strong>关键一步：把模型改成 <code>openrouter/free</code> 或某个 <code>:free</code> 模型。</strong> Cline 默认选中的是付费模型，没充钱又不改，就会直接报错——而且失败请求还扣你当天额度。</li>
+<li>发个小任务验证链路，比如让它读一个文件总结一下。能回话就通了。</li>
+</ol>
+<p>同样的 Key 还能用在其他支持 OpenAI 兼容接口的工具里：接口地址 <code>https://openrouter.ai/api/v1</code>，模型字段填免费模型 ID 即可。写代码直调也一样，就是标准的 chat completions 请求。</p>
+<h2 id="deepseek">免费模型和付费订阅、DeepSeek 直连怎么分工？</h2>
+<p>我自己的分工，供参考：</p>
+<ul>
+<li><strong>主力写代码</strong>：要么订阅制工具，要么 DeepSeek 官网直连按量付费（价格账算在 <a href="/guides/deepseek-api-pricing-guide.html">DeepSeek API 价格全攻略</a> 里，一个月几美元）。免费档 50 次/天的上限决定了它当不了主力。</li>
+<li><strong>试新模型</strong>：哪家发了新开源模型想摸摸底，先看 OpenRouter 有没有 <code>:free</code> 变体，零成本试一周再决定要不要掏钱。</li>
+<li><strong>兜底通道</strong>：主力服务限速或抽风时，<code>openrouter/free</code> 顶上，把活干完比模型档位重要。</li>
+<li><strong>批量小任务</strong>：分类、打标、摘要这类不需要旗舰模型的活，免费额度慢慢跑，成本直接归零——注意别超 20 次/分钟，脚本里加个间隔。</li>
+</ul>
+<p>横向比较各家工具的订阅价和免费额度，看 <a href="/guides/ai-coding-tools-guide-2026.html">2026 AI 编程工具终极指南</a>；想把免费路线走到底、连编辑器都不花钱，看 <a href="/guides/cline-deepseek-guide.html">Cline + DeepSeek 全教程</a> 和 <a href="/guides/github-copilot-free-vs-pro.html">GitHub Copilot 免费版 vs 付费版</a>。</p>
+<h2 id="_1">常见问题</h2>
+<p><strong>Q：OpenRouter 免费模型需要绑信用卡吗？</strong>
+A：<code>:free</code> 变体不需要买额度，注册拿 Key 就能用。带其他 $0 标价但没 <code>:free</code> 后缀的模型可能要求账户有余额，认准后缀。</p>
+<p><strong>Q：50 次/天用完了怎么办？</strong>
+A：等北京时间早上 8 点（UTC 零点）重置，或者累计买满 10 美元额度把日上限升到 1,000 次。别想着多开账号绕限速，违反平台规则，封了连付费额度一起没。</p>
+<p><strong>Q：免费模型的质量靠谱吗？</strong>
+A：榜单前列是 Nemotron 这类正经开源大模型，日常任务够用；但免费变体的可用性和速度受供应商容量影响，高峰期可能排队或报错。重要任务别只押免费档。</p>
+<p><strong>Q：失败请求为什么也扣额度？</strong>
+A：官方规则就是这么定的。所以配好模型 ID 再发请求，脚本里做好错误处理、别死循环重试，50 次经不起浪费。</p>
+<p>额度与名单截至 2026-12-26，来自 OpenRouter 官方免费模型页（openrouter.ai/collections/free-models）；免费名单和限速政策变化频繁，使用前请以官网为准。</p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <a href="/guides/">← 回指南首页</a>
+</nav>
+<section class="related"><h3>相关指南</h3><ul><li><a href="/guides/deepseek-api-pricing-guide.html">DeepSeek API 价格全攻略：Flash 与 V4 Pro 多少钱、高峰闲时怎么算、5 种省钱姿势</a></li><li><a href="/guides/cursor-grok-build-pricing-guide.html">Cursor 改名 Grok Build 了：2026 年 12 月最新价格与免费额度全解析</a></li><li><a href="/guides/gemini-cli-free-guide.html">Gemini CLI 免费额度变天了：1000 次/天已停，2026 年 11 月还能怎么免费/低价用</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
