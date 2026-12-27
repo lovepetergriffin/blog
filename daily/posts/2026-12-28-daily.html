@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月28日 - AI 码力日报</title>
+<meta name="description" content="Codex 第三次假期重置今早 8 点前落地；Claude 昨晚故障后官方提醒查云文件有没有丢；Google 给 Gemini Carbon/Neon 加密码分析护栏；马斯克晒 Grok 4.8 内部跑分 56.8，还没发布；Kimi K3.2 Flash 在攻防实测里追平 DeepSeek。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-28-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-28.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月28日","description":"Codex 第三次假期重置今早 8 点前落地；Claude 昨晚故障后官方提醒查云文件有没有丢；Google 给 Gemini Carbon/Neon 加密码分析护栏；马斯克晒 Grok 4.8 内部跑分 56.8，还没发布；Kimi K3.2 Flash 在攻防实测里追平 DeepSeek。","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-28-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-28.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月28日</h1>
+    <div class="meta"><time>2026-12-28</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-28.svg" alt="AI 码力日报 · 2026年12月28日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Codex 第三次假期重置定在北京时间今早 8 点前落地，Plus 上一波卡了几小时才补完——先看 Settings → Usage 到账没有，再排重活。</li>
+<li>Claude 昨晚（北京时间 18:40–19:30）出过故障，Anthropic 提醒：那段时间用过的云会话文件可能缺失或损坏，原会话先别删。</li>
+<li>Google 给 Gemini Carbon 和 Neon 加了密码分析护栏：帮你迁后量子密码可以，帮你破常用加密不行，误拒官方承认会有。</li>
+<li>马斯克晒出 Grok 4.8 内部跑分图：1.8T 版综合 56.8，还没正式发布、公开榜单上也没有这个分。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="codex-8-plus">Codex 额度第三次回满：今早 8 点前落地，Plus 上一波卡了几小时</h3>
+<p>假期额度还没发完：OpenAI 的 Tibo 12 月 26 日宣布，第二次重置里 Plus 的那部分卡住了、现已补完，第三次重置在美西时间 12 月 27 日下午 4 点前落地，也就是北京时间今天（28 日）早上 8 点前。注意官方没公布这次覆盖哪些档位、5 小时窗和周窗是不是都清，重置也不叠加、不存银行。我的建议和昨天一样但加一条：Plus 用户上一波等了几小时，这次先去 Settings → Usage 确认到账，再把大重构排上，别拿没到账的额度排期。<a href="https://sysnote.net/news/openai-s-tibo-announces-a-third-holiday-codex-usage-limit-reset-by-4pm-pst-on-de">原文链接</a></p>
+<h3 id="claude">Claude 昨晚故障：官方让你查云文件，原会话别删别归档</h3>
+<p>昨晚在 Claude Cowork 或网页版 Claude Code 里干活的人，今天先做一件事：Anthropic 12 月 27 日确认，UTC 10:40–11:30（北京时间 18:40–19:30）期间部分会话无响应，12:13 UTC 恢复；一小部分当时活跃的会话可能出现云文件缺失或损坏。官方给的处理办法很具体：检查那段时间用过的聊天、项目线程和会话文件，发现有问题就开新会话继续、原会话保留不删不归档，方便排查。故障归因是未具名的云服务商问题。我的提醒：云端 agent 的工作区不是备份，重要产出随手落一份到本地或仓库，这次是 50 分钟窗口，下次未必。<a href="https://news.coragrid.com/articles/anthropic-claude-outage-files-missing-or-damaged">原文链接</a></p>
+<h3 id="gemini-carbonneon">Gemini 被禁止帮你破加密：Carbon/Neon 先上护栏，迁后量子不受影响</h3>
+<p>做安全和密码学相关开发的人注意边界变了：Google 12 月 27 日宣布给 Gemini 加专门的密码分析护栏，先上 Carbon 和 Neon 两个最新模型，禁止用它破解广泛使用的加密方案、削弱其数学假设；生成式 AI 禁用政策也会改得更明文。允许的也写清了：把代码迁到后量子密码、用密码库加固软件、教材级学习和证明检查都行。官方承认可能出现不必要的误拒，会持续调。我的看法：这和 Anthropic 本月给 Claude 加的同类限制是同一波——前沿模型在密码学上被集体收紧；你的正当研究被误拒时，把任务拆成「迁移/加固」表述、附上授权上下文，比换模型硬闯管用。<a href="https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/">原文链接</a></p>
+<h3 id="grok-48-568-neon">Grok 4.8 还没发，跑分图先来了：56.8 分，离 Neon 还差一截</h3>
+<p>先说清状态：Grok 4.8 截至撰写时没有发布、没有公开 API、开发者文档里也没有它。马斯克 12 月 27 日在 X 上晒了内部图：1.8 万亿参数的循环版在 Artificial Analysis 智能指数（v5.1.1）上 56.8 分，并称已在多个基准上超过 Gemini 4 Neon，但没说是哪几个。横向看同一张图（内部口径、公开榜单未收录）：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>综合分（截至撰写时）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>59.4</td>
+</tr>
+<tr>
+<td>Grok 4.8（1.8T，未发布）</td>
+<td>56.8</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>约 43.2</td>
+</tr>
+<tr>
+<td>Grok 4.7（现行版）</td>
+<td>34.4</td>
+</tr>
+</tbody>
+</table>
+<p><span class="judge-label">我的判断</span>：从 34.4 跳到 56.8 如果属实是代际级提升，但这是厂商自晒图、模型还没到你手里；3.6T 版还在训练、马斯克自己说要靠它追 Neon 2。选型先按现行 Grok 4.7 算，beta 真开放了再拿自己的任务复测。<a href="https://finance.biggo.com/news/629d6311-1683-4277-a3ac-d7524ddad15d">原文链接</a></p>
+<h3 id="kimi-k32-flash-deepseek">Kimi K3.2 Flash 攻防实测追平 DeepSeek：同分，贵一倍</h3>
+<p>便宜 Flash 档又多一个实测数据点：Enclave 12 月 26 日用同一套 15 次运行（11 个有漏洞目标 + 4 个已修复对照）测了 Kimi K3.2 Flash，验证成功 7/11，和 DeepSeek V4.1 Flash 1214 打平，并列 26 个模型里的第四；前面只有 GPT-5.6 Sol（9/11）、GLM 5.3 和 Hy4（各 8/11）。差别在账单：Kimi 花了 $8.09，DeepSeek 只花 $4.27，不过 Kimi 完成更快、找到已验证利用的中位速度快一倍多。我的结论：做安全测试和自动化攻防流水线，DeepSeek 仍是性价比首选；Kimi 的价值在速度和它解出了 DeepSeek 没解出的 Jenkins 上传竞态那道题——两家一起跑、互为替补，比押一家稳。<a href="https://enclave.ai/blog/kimi-k32-flash-ties-deepseek-on-the-ai-hacking-race">原文链接</a></p>
+<h3 id="_2">芯片出口法案等签字：卖去中国的卡要先保证美国够用</h3>
+<p>算力这条线有个状态更新：限制中国买先进 AI 芯片的《出口管制现代化法案》参议院 12 月 20 日一致同意、众议院 21 日 331-0 通过，特朗普 24 日说会签，截至 12 月 27 日已送白宫、尚未签署。条款里最实际的一条：给中国发许可前，商务部要先确认美国本土订单能无延迟满足，且对华出货不超过美国本土出货的 50%。NVIDIA 方面，其中国数据中心 Hopper 收入上季度 $24 亿、约占总营收 2.1%，本季度指引已按中国数据中心收入为零计算。我的看法：对个人开发者的传导还是那条——云上租卡的合规审查变严、国产替代更热；法案没签之前别把任何「已成法」的说法当真。<a href="https://www.ainvest.com/news/the-chip-export-bill-would-give-meta-and-microsoft-the-queue-not-a-discount-2612/">原文链接</a></p>
+<h3 id="11">笔记本能跑的开源模型，只落后前沿约 11 个月</h3>
+<p>本地跑模型的人值得看这份测算：Epoch AI 分析称，能塞进笔记本的开源模型能力大约相当于 11 个月前的前沿水平，这条在 Hacker News 冲到 850 多分（截至撰写时）。但有个 caveat 写得很诚实：SimpleQA Verified 这类事实回忆题上，小模型落后约 28 个月——推理追得快、记性追得慢。<span class="judge-label">我的判断</span>：这正好解释了本地模型的正确用法——写代码、改代码、跑 agent 循环这类靠推理的活可以下放本地，靠事实准确性的活老老实实走云端旗舰或带检索。<a href="https://blog.lyubo.dev/posts/ai-morning-briefing-december-27th-2026">原文链接</a></p>
+<h3 id="anthropic-1-claude">Anthropic 掏 1 亿美元验 Claude 的生物学猜想，专利标记引争议</h3>
+<p>和编码关系不大、但金额够大：Anthropic 12 月 27 日宣布拿出最高 1 亿美元，把 Claude agent 提出的生物学假设送进实验室验证，数百个筛选过的提案往实验走。争议同步出现：其 Claude Conjectures 目录里 8 条条目标记了专利申请，授权条款里所有权和发表权怎么分成了讨论焦点；前一天还有哈佛、斯坦福的研究者指出其一项生物学「突破」有基础约束层面的硬伤。我的看法：AI 提假设、真金白银做实验验证，这个闭环方向是对的；但专利先行、验证未完的顺序，科学圈不买账也正常。<a href="https://www.standardtopic.com/story/42657/harvard-team-disputes-anthropic-biology-hypotheses">原文链接</a></p>
+<h2 id="_3">🔧 工具更新日志</h2>
+<h3 id="codex-python-sdk">Codex Python SDK：回合中途换模型 + 工具锁</h3>
+<p>自己在 Codex SDK 上搭 agent 的人，这波更新值得看：OpenAI 12 月 27 日在 openai/codex 落了 5 个 Python SDK 升级——回合进行中可以 <code>set_model()</code> 换模型（实验特性）、<code>isolated_tools</code> 严格隔离执行（要求 Codex 0.179.0+，环境不干净直接报错）、还有共享的 <code>ToolLock</code> 读写锁，任务取消了锁也持有到执行结束。我的评价：中途换模型是真省钱的功能——简单步骤用小模型、卡住再切大模型，不用重开回合；隔离执行则是给生产流水线的安全带。实验特性先在非关键链路试。<a href="https://sobasically.ai/stories/openai-codex-sdk-adds-mid-turn-model-swaps-and-toollock/">更新日志链接</a></p>
+<h3 id="cline-v4130-credits-clinepass-1-15">Cline v4.1.30：横幅改版，提醒 credits 和 ClinePass 1 月 15 日停</h3>
+<p>还在用 Cline 付费服务的人，时间表再确认一遍：v4.1.30 把停服通知横幅改成一整条可点条幅——credits 和 ClinePass 在 2027 年 1 月 15 日停止，账号登录同日停用；开源扩展本身不受影响，自带 API Key 的路线照常用。我的建议：账户里还有 credits 的，这两周排着用完，别等 1 月中旬清零；长期方案趁早切自带 Key，DeepSeek 这类便宜 API 接上就能无缝续命。<a href="https://reposen.se/cortex/2026-12-27/ai-agent-ecosystem">更新日志链接</a></p>
+<h2 id="_4">💬 社区热议</h2>
+<h3 id="hn339-315">「别再读代码了」吵翻 HN：339 分、315 条评论</h3>
+<p>12 月 26 日的 Ask HN 帖子认为代码是程序行为最精确的描述、自然语言摘要是更弱的替代品，拿到 339 分、315 条评论（截至撰写时）。核心分歧很实际：agent 写代码的时代，人到底该读 diff、读摘要，还是只读测试结果。我的站队：摘要可以读，但合并前 diff 和测试必须过目——昨晚 Claude 云文件那事就是现成教材，工具链越自动，人越要留一道确定性检查。<a href="https://fervorai.dev/briefings/2026-12-27-1509/">原帖汇总</a></p>
+<h3 id="trace">开源阵营去华盛顿打 TRACE 法案：下载模型要实名？</h3>
+<p>要求部分开源模型下载做身份核验的 TRACE 法案（H.R. 11301，12 月 9 日提出、还在委员会）12 月 27 日又回到 HN，相关帖子 134 分、反对方 OSAI Defense 站 156 分（截至撰写时）；更早的开源阵营组织帖拿过近 2000 分。讨论焦点：实名门槛挡得住坏人，还是只挡得住普通开发者。我的看法：法案离成法还远，但「开放权重要不要设门」已经是 2027 年的主战场之一，靠本地模型吃饭的人值得盯。<a href="https://fervorai.dev/briefings/2026-12-27-1509/">原帖汇总</a></p>
+<h3 id="729m-superintelligence-1hn-244">72.9M 参数敢叫 Superintelligence-1：HN 244 分看热闹也看门道</h3>
+<p>一个 7290 万参数的开源推理模型把名字起成了 Superintelligence-1，v1.1.0 12 月 26 日发布，HN 244 分（截至撰写时）。评论区一半在笑名字、一半在认真讨论小模型推理的进步速度——和上面 Epoch「落后 11 个月」那条正好互相印证。我的提醒：名字是营销，参数和实测才是真的；小模型适合塞进边缘设备和离线场景，别拿它和旗舰比综合能力。<a href="https://github.com/datnguyenquy94/news-radar/issues/1510">原帖汇总</a></p>
+<h3 id="gemini-hn119-140">Gemini 密码护栏上 HN：119 分、140 条评论吵误拒</h3>
+<p>Google 给 Gemini 加密码分析护栏的帖子在 HN 拿了 119 分、140 条评论（截至撰写时），讨论集中在误拒：正当的安全研究、教学和证明工作会不会被一起挡。官方口径是只影响极少数特定请求、会持续调优。我的观察：三家前沿实验室本月都在收紧密码学相关能力，社区的真实诉求不是「别管」，而是「误拒要有申诉和白名单通道」——这个诉求目前三家都没正面回答。<a href="https://upcurrent.dev/daily/2026-12-27.html">原帖汇总</a></p>
+<h3 id="ai-389">日本年度词是「被 AI 取代的焦虑」：389 分</h3>
+<p>HN 上一条 389 分、220 条评论（截至撰写时）：日本今年的年度词 gyurareru，意思是「被 AI 取代的焦虑」。评论区从日本就业聊到各国程序员的真实体感。我的看法：焦虑本身不产生竞争力，但它是个信号——把 agent 用进自己工作流、把产出速度拉开的人，和原地等通知的人，差距正在按月计。<a href="https://upcurrent.dev/daily/2026-12-27.html">原帖汇总</a></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="figma-chatgpt">Figma 进 ChatGPT：画布直接嵌在对话里</h3>
+<p>设计和开发的接力又少一步：Figma for ChatGPT 把 Figma Design、FigJam、Slides 和 Specs 的实时画布直接嵌进 ChatGPT 网页版和桌面版，Product Hunt 12 月 27 日第二（截至撰写时）。解决什么问题：以前在聊天里讨论设计要来回切窗口、贴截图，现在画布就在对话里、改完即见。免费额度/价格：以 Figma 与 ChatGPT 各自档位为准（截至撰写时未见单独收费）。适合：产品、设计和前端三方对稿频繁的团队。<a href="https://school.prizmai.app/articles/8f0338c8">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="google-stitch-skills-stitch-agent">Google Stitch Skills：把 Stitch 的设计能力借给编码 agent</h3>
+<p>Google 把 Stitch 的能力打包成 Skills 给编码 agent 用，12 月 27 日上 Product Hunt（截至撰写时）。解决什么问题：编码 agent 写界面时审美拉胯、还要人反复调样式；接上 Stitch 的设计生成，agent 能先出像样的界面再落代码。免费额度/价格：以 Google 公布为准（截至撰写时）。适合：独立开发者和做 MVP 的人——先让 agent 把界面做得能看，再谈功能深度。<a href="https://orangebot.ai/product-hunt-today">原文链接</a></p>
+<section class="yaomo-sec"><h2 id="_5">🐑 今日羊毛</h2>
+<h3 id="codex-8">Codex 第三次假期重置：今早 8 点前到账</h3>
+<p>一句话：OpenAI 假期第三次重置 Codex/ChatGPT 用量，北京时间今天早上 8 点前落地，覆盖档位官方未公布。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用领，自动到账；去 Settings → Usage（桌面端 Usage &amp; billing）确认 5 小时窗和周窗状态，Codex CLI 里跑 <code>/status</code> 也能看（截至撰写时）。<a href="https://news.coragrid.com/articles/openai-codex-holiday-usage-limit-resets">直达链接</a></li>
+<li><strong>有效期</strong>：重置不叠加、不用就随窗口刷新消失；接下来几天是否天天重置只是负责人放话、非正式排期。</li>
+<li><strong>适合谁</strong>：额度见底、攒着大重构和整仓测试的人，今天先干重的。</li>
+</ul>
+<h3 id="gemini-12-31">Gemini 学生版免费一年：12 月 31 日前领</h3>
+<p>一句话：学生验证通过可免费领一年 Gemini 学生计划，含约 4 倍用量上限、5TB 存储等权益（截至撰写时，羊毛汇总口径）。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Gemini 学生页面完成学生身份验证后领取；国内学生注意验证渠道与账号地区要求。<a href="https://dimeradar.com/deals/ai-deals-december-2026">直达链接</a></li>
+<li><strong>有效期</strong>：2026 年 12 月 31 日前兑换，过期不候——只剩三天。</li>
+<li><strong>适合谁</strong>：在校学生，尤其本来就打算付费买 Gemini 的，约省一年订阅费。</li>
+</ul>
+<h3 id="chatgpt-business-12-31">ChatGPT Business：免费可存重置 + 快速模式到 12 月 31 日</h3>
+<p>一句话：ChatGPT Business 团队到 12 月 31 日有一次免费的 banked Codex 重置（可存、自己挑时间用）和不加价的快速模式（截至撰写时，羊毛汇总口径）。</p>
+<ul>
+<li><strong>怎么薅</strong>：管理员去工作区设置里确认重置到账和使用方式；banked 重置记得在过期前用掉。<a href="https://dimeradar.com/deals/ai-deals-december-2026">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2026 年 12 月 31 日。</li>
+<li><strong>适合谁</strong>：已经在用 Business 档跑 Codex 的小团队，可存重置留给月底冲刺那天。</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="tangency-labssolidcraft">tangency-labs/solidcraft</h3>
+<p>一句话介绍：纯 Rust 从零写的参数化 3D CAD，自带 MCP server 和 agent 聊天面板。解决什么问题：让编码 agent 直接建可编辑的外壳和零件模型，而不是只能生成一张渲染图。⭐ 约 23,097（截至撰写时），MIT / Apache-2.0。适合：做硬件、3D 打印、结构件的开发者，想把 CAD 建模接进 agent 工作流的人。<a href="https://github.com/tangency-labs/solidcraft">项目地址</a></p>
+<h3 id="0x0funkyagent-sprite-forge">0x0funky/agent-sprite-forge</h3>
+<p>一句话介绍：一套 agent skills，把一句话需求变成 2D 游戏素材、地图和可玩的浏览器游戏。解决什么问题：独立游戏开发最耗时的美术素材和关卡搭建，先让 agent 出一版能跑的。⭐ GitHub 趋势榜在榜（截至撰写时）。适合：做小游戏原型、game jam 赶工的人。<a href="https://github.com/0x0funky/agent-sprite-forge">项目地址</a></p>
+<h3 id="anomalycobloodshot">anomalyco/bloodshot</h3>
+<p>一句话介绍：代码优先的电影工作室——3D、路径追踪、2D 动画、合成、剪辑、声音都在一个工具里，影片用 Blood 语言写。解决什么问题：视频制作流程脚本化、可版本管理，agent 能直接参与改片。⭐ 约 4,300（截至撰写时），MIT，v0.1.1 刚发布且官方明说 1.0 前不保证兼容。适合：爱折腾的创作者和做程序化视频的人，生产项目慎入。<a href="https://github.com/anomalyco/bloodshot">项目地址</a></p>
+<h3 id="pingdotggt3os">pingdotgg/t3os</h3>
+<p>一句话介绍：T3 生态的开源 agent 运行环境，单日新增约 248 star（截至撰写时）。解决什么问题：把多个编码 agent 的运行、调度和状态收进一个开源底座。⭐ 约 1,581（截至撰写时）。适合：想自建 agent 基础设施、不想被单一厂商锁死的人。<a href="https://github.com/pingdotgg/t3os">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="aimar00openfrontier-10k">aimar00/OpenFrontier-10K</h3>
+<p>是什么：12 月 27 日 HF 数据集趋势榜第一的数据集（截至撰写时）。能干嘛：给前沿能力评测和训练做数据底座，下载下来本地用，不用调 API。适合谁：做模型评测、数据工程的人——趋势榜第一说明同行都在下，先看数据卡的许可和构成再进流水线。<a href="https://huggingface.co/datasets/aimar00/OpenFrontier-10K">数据集链接</a></p>
+<h3 id="telegrammessengertinyasr">TelegramMessenger/TinyASR</h3>
+<p>是什么：Telegram 官方放出的轻量语音识别模型，12 月 27 日 HF 趋势榜在榜、点赞约 314（截至撰写时）。能干嘛：小体积 ASR 适合塞进端侧和离线场景，本地跑、不用把录音发云端。适合谁：做语音输入、会议转写、离线字幕的人；先拿自己的口音和噪声环境测一遍准确率。<a href="https://huggingface.co/TelegramMessenger/TinyASR">模型链接</a></p>
+<h2 id="thinkrail">🛠️ 值得一试的工具：ThinkRail</h2>
+<p>是什么：基于 Pi 的 agentic IDE，12 月 27 日上 Product Hunt，主打用 git worktree 隔离每个 agent 的工作区、规格驱动开发、以及对 agent 改动的追踪和审查。解决什么痛点：多 agent 并行时互相踩文件、改了什么说不清。免费额度：以官网公布为准（截至撰写时）。</p>
+<p><strong>verdict：观望</strong>——worktree 隔离是正确方向，但新 IDE 的生态和稳定性要时间验证；先在小仓库试，别把主力工作流迁过去。</p>
+<p><a href="https://crawpress.com/articles/daily-x-ai-brief-december-27-2026">原文链接</a></p>
+<h2 id="3-claude">🎓 3 分钟小教程：Claude 云文件故障后三步自查</h2>
+<p><strong>前置条件</strong>：你在北京时间 12 月 27 日 18:40–19:30 用过 Claude Cowork 或网页版 Claude Code。背景是 Anthropic 确认该时段部分会话云文件可能缺失或损坏。</p>
+<ol>
+<li><strong>先查后动</strong>：打开那段时间用过的聊天、项目线程和会话，逐个确认关键文件还在、内容完整；发现缺失或损坏，先截图留证。</li>
+<li><strong>原会话保留</strong>：不要删除或归档出问题的原会话（官方明确要求），开新会话继续干活，原会话留给排查和恢复。</li>
+<li><strong>产出落本地</strong>：把重要文件下载一份到本地或提交进仓库；以后云端 agent 的产出默认双份，云端那份只当缓存。</li>
+</ol>
+<p><strong>预期效果</strong>：三步十分钟内做完，文件丢没丢当场有数；就算真丢了，原会话还在，恢复有抓手。<a href="https://news.coragrid.com/articles/anthropic-claude-outage-files-missing-or-damaged">参考链接</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-27-daily.html">AI 码力日报 · 2026年12月27日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-27-daily.html">AI 码力日报 · 2026年12月27日</a></li>
+<li><a href="../posts/2026-12-26-daily.html">AI 码力日报 · 2026年12月26日</a></li>
+<li><a href="../posts/2026-12-25-daily.html">AI 码力日报 · 2026年12月25日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
