@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月30日 - AI 码力日报</title>
+<meta name="description" content="Google 确认 Gemini 4 两款模型代码圣诞期间被拷走，已报 SEC；Anthropic 就 Claude 设备检查正式道歉并删数据；Codex 能在手机上预览 iPhone App 了；Kimi K3.2 Flash 开放 API；DeepSeek 吃掉 OpenRouter 一周 56% 的 token。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-30-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-30.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月30日","description":"Google 确认 Gemini 4 两款模型代码圣诞期间被拷走，已报 SEC；Anthropic 就 Claude 设备检查正式道歉并删数据；Codex 能在手机上预览 iPhone App 了；Kimi K3.2 Flash 开放 API；DeepSeek 吃掉 OpenRouter 一周 56% 的 token。","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-30-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-30.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月30日</h1>
+    <div class="meta"><time>2026-12-30</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-30.svg" alt="AI 码力日报 · 2026年12月30日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li>Google 12 月 29 日确认：圣诞两天有人用员工凭据漏洞进了 Gemini 测试环境，拷走了 Gemini 4 Hydrogen 和 Carbon 的代码，已向 SEC 报重大网络安全事件——权重在不在内，官方没说。</li>
+<li>Anthropic 给 Claude 设备检查事件正式道歉：测试覆盖不到 10% 个人账号、移动端也有相关代码，采集数据正在删除，升到 20.3155.2 移除桌面端模块。</li>
+<li>Codex Cloud 现在能在手机上直接做并预览 iPhone App，不用装 Xcode；Plus/Pro/Business 可用，免费版没有。</li>
+<li>Kimi K3.2 Flash 正式开放 API，定价和 DeepSeek V4.1 Flash 峰时价一模一样——$0.30/$1.20 每百万 token，缓存读 98% 折扣。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="gemini-google-sec">Gemini 代码圣诞被拷走：Google 报了 SEC，权重问题悬着</h3>
+<p>这事和每个用 Gemini API 的人都有关，但先说清边界：Google 12 月 29 日发文确认，12 月 24–25 日攻击者利用「涉及员工凭据的漏洞」进入一个独立的云测试环境，拷走了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已公开版本的部分代码；官方称没发现模型被篡改、没碰客户/用户/训练数据，产品照常运行，已和执法部门合作。母公司 Alphabet 同日向 SEC 提交了 Form 8-K，按「重大网络安全事件」披露。<span class="judge-label">我的判断</span>：真正没回答的是拷走了多少、包不含权重——「code」这个词可以指推理代码，也可以指连权重一起的完整包。Carbon 还是带高级网络安全能力的受限模型。先不用改你的集成，但接下来几天盯紧 Google 的后续披露。<a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/">原文链接</a></p>
+<h3 id="anthropic">Anthropic 正式道歉：设备检查覆盖面、字段清单、删数据全交代了</h3>
+<p>昨天我说等官方说明，今天它来了：Anthropic 12 月 29 日更新帮助中心并公开道歉，承认 Claude Desktop 的反欺诈测试代码「比需要的更宽」。新细节：测试 12 月 15–27 日运行，覆盖不到 10% 的 Free/Pro/Max/Ultra 个人账号，Team/Enterprise/API 没碰；iOS 和 Android 版也带了相关代码，后续更新移除。实际采集的包括哈希机器 ID、硬件序列号、安全芯片公钥、CPU/内存/显卡/硬盘型号、系统版本、磁盘加密与杀软状态、是否走代理、时区语言等，官方称没读聊天和文档，数据正在删除（法律要求保留的除外）。我的看法：道歉和清单都到位了，但「删没删干净」没有第三方能验证，这正是未披露探针留下的信任债。桌面端升 20.3155.2，移动端等更新。<a href="https://agipulse.org/e/1310?lang=en">原文链接</a></p>
+<h3 id="codex-iphone-app-xcode">Codex 在手机上做 iPhone App：不用 Xcode，先预览再说</h3>
+<p>没有 Mac 的人这条最实在：OpenAI 12 月 28 日更新 Codex Cloud，现在在桌面或手机上描述想要的 iOS 应用，就能在聊天旁边看到可交互的实时预览、边看边改，不用装 Xcode 和模拟器。门槛写清楚：ChatGPT Plus、Pro、Business 订阅可用，免费版没有；预览跑在浏览器里，只支持 SwiftUI 的一部分子集，编译签名、上架 App Store 还是得走正规流程。我的评价：它解决的是「想法到能摸的原型」这一步，独立开发者在通勤路上就能迭代界面；别把它当完整 iOS 开发环境，涉及系统框架和真机性能时该回 Xcode 还得回。<a href="https://www.thehansindia.com/tech/chatgpt-now-lets-you-build-iphone-apps-from-your-phone-1157222">原文链接</a></p>
+<h3 id="aws-codex-agent">AWS 把 Codex 的 agent 循环做成托管服务：工具还跑在你自己机器上</h3>
+<p>企业团队看这条：AWS 12 月 28 日在机器学习博客发布 Amazon Bedrock Managed Agents for OpenAI 预览版，把 Codex 背后的 agent harness（模型调用、会话状态、上下文压缩、可选子 agent 编排、中途纠偏/取消）托管在 Bedrock 上，命令和本地工具仍在客户自己控制的执行环境里跑，通过只出站的 exec server 连接、不用开入站端口。鉴权用 AWS IAM + SigV4 签名、拒绝 root 和 IAM 用户凭据，调用进 CloudTrail 审计；预览期不另收托管费，只付模型推理和 AWS 资源，部分区域可用。我的看法：agent 循环正在变成可租的基础设施，这对已经在 AWS 上做合规的团队是真省事；但预览期免费不等于正式版免费，定价出来前别把架构押死。<a href="https://aiinsiders.net/article/aws-now-runs-openais-codex-agent-loop-on-bedrock-in-preview">原文链接</a></p>
+<h3 id="kimi-k32-flash-api-deepseek">Kimi K3.2 Flash 开放 API：价格贴着 DeepSeek 峰时价打</h3>
+<p>昨天我还说它没上 API，今天就开了：Moonshot 的 Kimi K3.2 Flash 已正式开放开发者 API，1M 上下文、原生支持图片和视频输入，定价输入 $0.30、输出 $1.20 每百万 token，缓存读 $0.006（98% 折扣）。横向看（截至撰写时）：DeepSeek V4.1 Flash 峰时同价、谷时半价（$0.15/$0.60），GLM-5.3-Flash 更便宜（$0.075/$0.25）但编程分低一截。我的建议：已经在用 Kimi 生态或需要视频输入的可以直接切；纯拼账单的，DeepSeek 谷时排批量任务仍然最划算，Kimi 的卖点在多模态和生态整合，不在价格。<a href="https://www.kiorffen.com/guides/kimi-k3-2-flash-vs-deepseek-v4-1-flash-guide/">原文链接</a></p>
+<h3 id="hypa-claude-codecodex">腾讯 Hypa：不改 Claude Code/Codex 的壳，五个接口让它开机器人</h3>
+<p>这条是今天最有想象力的：腾讯混元 12 月 27–28 日发布 Hypa（Hunyuan Physical Agent），不另造智能栈，直接复用 Claude Code、Codex 这类编码 agent 的运行框架，只加五个工具接口——/spec 读机器人结构、/status 看关节状态、/observe 拿相机与深度、/act 批量下发动作、/finish 自判成败。专门训练的 Hy4-Hypa（30 万条通用 agent 轨迹 + 10 万条机器人轨迹）在两个模拟双臂基准上平均成功率从 34.0% 提到 64.7%，token 消耗降约 66%。提醒一句：全部是仿真结果，真机验证还没公布，仓库和权重也还没放。我的看法：思路对路——编码 agent 的规划、写代码、看反馈闭环本来就是通用骨架，物理世界缺的只是工具层。<a href="https://insightbriefnews.com/en/a/tencent-hypa-claude-code-robot-647-20261229.html">原文链接</a></p>
+<h3 id="deepseek-openrouter-56-token">DeepSeek 一周吃掉 OpenRouter 56% 的 token：便宜就是正义</h3>
+<p>用量数据比跑分更说明问题：截至 12 月 27 日的一周，DeepSeek V4.1 Flash 三个变体在 OpenRouter 上处理了约 157.5 万亿 token，占平台总量 56.3%，所有美国模型加起来约 19.2 万亿。驱动因素不神秘，就是价格——输入约 $0.03–0.05、输出 $0.15–0.18 每百万 token 的量级。另外 DeepSeek 披露 V4.1-Flash 是在 NVIDIA 卡和华为 Ascend 950DT 上联合训练的，还计划在内蒙古部署超 16 万颗 Ascend 做下一代预训练。我的观察：agent 时代 token 消耗是爆炸式的，谁便宜谁就先被塞进流水线；跑分决定上限，价格决定日常用量，这两件事正在分开。<a href="https://aibriefing.dev/2026-12-29/">原文链接</a></p>
+<h3 id="meta-agent-220-36">Meta 内部数据：agent 让代码产出涨 220%，上线功能只涨 36%</h3>
+<p>管理者都该看这条：Meta 内部测试发现，用了编码 agent 后代码产出涨了约 220%，但真正上线的功能只涨 36%，于是 Meta 放弃了原本把部分工程团队砍掉最高 60% 的计划。我的解读：瓶颈从「写代码」挪到了评审、测试、产品判断和上线流程，产出翻三倍不等于价值翻三倍。对个人也一样——agent 帮你写得快，你省下的时间应该投到验证和砍需求上，而不是生成更多没人看的代码。谁还在用「代码行数/提交数」衡量 agent 提效，谁就会被这个数字骗。<a href="https://aibriefing.dev/2026-12-29/">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="antigravity-cli-165">Antigravity CLI 1.6.5：配额桶与流式更新</h3>
+<p>用 Antigravity CLI 的人可以升：1.6.5 版（12 月 29 日）加了 model.quota_bucket 和流式更新相关的改动。我的建议：假期前升级类工具只升小版本、升完跑一遍常用命令确认没回归，别在跨年夜把主力工具链换大版本。<a href="https://www.tierpatch.com/new/#pn-2026-11-20-openai-codex-0-171-0">更新日志链接</a></p>
+<h3 id="github-copilot-cli-10130-15websocket">GitHub Copilot CLI 1.0.130-15：WebSocket 断了能自己恢复</h3>
+<p>Copilot CLI 预发布版 1.0.130-15（12 月 29 日）修了个烦人的问题：WebSocket 模型服务端不再认上一条响应时，后续请求能自动恢复，不再直接报 400 内部错误；前一天的 1.0.130-14 还加了在 Zed 等 ACP 客户端里内联显示 shell 命令输出。我的评价：长会话稳定性就是这类小修复堆出来的，用 CLI 跑长任务的人值得跟。<a href="https://freshsilicon.com/ai-coding-tools-releases/">更新日志链接</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="declaude-hn1610">DeClaude 登顶 HN：1610 分，取消订阅成了运动</h3>
+<p>昨天 HN 最热的是 DeClaude——一个「取消 Claude」的聚合站，1610 分、362 条评论（截至撰写时），和 Anthropic 设备检查的披露帖（456 分起）一起看，就是本周社区情绪的完整样本：争议点不在反欺诈本身，在于未披露、加密、不可审查。我的看法：用户对「客户端里藏了什么」的容忍度已经归零，以后任何厂商想在本地跑检测，先公开字段清单是最低门槛。<a href="https://hn.due.io/2026/12/29/0800/">原帖汇总</a></p>
+<h3 id="google-hn-1184">Google 代码被拷走 HN 1184 分：吵的是「没被篡改」到底什么意思</h3>
+<p>Gemini 代码失窃在 HN 拿了 1184 分、616 条评论（截至撰写时），评论区最较真的一点是：官方说「没有模型被篡改的迹象」，但拷走的是代码、权重、还是训练管线的一部分，措辞一直没说清。我的观察：安全披露的信任来自具体程度，越含糊，社区替你脑补的版本越糟——这条对所有做产品的人都适用。<a href="https://hn.due.io/2026/12/29/2000/">原帖汇总</a></p>
+<h3 id="linux-man-pages-758">Linux man-pages 断粮：758 分讨论「文档能不能交给模型维护」</h3>
+<p>Linux man-pages 项目失去维护资金，HN 758 分、360 条评论（截至撰写时），实质争论是：关键基础设施文档能不能靠模型维护。我的站队：模型可以起草和查漏，但 man page 是契约文本，一句参数说明写错就是事故——人工审核这关省不掉。倒是可以反过来想：与其等项目断粮，不如把用 agent 省下的时间捐一点回上游。<a href="https://hn.due.io/2026/12/29/0800/">原帖汇总</a></p>
+<h3 id="sony-playstation-ai-612">Sony PlayStation 隐私政策加 AI 训练且不能退出：612 分</h3>
+<p>Sony 更新的 PlayStation 隐私政策允许用玩家个人信息开发和训练 AI，且没有 opt-out，HN 612 分（截至撰写时）。和 Claude 事件放一起看，本周主题就是「同意」两个字：一个是没告诉你就采集，一个是告诉你了但不许拒绝。我的提醒：年底各家都在更新条款，涉及自己数据的服务，花两分钟看一眼训练与退出条款再点同意。<a href="https://hn.due.io/2026/12/29/2000/">原帖汇总</a></p>
+<h3 id="kanti-tts254kb">Kanti TTS：254KB 在单片机上跑神经语音合成</h3>
+<p>小而美的那种热帖：Kanti TTS 用 254KB（含引擎）在 CPU-only 的微控制器上跑开源神经 TTS，HN 178 分、69 条评论（截至撰写时）。我的看法：当所有人都在比参数量时，这种把模型塞进玩具芯片的工程反而最能说明「端侧」不是口号。做嵌入式和离线语音的人值得点开看它怎么压的。<a href="https://hn.due.io/2026/12/29/2000/">原帖汇总</a></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="ai-engineering-from-scratch542-agent">AI Engineering from Scratch：542 节免费课，从神经网络写到生产 agent</h3>
+<p>想系统补 AI 工程的人收好：这套开源课程 12 月 28 日登 Product Hunt 前列，20 个阶段、542 节课、79 个项目，从手写神经网络和 tokenizer，到 RAG、MCP 和生产级 agent，全程先自己写一遍再碰框架。免费额度/价格：免费开源（截至撰写时）。适合：会用 API 但想搞懂底下发生了什么的开发者；别指望速成，它是按「从零造」设计的，适合当跨年长线项目。<a href="https://pmer.cn/en/ai/projects/producthunt/">原文链接</a></p>
+<h3 id="conjuro-ai">Conjuro：把客户电话变成任务和发票的 AI 工作区</h3>
+<p>接外包和做服务公司的人看：Conjuro 是给服务型团队的 AI 工作区，把客户通话转成有归属的任务、把已批准工时记到 Stripe 发票上，还能通过 MCP 接 Claude/Codex。免费额度/价格：按项目计价而非按席位，具体以官网为准（截至撰写时）。适合：小团队不想为每个兼职席位付费、又想把通话到收款串起来的；数据涉及客户通话，先看它的隐私条款。<a href="https://pmer.cn/en/ai/projects/producthunt/">原文链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="claude-1-3">Claude 假期双倍用量到 1 月 3 日：用量按一半算</h3>
+<p>一句话：Claude 假期促销期间（到 2027 年 1 月 3 日 16:00 PT），Pro/Max/Ultra/Team 等付费档的用量只按一半计入 5 小时和周限额，Claude Code 里也适用，自动生效不用领。</p>
+<ul>
+<li><strong>怎么薅</strong>：确认账号是 12 月 21 日 10:00 PT 前创建的（个人档条件），然后把攒着的大任务排进这几天（截至撰写时）。<a href="https://keepuponai.com/blog/grok-bot-double-usage-through-january-4">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2027 年 1 月 3 日 16:00 PT，过期不候。</li>
+<li><strong>适合谁</strong>：已经在付 Claude 订阅、年底有大重构或批量任务的人，等于限额翻倍。</li>
+</ul>
+<h3 id="perplexity-1000-credits-cli">Perplexity 给付费用户发 $1000 credits：桌面端和 CLI 专用</h3>
+<p>一句话：Perplexity 给付费用户发了约 $1000 的 credits，只能在 Mac/Windows 桌面端和 CLI 里用，1 月 2 日到期；另外到 1 月 31 日，付费订阅者在桌面端/CLI 用 DeepSeek V4.1 Flash 或 Amazon Ergo 1.0 做编排模型不收 token 费。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 Perplexity 桌面端或 CLI，看 credits 是否已到账（截至撰写时）。<a href="https://keepuponai.com/blog/grok-bot-double-usage-through-january-4">直达链接</a></li>
+<li><strong>有效期</strong>：credits 截至 2027 年 1 月 2 日 23:59 PT；免费编排模型截至 1 月 31 日。</li>
+<li><strong>适合谁</strong>：已经在付 Perplexity、想拿它跑长编码任务的人，这笔额度不用就过期。</li>
+</ul>
+<h3 id="github-copilot-30-12-31">GitHub Copilot 30% 折扣到 12 月 31 日：自动生效</h3>
+<p>一句话：GitHub Copilot Fusion 用量 30% 折扣到 12 月 31 日，Adaptive 档的自动代码审查同样 7 折（12 月 15–31 日 PT），都自动生效、不用领码。</p>
+<ul>
+<li><strong>怎么薅</strong>：正常用就行，账单自动按折扣算（截至撰写时）；开了自动审查的仓库这两天可以放心跑。<a href="https://keepuponai.com/blog/grok-bot-double-usage-through-january-4">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2026 年 12 月 31 日，过期不候。</li>
+<li><strong>适合谁</strong>：Copilot 付费用户，尤其用量大、审查开得勤的团队。</li>
+</ul>
+<h3 id="devin-chatgpt-200-1-3">Devin 绑 ChatGPT 免费领 $200 额度：1 月 3 日前兑换</h3>
+<p>一句话：Devin 的「Free with ChatGPT」促销，个人免费账号绑一个付费 ChatGPT 计划（Go/Plus/Pro/Business）和 GitHub 账号，就能领 $200 Devin Cloud 额度和 Devin Bots 访问，30 天或用完为止，不用绑卡。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 Devin 里连接 ChatGPT 计划与 GitHub 完成兑换（截至撰写时）；注意 GPT 模型用量走你自己的 ChatGPT 限额。<a href="https://keepuponai.com/blog/grok-bot-double-usage-through-january-4">直达链接</a></li>
+<li><strong>有效期</strong>：兑换截至 2027 年 1 月 3 日，过期不候。</li>
+<li><strong>适合谁</strong>：有 ChatGPT 付费订阅、想白试一个月云端编码 agent 的人，约省 $200。</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="heyputereverything">HeyPuter/everything</h3>
+<p>一句话介绍：把全世界的软件从零重写并开源。解决什么问题：听起来像玩笑，但它在认真逐个重做常用软件、全部开放源码。⭐ 约 16,594，单日新增约 2,380（截至撰写时）。适合：想看「如果今天重写这个工具会怎么做」的人，当灵感库和练手仓库都不错。<a href="https://github.com/HeyPuter/everything">项目地址</a></p>
+<h3 id="lusor-ailusor">lusor-ai/lusor</h3>
+<p>一句话介绍：把 agent 带到移动端，在云端规模化部署真 iPhone 和 Android 设备。解决什么问题：移动端自动化测试和 agent 操作一直缺真机池，它直接给真机。⭐ 约 2,581，单日新增约 920（截至撰写时）。适合：做移动端 agent、自动化测试的人；真机云的成本结构先算清楚再上量。<a href="https://github.com/lusor-ai/lusor">项目地址</a></p>
+<h3 id="liteloaderccliteloadercc">LiteLoaderCC/LiteloaderCC</h3>
+<p>一句话介绍：轻量简洁的 Claude Code 桌面端插件框架，内置反检测插件。解决什么问题：就是它率先拆出 Umber Finch 的那支团队，给桌面端加插件层、顺带盯厂商在客户端里塞了什么。⭐ 约 3,068，单日新增约 732（截至撰写时）。适合：Claude 桌面端重度用户和爱折腾插件的人；第三方插件能碰的权限先看清再装。<a href="https://github.com/LiteLoaderCC/LiteloaderCC">项目地址</a></p>
+<h3 id="andrew-babogflow4ai">andrew-babo/gflow4ai</h3>
+<p>一句话介绍：免费开源的 Windows 工作室，让 Claude、ChatGPT、Cursor 或任何 MCP/REST agent 用你自己的 Google Flow 账号生成图片和视频。解决什么问题：把 Flow 的生成能力接进 agent 工作流，不用在网页里手动点。⭐ 约 2,062，单日新增约 2,200（截至撰写时）。适合：做短视频和素材生成、已有 Flow 账号的人；用自己账号批量生成前先看平台条款。<a href="https://github.com/andrew-babo/gflow4ai">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="sand-aimagi-2">sand-ai/MAGI-2</h3>
+<p>是什么：SandAI 开源的 482B 视频+音频生成模型，昨天冲进 HF 趋势榜，点赞约 354（截至撰写时），下载量还没起来。能干嘛：本地部署做音视频联合生成，不用按次付云端费用；482B 的体量决定了它不是消费级显卡的活，先看模型卡的量化方案。适合谁：有服务器资源、想试开源音视频生成上限的人。<a href="https://huggingface.co/sand-ai/MAGI-2">模型链接</a></p>
+<h3 id="openbmbminicpm-o-5_5">openbmb/MiniCPM-o-5_5</h3>
+<p>是什么：面壁智能 12 月 28 日刚上的 any-to-any 全模态模型，点赞约 152（截至撰写时），还在爬榜。能干嘛：下载下来本地跑，文本、图像、音频一路通吃，主打端侧可用。适合谁：想在本地设备上试全模态交互、又不想上云的人——新模型先拿自己的场景测稳定性。<a href="https://huggingface.co/openbmb/MiniCPM-o-5_5">模型链接</a></p>
+<h2 id="cloudy">🛠️ 值得一试的工具：Cloudy</h2>
+<p>是什么：只有约 567–738KB 的 Mac 菜单栏小工具，盯 Cloudflare Workers 的流量，12 月 29 日登 Product Hunt 前列。解决什么问题：看 Workers 流量不用每次开浏览器登录控制台，菜单栏瞥一眼就知道有没有异常。免费额度：以官网公布为准（截至撰写时）。</p>
+<p><strong>verdict：值得试</strong>——小工具就该小，567KB 把一件事做完，比套壳大应用诚实；自己有 Workers 在跑的人装上就不想卸。</p>
+<p><a href="https://yisusvii.github.io/posts/product-hunt-2026-12-29/">原文链接</a></p>
+<h2 id="3-codex-iphone-app">🎓 3 分钟小教程：在手机上用 Codex 预览 iPhone App</h2>
+<p><strong>前置条件</strong>：ChatGPT Plus、Pro 或 Business 订阅（免费版没有 Codex Cloud 的这个能力），手机或电脑浏览器即可，不用装 Xcode。</p>
+<ol>
+<li><strong>描述你要的 App</strong>：打开 Codex Cloud，用一句话说清功能和界面，比如「一个记录每日饮水量的 App，首页一个大圆环显示进度，下面三个快捷加量按钮」。</li>
+<li><strong>在预览里点着改</strong>：实时预览会出现在聊天旁边，直接点按钮、切页面看效果；哪里不对就用自然语言说「圆环改成蓝色」「加一个历史记录页」，它会迭代生成。</li>
+<li><strong>认清边界再决定下一步</strong>：预览只覆盖 SwiftUI 的一部分子集，涉及相机、推送、支付这类系统能力时预览会失真；原型确认后再把代码拿回 Xcode 做签名和上架，别在预览阶段纠结像素级细节。</li>
+</ol>
+<p><strong>预期效果</strong>：几分钟内在手机上摸到一个可交互的 iOS 原型，想法对不对当场见分晓，省掉装环境和模拟器的半天。<a href="https://www.thehansindia.com/tech/chatgpt-now-lets-you-build-iphone-apps-from-your-phone-1157222">参考链接</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-29-daily.html">AI 码力日报 · 2026年12月29日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-29-daily.html">AI 码力日报 · 2026年12月29日</a></li>
+<li><a href="../posts/2026-12-28-daily.html">AI 码力日报 · 2026年12月28日</a></li>
+<li><a href="../posts/2026-12-27-daily.html">AI 码力日报 · 2026年12月27日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
