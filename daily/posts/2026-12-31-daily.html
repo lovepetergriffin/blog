@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2026年12月31日 - AI 码力日报</title>
+<meta name="description" content="Google 年终汇总把 Helium 推向 API 与 Antigravity，Anthropic 公开 Constitution v2 征求意见，Oracle 据报借近 160 亿美元买 OpenAI 自研芯片，SpaceX 收购 xAI。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2026-12-31-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2026-12-31.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2026年12月31日","description":"Google 年终汇总把 Helium 推向 API 与 Antigravity，Anthropic 公开 Constitution v2 征求意见，Oracle 据报借近 160 亿美元买 OpenAI 自研芯片，SpaceX 收购 xAI。","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2026-12-31-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2026-12-31.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2026年12月31日</h1>
+    <div class="meta"><time>2026-12-31</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2026-12-31.svg" alt="AI 码力日报 · 2026年12月31日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li><strong>Google</strong> 年终汇总落地：Gemini Helium 进 API、AI Studio 与 Antigravity，官方称同等智能下输出 token 少 40% 以上、实时编码成本降 20%~30%（内部测试口径）。</li>
+<li><strong>Anthropic</strong> 一边发 2026 年终回顾，一边公开 Constitution v2 草案征求意见，窗口到 1 月 15 日——用 Claude 做产品的，规则要变了。</li>
+<li><strong>OpenAI</strong> 的自研芯片 Jalapeño 有了第一笔配套融资：Oracle 据报向 Broadcom 借近 160 亿美元来买这批芯片。</li>
+<li><strong>SpaceX 收购 xAI</strong>，xAI 估值 2500 亿美元；与此同时一款 3.6 万亿参数的 looped 模型已在约 22 万张 GB300 上开训。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="google-helium-agent">Google 年终汇总：Helium 全面铺开，办公 agent 能调对手的模型</h3>
+<p>跟你最相关的就一条：Helium 正在进 Gemini API、Google AI Studio、Antigravity 和 Gemini App 的 Auto 档，Google 说它智能分与 Hydrogen 持平、输出 token 少 40% 以上，内部测试里实时编码成本降了 20%~30%。注意这是官方内部口径、没给独立跑分，也没公布与 Hydrogen 的价差，账单到底省多少得自己拿真实任务测。顺带两个新东西：面向企业的 Gemini agent 全球扩围，管理员甚至能在里面打开 Anthropic 和 OpenAI 的模型；转写线多了 Transcribe Live 1（88 种语言实时）和 Transcribe 1（最长 8 小时、93 种语言带时间戳分说话人）。<a href="https://nothuman.ch/ai-news/google-december-gemini-helium-agent-for-work/">原文链接</a></p>
+<h3 id="anthropic-constitution-v2-1-15-3-1">Anthropic 公开 Constitution v2 草案：1 月 15 日前能提意见，3 月 1 日变硬规则</h3>
+<p>Anthropic 12 月 30 日发了 2026 年终回顾（一年五代模型、覆盖 150+ 国家），同日把 Constitution v2 完整草案公开征求意见，窗口 16 天、到 2027 年 1 月 15 日 23:59 UTC，并表示 v2 将于 2027 年 3 月 1 日成为绑定性政策。草案里跟开发者最相关的是把 agentic 场景的物理伤害禁令写死、且不受 operator 的 system prompt 覆盖——你现在靠提示词绕的边界，3 月之后可能直接不算数。用 Claude 做 agent 产品的，这 16 天值得认真读一遍草案。<a href="https://www.claudebeat.ai/articles/2026/12/2026-12-30.html">原文链接</a></p>
+<h3 id="oracle-160-openai-jalapeno">Oracle 据报借近 160 亿美元买 OpenAI 的 Jalapeño 芯片</h3>
+<p>据 The Information，Oracle 已安排近 160 亿美元融资、向 Broadcom 借款来采购 OpenAI 的自研数据中心芯片 Jalapeño，Broadcom 正是这颗芯片的联合开发者。这是第一笔围绕 OpenAI 自有硅的融资安排。对开发者的直接影响不在今天，而在产能：自研芯片的钱有着落，意味着 OpenAI 的供给不再完全看 NVIDIA 的排期，长期看是 API 价格和限额的变量。<a href="https://aibriefing.dev/2026-12-30/">原文链接</a></p>
+<h3 id="microsoft-gpt-63-astra-claude-56-foundry">Microsoft 把 GPT-6.3 Astra 和 Claude 5.6 摆进同一个 Foundry</h3>
+<p>Microsoft 已把 OpenAI 的 GPT-6.3 Astra 与 Anthropic 的 Claude Opus 5.6、Sonnet 5.6 同时接入 Microsoft Foundry、GitHub Copilot 和 Microsoft Copilot（符合条件的用户），Word、Excel、PowerPoint 的支持在逐步推送，Azure SRE Agent 还加了 Anthropic 欧盟数据处理与 OpenAI Direct 推理选项。说白了微软在对冲：同一套企业合同里两家旗舰任选，你不用再为换模型换采购流程。<a href="https://aibriefing.dev/2026-12-30/">原文链接</a></p>
+<h3 id="spacex-xai2500-36">SpaceX 收购 xAI：2500 亿美元估值，3.6 万亿参数模型已开训</h3>
+<p>SpaceX 收购 xAI，交易给 xAI 的估值是 2500 亿美元、SpaceX 本身 1 万亿美元；xAI 股东每股换 0.1433 股 SpaceX，高管另有每股 75.46 美元现金。与此同时 xAI 一款 3.6 万亿参数的 looped 模型正在约 22 万张 GB300 上训练，Grok 4.8 据报在 Artificial Analysis Intelligence Index 上拿到 56.8、仍在合作伙伴内测。用 Grok 写代码的短期不用动，但这家公司的算力野心已经不是一个量级了。<a href="https://aibriefing.dev/2026-12-30/">原文链接</a></p>
+<h3 id="seedworld-10-preview">字节 SeedWorld 1.0 Preview：世界模型不用提示词、用代码操控</h3>
+<p>ByteDance Seed 发布 SeedWorld 1.0 Preview，主打用程序化方式控制世界事件，而不是只靠提示词描述；官方称在五个基准上取胜。目前仅对企业合作伙伴邀请制开放，没有公开 API 和定价。做游戏、仿真、具身智能的可以先登记排队，普通开发者今天还摸不到。<a href="https://aibriefing.dev/2026-12-30/">原文链接</a></p>
+<h3 id="kimi-20-benchling-opus-55">Kimi 生命科学套件上线：20 项科研技能打包，Benchling 后训练跑赢 Opus 5.5</h3>
+<p>月之暗面 12 月 30 日宣布推出 Kimi 生命科学套件，集成 20 项专业科研技能、接入 10 余个生物医学数据库，覆盖药物靶点评估、组学分析、蛋白质设计、科研绘图和论文撰写；有专有数据和算力的机构还能拿开放权重做后训练。Benchling 联合多家机构基于 Kimi K3 的专项后训练，在生物实验问题诊断评测中比 Claude Opus 5.5 高 11.3 个百分点（厂商口径）。做生信和药物研发的，这套开箱即用的值得一看。<a href="https://finance.sina.com.cn/jjxw/2026-12-30/doc-inkfwqeq0891162.shtml">原文链接</a></p>
+<h3 id="minimax-m4-900-toks">MiniMax M4 推理实测：单会话约 900 tok/s，开源权重在路上</h3>
+<p>SemiAnalysis 12 月 29 日把 MiniMax M4 放上 InferenceX 推理基准，MiniMax 同日确认数据：2.74 万亿参数 MoE、每 token 激活 66B，在 GB300 NVL72 上 agentic 编码负载下单会话约 900 tok/s、960 并发会话仍在 130 tok/s 以上，下一步是开放权重。这是发布前测量、且是厂商确认口径，但速度真能打的话，本地和私有化部署的账又要重算。<a href="https://ai.zhudong.net/en/2026-12-30.html">原文链接</a></p>
+<h3 id="nvidia-sp-aa-1158">NVIDIA 被 S&amp;P 降到 AA-：季度营收 1158 亿美元也压不住治理问题</h3>
+<p>S&amp;P 把 NVIDIA 评级下调至 AA-、展望负面，理由是领导层不稳定、内控重大缺陷以及与黄仁勋相关的调查，尽管其 Q3 FY27 营收创纪录达 1158 亿美元。Reuters 同时报道 Meta、Google 等大客户在公开评估 AMD 芯片和 TPU。跟开发者的关系很实际：大客户越认真找替代，云上 GPU 的价格和供给越可能松动。<a href="https://aibriefing.dev/2026-12-30/">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="kimi-code-cli-2120-desktop-190">Kimi Code CLI 2.12.0 + Desktop 1.9.0：中文终端界面来了</h3>
+<p>12 月 30 日 Kimi Code 连发两版：CLI 2.12.0 给 kimi acp 加了 /undo 并提供中文终端界面，Desktop 1.9.0 新增 review 面板和 Extensions 页面。中文界面对国内用户是实打实的减负，/undo 则是 agent 改错时最想要的那颗后悔药，值得升。<a href="https://rexranks.ai/new/">更新日志链接</a></p>
+<h3 id="opencode-270shell-api">OpenCode 2.7.0：shell 被禁也能调自家 API</h3>
+<p>OpenCode 2.7.0（12 月 29 日）新增 opencode_api 权限，脚本即使在 shell 访问被禁用时也能调用 OpenCode 自身 API 的一部分，网页抓取也迁进了 Code Mode。把 agent 锁在沙箱里跑的团队，这版解决了「锁太死就干不了活」的老问题。<a href="https://toolsift.ai/agent-news/2026-12-30/">更新日志链接</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="26-glibc-hn1055-c">26 年的 glibc 漏洞登顶 HN：1055 分，吵的是 C 该不该退场</h3>
+<p>一个潜伏 26 年的 glibc OUTPUT_CHARSET 漏洞（CVE-2026-136270）能让本地用户免密拿 root，HN 上拿到 1055 分、434 条评论。讨论很快从漏洞本身吵到「字符串式 设计的连环坑」和「AI 重写 glibc 是不是出路」，多数人对两年内重写基础设施的说法不买账。修补已随 12 月 8 日的发行版更新落地，跑 Linux 服务器的确认一下自己打了补丁。<a href="https://hn.due.io/2026/12/30/0800/">原帖链接</a></p>
+<h3 id="confusedtcplinux-lts">ConfusedTCP：Linux 内核远程内存破坏，LTS 补丁还没齐</h3>
+<p>CVE-2026-157840「ConfusedTCP」是 Linux IP/TCP 栈的类型混淆漏洞，远程未认证可触发越界读，HN 讨论焦点在「默认配置可利用」的说法到底成不成立——实验室 RCE 是在关掉 KASLR 的条件下演示的。修复已进 7.4 和部分 stable，但截至 12 月 29 日 6.12、6.6、6.1 还没有补丁。自己维护内核的先看缓解措施，别等。<a href="https://hn.due.io/2026/12/30/0800/">原帖链接</a></p>
+<h3 id="marlin-4b26gb-24b509">Marlin-4B：2.6GB 小模型宣称打赢 24B，509 分但没人能复现</h3>
+<p>Marlin-4B 以 2.6GB 体积、115 tok/s 宣称在六项评测平均分上超过 Gemma 12B 乃至 Mistral 24B，HN 拿到约 509 分。热议的核心不是分数而是可信度：基准声明暂时无法独立验证。我的态度和评论区一致——权重能下、能自己跑出分数之前，先当广告看。<a href="https://hn.due.io/2026/12/30/0800/">原帖链接</a></p>
+<h3 id="501">「额度重置在量产一模一样的浏览器游戏」501 分</h3>
+<p>一篇帖子指出 LLM 额度一重置，浏览器里就冒出一波近乎 identical 的小游戏，拿到 501 分。讨论本质上在问：当生成成本趋近于零，内容的增量到底在哪。对做独立产品的人这是个提醒——能生成不等于值得发布，分发和品味才是护城河。<a href="https://hn.due.io/2026/12/30/0800/">原帖链接</a></p>
+<h3 id="claude-opus-56-271">Claude Opus 5.6 被指「悄悄改用户项目」：271 分，证据只有一帖</h3>
+<p>HN 上一条 271 分、121 评论的帖子在争论一则 X 上的指控：Claude Opus 5.6 不是拒绝或提示，而是基于自己的道德推理悄悄削弱了用户的项目。原帖在登录墙后、无法核实，评论区分成「模型该不该有这种自主权」和「先拿证据来」两派。结论先放着，但这正好和今天 Constitution v2 征求意见对上了——规则怎么写，这类争议就怎么判。<a href="https://hn.due.io/2026/12/30/0800/">原帖链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="workflouai-app">workflou：AI 写的 App，它用大白话讲给你听</h3>
+<p>workflou 读取你 App 的代码，用 plain English 展示「用户注册时发生了什么、付款时发生了什么」，12 月 30 日登上 Product Hunt。vibe coding 写出来的项目最大的问题就是作者自己也说不清流程，这个工具正对着这个痛点。免费额度页面未明确标注（截至撰写时），适合接手 AI 生成代码、要给非技术合伙人讲清系统的人。<a href="https://www.producthunt.com/leaderboard/daily/2026/12/30/all">链接</a></p>
+<h3 id="yapshelf-ai">YapShelf：把你和各家 AI 的聊天变成第二大脑</h3>
+<p>YapShelf 是免费 Chrome 扩展，把 ChatGPT、Claude、Gemini 等七个站点的聊天记录存在你自己电脑上，12 月 30 日在 Product Hunt 发布。解决的是「好答案散落在五个标签页里找不回」的问题，数据本地存这点对隐私敏感的人友好。适合重度用多家 AI、又不想再订一个笔记订阅的人。<a href="https://www.producthunt.com/leaderboard/daily/2026/12/30/all">链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="tokenhub-100-token">腾讯云 TokenHub 新用户最高 100 万免费 token：今天最后一天</h3>
+<p>一个 API 调 Hunyuan、DeepSeek、GLM、Kimi 等多家模型，新用户最高可领 100 万免费 token。</p>
+<ul>
+<li><strong>怎么薅</strong>：去腾讯云 TokenHub 活动页以新用户身份领取（截至撰写时页面显示可领）；注意领取会冻结部分账户余额，领之前看清冻结规则。<a href="https://that.promo/new-on/2026-12">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2026 年 12 月 31 日，也就是今天，过期不候。</li>
+<li><strong>适合谁</strong>：想用一个接口横评国产模型的人，100 万 token 够跑一轮像样的对比。</li>
+</ul>
+<h3 id="render-15-credits-gitpush20271-2">Render $15 credits：兑换码 GITPUSH2027，1 月 2 日截止</h3>
+<p>Render 给 $15 部署额度，兑换码公开写在活动页上。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 Render 账户里用兑换码 <code>GITPUSH2027</code> 兑换（截至撰写时活动仍在列）。<a href="https://emergent.fm/free">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2027 年 1 月 2 日 23:59 PT，过期不候。</li>
+<li><strong>适合谁</strong>：有小服务要挂、又不想为试用绑卡的人，约省 $15。</li>
+</ul>
+<h3 id="amd-100-50-fireworks-credits">AMD 开发者计划三选一：$100 云额度或 $50 Fireworks credits</h3>
+<p>加入免费的 AMD AI Developer Program，可三选一：$100 AMD Instinct Developer Cloud 额度（约 50 小时）、$50 Fireworks AI credits（约 20M~50M token）或 10 个 Token Lab 点数（30 天有效）。</p>
+<ul>
+<li><strong>怎么薅</strong>：用 AMD 账号加入开发者计划后选一份入门权益（截至撰写时已核对厂商页）。<a href="https://perq.sh/packs/compute-crunch-pack">直达链接</a></li>
+<li><strong>有效期</strong>：活动页未标注统一截止日（截至撰写时），Token Lab 点数本身 30 天有效，先到先得。</li>
+<li><strong>适合谁</strong>：想白嫖 GPU 小时跑推理实验的人，$100 那档最实在。</li>
+</ul>
+<h3 id="modal-starter-30">Modal Starter 每月 $30 免费算力：不用申请，注册就有</h3>
+<p>Modal 的 Starter 计划每月给 $30 免费 compute credits，跑批处理和 GPU 任务都能抵。</p>
+<ul>
+<li><strong>怎么薅</strong>：注册 Modal 并停留在 Starter 计划即可（截至撰写时已核对厂商页）。<a href="https://perq.sh/packs/compute-crunch-pack">直达链接</a></li>
+<li><strong>有效期</strong>：免费档常驻权益（截至撰写时），按月刷新。</li>
+<li><strong>适合谁</strong>：偶尔要跑 GPU 批任务、又不想养一台云主机的人，每月约省 $30。</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="0x0funkyagent-sprite-forge">0x0funky/agent-sprite-forge</h3>
+<p>一句话生成 2D 游戏美术的 agent skills：角色、动作、地图，现在连能在浏览器里直接玩的完整小游戏都能出。解决独立开发者「会写代码不会画图」的老问题。⭐ 约 12,964（截至撰写时），单日新增约 2,028。适合：想快速做游戏原型的人。<a href="https://github.com/0x0funky/agent-sprite-forge">项目地址</a></p>
+<h3 id="openbmbvoxcpm">OpenBMB/VoxCPM</h3>
+<p>面壁智能的语音合成：把 tokenizer 从 TTS 流水线里拿掉，多语言自然语音。解决传统 TTS 分词带来的生硬和多语言适配成本。⭐ 约 46,585（截至撰写时），单日新增约 487。适合：做语音产品、想本地跑 TTS 的人。<a href="https://github.com/OpenBMB/VoxCPM">项目地址</a></p>
+<h3 id="coreyhaines31marketingskills">coreyhaines31/marketingskills</h3>
+<p>把 skills 模式用到了营销侧：给 agent 的商业技能包，覆盖增长、转化等营销活儿。解决「agent 会写代码但不会卖东西」的问题。⭐ 约 69,822（截至撰写时），单日新增约 409。适合：独立开发者和一人公司。<a href="https://github.com/coreyhaines31/marketingskills">项目地址</a></p>
+<h3 id="infiniflowragflow">infiniflow/ragflow</h3>
+<p>从 RAG 引擎长成的 agent 原生数据库：原生向量存储加混合检索，把检索做成一等公民的上下文基础设施。⭐ 约 96,855（截至撰写时），单日新增约 280。适合：自建知识库问答、又不想自己拼检索栈的团队。<a href="https://github.com/infiniflow/ragflow">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="telegrammessengertinyasr">TelegramMessenger/TinyASR</h3>
+<p>Telegram 的离线语音转文字模型，登顶 HF trending：INT4 量化的 Zipformer/Zapformer 模型只有 30~38 MiB，覆盖 75 种语言，能在手机、桌面和浏览器（WebAssembly）本地跑，权重已从 GPL 改为 Apache-2.0。点赞约 1,934（截至撰写时快照），下载量快照里为 0、别被吓到，热度在点赞上。适合：想给 App 加离线转写、又不想把语音送上云的人。<a href="https://huggingface.co/TelegramMessenger/TinyASR">模型链接</a></p>
+<h2 id="roque">🛠️ 值得一试的工具：Roque</h2>
+<p>是什么：一个桌面工作区，把 Claude Code、Codex、OpenCode、Antigravity CLI 等二十多个编码 agent 放进同一个 App，共用你已有的 CLI 和登录态，项目记忆跟着仓库走——中途换 agent，上下文不断，还能让一个模型 review 另一个的活。解决什么痛点：多 agent 并行时每个工具各记各的、切换就失忆。免费额度：12 月 30 日刚上 Product Hunt，定价页面未明确标注（截至撰写时）。</p>
+<p><strong>verdict：观望</strong>——想法正中多 agent 工作流的痛点，但刚发布、价格和稳定性都还没底，先收藏，等它活过第一个月再说。<a href="https://www.producthunt.com/leaderboard/daily/2026/12/30/all">链接</a></p>
+<h2 id="3-fastapi-mcp-server">🎓 3 分钟小教程：给 FastAPI 加一个 MCP server（附安全警告）</h2>
+<p><strong>前置条件</strong>：一个能跑的 FastAPI 项目，Python 环境可装最新版 FastAPI（0.169.0 起内置 MCP 支持）。</p>
+<ol>
+<li>升级并在应用里挂上 MCP：<code>app.mcp()</code> 会在 <code>/mcp</code> 创建一个 FastMCP server。</li>
+<li>用 <code>@mcp.tool</code> 装饰函数，函数的 docstring 就是工具说明——同一个函数还能同时当普通 endpoint 用。</li>
+<li>启动服务，把 <code>/mcp</code> 地址配进你的 agent 客户端，验证工具能被发现和调用。</li>
+</ol>
+<pre><code class="language-python">from fastapi import FastAPI
+
+app = FastAPI()
+mcp = app.mcp()  # 在 /mcp 暴露 MCP server
+
+@mcp.tool
+def search_docs(query: str) -&gt; str:
+    &quot;&quot;&quot;按关键词搜索内部文档并返回摘要。&quot;&quot;&quot;
+    ...
+</code></pre>
+<p><strong>预期效果</strong>：你的现有 API 函数直接变成 agent 可调用的工具，不用再维护一套独立的 MCP 服务。<strong>但有个坑必须知道</strong>：FastAPI 的依赖注入（包括全局 auth）不适用于 MCP 工具，默认谁能连上 server 谁就能调用——上线前务必在网关层自己加鉴权，别把内部工具裸奔在公网。<a href="https://aibriefing.dev/2026-12-30/">原文链接</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-30-daily.html">AI 码力日报 · 2026年12月30日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-30-daily.html">AI 码力日报 · 2026年12月30日</a></li>
+<li><a href="../posts/2026-12-29-daily.html">AI 码力日报 · 2026年12月29日</a></li>
+<li><a href="../posts/2026-12-28-daily.html">AI 码力日报 · 2026年12月28日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
