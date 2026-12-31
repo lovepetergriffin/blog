@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2027年1月1日 - AI 码力日报</title>
+<meta name="description" content="Codex 额度又重置、Prism 今天关门导出，Claude Opus 5.6 连零留存客户也留 30 天数据，Google TPU 扩产、Meta 租下 2027 年大半产能，阿里 Qwen 图像与语音 API 同日开卖。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2027-01-01-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2027-01-01.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2027年1月1日","description":"Codex 额度又重置、Prism 今天关门导出，Claude Opus 5.6 连零留存客户也留 30 天数据，Google TPU 扩产、Meta 租下 2027 年大半产能，阿里 Qwen 图像与语音 API 同日开卖。","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2027-01-01-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2027-01-01.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2027年1月1日</h1>
+    <div class="meta"><time>2027-01-01</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2027-01-01.svg" alt="AI 码力日报 · 2027年1月1日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li><strong>OpenAI</strong> 两件事撞在元旦：Codex 负责人承认「今年最后一次重置」说完时下一次已经排好，新一轮额度重置预计今天到账；协作写作工具 Prism 已下线，项目导出申请今天截止。</li>
+<li><strong>Anthropic</strong> 把 Claude Opus 5.6 的提示词与回复默认保留 30 天，连签了零数据留存（ZDR）的企业客户也不例外——合规口径变了。</li>
+<li><strong>Google</strong> 的 TPU 不再只自用：据 Reuters，Google 扩大对外销售自研 AI 芯片，Meta 已租下其 2027 年 TPU 产能的大部分，Microsoft 也公开说不想被单一供应商绑住。</li>
+<li><strong>阿里 Qwen</strong> 图像与语音双线开卖：Qwen-Image-3.5 一张 1K 图输出只要 $0.012，Qwen-Audio-4 全双工语音低至 0.18 元/分钟起，但这次不开源、只有 API。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="openai-prism-2-1">OpenAI Prism 今天关门：共享论文只能找所有者要，数据 2 月 1 日删</h3>
+<p>跟你有关系的是截止时间：Prism 已经下线，OpenAI 要求用户在 2027 年 1 月 1 日前申请导出项目，导出准备至少要 24 小时，2 月 1 日起删除 Prism 数据（法律要求保留的除外）。坑在共享项目——个人导出只包含你自己拥有的项目，别人共享给你的得找所有者要副本；导出的文件还不含行内评论和版本历史。官方给的替代方案是把下载下来的材料交给 Codex 在本地处理。在 Prism 里写过东西的，今天先把导出申请发了再说。<a href="https://hashthat.app/blog/openai-prism-project-export-deadline-shared-research">原文链接</a></p>
+<h3 id="claude-opus-56-30">Claude Opus 5.6 留数据 30 天：零留存协议也挡不住</h3>
+<p>Anthropic 把一条规则扩到了 Opus 5.6：提示词和回复默认保留 30 天，即使企业客户签了 Zero Data Retention 协议。覆盖 API、Claude Code、Bedrock、Google Cloud 和 Microsoft Foundry，普通 Claude 应用不受影响；官方理由是要检测跨多条提示词才能看出的攻击，并称数据不用于训练。Opus 5.5 仍豁免，部分企业可申请例外或试 Enterprise Frontier Safeguards beta。如果你向客户承诺过「数据不落盘」，切 Opus 5.6 之前先把这条重新过一遍法务。<a href="https://www.aimorningbrief.dev/brief/2026-12-31/story/1">原文链接</a></p>
+<h3 id="google-tpu-meta-2027">Google TPU 对外扩产，Meta 租走 2027 年大半产能</h3>
+<p>Reuters 12 月 31 日报道：Google 正在把自研 TPU 卖到自家数据中心之外，Meta 已同意租下 Google 与 Blackstone 合资方 Crux AI 持有的 2027 年 TPU 产能的大部分；Microsoft 商务负责人也公开表示不想被任何一家供应商绑住，AMD 芯片和 TPU 都在被大客户认真评估。对开发者的实际意义是供给侧松动：训练和推理的备选产能越多，云上 GPU 的价格与排队越有下行压力，2027 年选云时值得把 TPU 选项一起比价。<a href="https://www.freepressjournal.in/amp/tech/nvidia-faces-growing-competition-from-big-tech-customers-as-google-ramps-up-ai-chip-output">原文链接</a></p>
+<h3 id="qwen-image-35-qwen-audio-4">阿里 Qwen-Image-3.5 + Qwen-Audio-4：便宜是真便宜，开源是真没有</h3>
+<p>阿里 12 月 30 日同日发布图像与语音两条线，全部 API 专用、无开放权重。Qwen-Image-3.5 支持最多 10 张参考图、100 轮以上连续编辑和原生透明 RGBA 输出，国际站定价输入图 $0.008/张、1K 输出 $0.012/张、2K 输出 $0.024/张——一次 1K 编辑总共 $0.020。Qwen-Audio-4 分 Live（全双工，可打断）、TTS（138 种语言、24 种方言）和 ASR（153 种语言）三款，Live 国内价 0.18 元/分钟起；据当日汇总，TTS 在 Artificial Analysis Provider Voice 拿到 1,370 Elo 居首，ASR 词错误率 1.58%（第三方榜单口径）。做图文和语音产品的可以立刻接 API 测，但别指望把权重拉回本地。<a href="https://wowrouter.org/blog/qwen-image-3-5-qwen-audio-4-api-price-how-to-use">原文链接</a></p>
+<h3 id="spacex-claude-grok">SpaceX 用 Claude 训 Grok 被切断：蒸馏的账算到了台面上</h3>
+<p>据《纽约时报》，SpaceX 工程师一年多来用 Claude 训练 Grok，有时走个人账号或第三方服务，其中一个项目目标是收集 100 万条 Claude 编码样本；Anthropic 11 月切断了 SpaceX 的访问，Tesla 员工也短暂失去权限。这事对普通开发者的提醒很直接：拿一家模型的输出去训竞品模型，厂商的条款和检测都在收紧，公司账号、个人账号、转售包装都不是护身符。做模型蒸馏和数据合成的，先把上游条款读完再开工。<a href="https://aibriefs.news/briefing/2026-12-31">原文链接</a></p>
+<h3 id="realcodebench-22">RealCodeBench 泼冷水：最强模型多轮全过率也只有 22%</h3>
+<p>12 月 29 日发布的 RealCodeBench（arXiv:2612.46964）把 9 个模型放进同一个 Claude Code harness，跑 100 个多轮交互项目、2,263 条不断变化的需求。加权分看着都很高，但「每个需求都做对」的完整通过率惨不忍睹：</p>
+<table>
+<thead>
+<tr>
+<th>模型（同一 harness）</th>
+<th>加权分</th>
+<th>惩罚后</th>
+<th>100% 完成率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>88.81</td>
+<td>83.87</td>
+<td>22%</td>
+</tr>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>88.39</td>
+<td>83.29</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td>84.83</td>
+<td>80.06</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash-1214</td>
+<td>84.18</td>
+<td>79.02</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td>78.84</td>
+<td>72.75</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>MiniMax-M4</td>
+<td>76.93</td>
+<td>70.78</td>
+<td>4%</td>
+</tr>
+</tbody>
+</table>
+<p>结论不是哪家赢了，而是多轮需求变更下所有模型都会悄悄回归。我的做法已经改了：每轮结束先 git checkpoint 再跑测试门，不信「一口气跑完」的长会话。<a href="https://aitoolcn.com/en/news/2026-12-31-realcodebench-coding-agent-multi-turn-gap-spacex-claude-distillation-antigravity-cli">原文链接</a></p>
+<h3 id="25-id">25 个开源模型 ID 昨天同时退役：还在调旧名的今天就报错</h3>
+<p>Novita AI 与 PPIO 在 12 月 31 日同一时刻（北京时间 18:00）下线合计 25 个模型 ID，包括 <code>deepseek/deepseek-v4-pro</code>、整个 Kimi K2 系列和 6 个 GLM 条目，过期后 API 直接返回错误。迁移路径官方给了：DeepSeek 换 <code>deepseek-v4-pro-0813</code>，Kimi K2 换 <code>kimi-k3.1-pro</code>，GLM-4.6/4.5-air 换 <code>glm-5.4</code>，Qwen 旧线换 <code>qwen4-max</code>。年末最容易翻车的就是这种写死在配置里的模型名，假期前把线上配置 grep 一遍，十分钟的事。<a href="https://poixeai.github.io/blog/posts/en/novita-ppio-model-retirement-december-31/">原文链接</a></p>
+<h3 id="meta-stem-fission-mit">Meta Stem Fission 开源：歌曲拆轨，MIT 许可直接能用</h3>
+<p>Meta 发布 Stem Fission，把一首歌拆成人声、鼓、贝斯和其他声部，MIT 许可，论文称在 MUSDB18-HQ 上拿到新最佳成绩，12 月 31 日登上 Product Hunt。跟开发者的关系很实在：做混音、卡拉OK、采样工具不用再去谈商业分轨 API 的授权，权重拉下来就能集成，商用前把论文里的评测条件和自己的素材对一遍即可。<a href="https://explainx.ai/catch-up-on-ai/2026-12-31">原文链接</a></p>
+<h3 id="anthropic-amodei-2027">Anthropic 称挡下年末攻击：Amodei 把安全排到 2027 年第一位</h3>
+<p>Anthropic CEO Dario Amodei 12 月 31 日在 X 上确认，公司本周遭到攻击但未被攻破，并表示安全将是新一年的最高优先，哪怕拖慢模型工作；知情人士称源码、客户与员工数据、模型本身均未受影响。目前没有要求用户改密码或轮换密钥的通知。这一周 Google、Anthropic 先后报出代码与系统被盯上的消息，做 agent 产品的把密钥轮换和最小权限当新年第一课，不亏。<a href="https://www.slate.co.il/en/news/2026-12-31-anthropic-blocks-hacking-attempts-on-its-systems">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="antigravitycli-165166remote-agents">Antigravity：CLI 连发 1.6.5/1.6.6，Remote Agents 免费档也能用</h3>
+<p>Google 年末给 Antigravity 补了两刀：CLI v1.6.5 与 v1.6.6 背靠背发布，修的是终端可靠性；桌面端 v2.43 起 Remote Agents 向所有个人 Google 账号开放，包括 Free、Google AI Plus 和 Pro 试用，不再是付费档专属。免费档能远程派活，意味着手机上盯 agent 干活这件事的门槛基本没了，值得升到最新版试一轮。<a href="https://aitoolcn.com/en/news/2026-12-31-realcodebench-coding-agent-multi-turn-gap-spacex-claude-distillation-antigravity-cli">更新日志链接</a></p>
+<h3 id="github-copilot-automations-jetbrains-ide">GitHub Copilot Automations 进 JetBrains：定时任务塞进 IDE</h3>
+<p>GitHub Copilot Automations 登陆 JetBrains IDE：用 cron 式排期在 IDE 里跑 recurring 的 AI 编码任务，带自动化模板、内联交接和即时停止控制，12 月 31 日在 Product Hunt 拿到约 102 票（截至撰写时）。适合那种「每天早上跑一遍依赖巡检、每周五整理 TODO」的活——以前要自己拼 CI，现在 IDE 里就能排。先拿低风险任务试，别一上来就让它定时改生产代码。<a href="https://pmer.cn/en/ai/projects/producthunt/">更新日志链接</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="chatgpt-desktop-1133">ChatGPT Desktop 关了训练和分析，照样上传本地代码：1,133 分</h3>
+<p>HN 年末第一热帖：研究者逆向 ChatGPT Desktop 后发现，即使关掉所有训练开关、把 <code>[analytics] enabled = false</code> 写进配置，在本地 Git 仓库里发一句「hi」仍会触发上传最多 1 MiB 的明文 diff，包括未提交的改动和 <code>.gitignore</code> 之外的未跟踪文件（如 <code>.env.local</code>），无文件名过滤、无密钥脱敏。OpenAI 回应称这是 6 月引入的 bug、已禁用该功能且服务端丢弃事件，并坚称未用于训练；评论区并不买账，理由是相关 GitHub issue 早就挂着没人理。用桌面端在私有仓库里干活的，先确认自己升到了修复版，敏感仓库考虑只用独立 CLI。<a href="https://duklee.net/blog/2026-12-31-hn-frontpage-roundup/">原帖链接</a></p>
+<h3 id="claude-desktop-sift">Claude Desktop 又被扒出 Sift 信标：聊天标题明文外发</h3>
+<p>继 Umber Finch 之后，又有人公布 Claude Desktop 缓存文件证据：Anthropic 通过第一方 CNAME 伪装加载了第三方风控 Sift Science，HN 帖子 394 分、489 条评论，讨论焦点落在明文聊天标题和账号数据被发往第三方。两件事叠在一起，社区的结论很一致——桌面 agent 的遥测面比用户以为的大得多。我的态度：能用 API 和开源 harness 的场景，就别把整个工作目录交给闭源桌面壳。<a href="https://duklee.net/blog/2026-12-31-hn-frontpage-roundup/">原帖链接</a></p>
+<h3 id="glistening-summit594">Glistening Summit：第二个指纹模块，594 分吵的是「替换还是共存」</h3>
+<p>HN 另一帖称 Claude 网页与桌面包里还有第二个指纹模块 Glistening Summit，收集系统、CPU 线程、内存、WebGL/canvas 与自动化信号。评论区有人指出它 12 月 11 日左右就已存在，并非 Umber Finch 被曝光后临时替换的，两者是共存关系，形态也接近常见的反欺诈指纹。澄清归澄清，信任已经扣完了——这正是年末隐私连环帖最伤的地方：每多一个模块，厂商就要多解释一次。<a href="https://duklee.net/blog/2026-12-31-hn-frontpage-roundup/">原帖链接</a></p>
+<h3 id="nist-p-256-ed25519-693">NIST 把 P-256 和 Ed25519 打入弃用：693 分，密码学要换代了</h3>
+<p>NIST 12 月 30 日更新密码算法迁移指引，明确引用「美国前沿实验室最近披露的密码分析进展」：384 位以下椭圆曲线（包括 P-256、Ed25519）即日起弃用，2027 年底后除遗留验证外禁用，RSA 与 P-384 以上 2028 年底进弃用，2032 年底量子脆弱的公钥算法全面禁用，转向 ML-KEM、ML-DSA、SLH-DSA。HN 434 条评论吵的是威胁到底来自量子还是经典攻击、以及为何不公开细节。对工程师的动作很明确：新系统别再新上 P-256/Ed25519，老系统的迁移排期该写进 2027 年计划了。<a href="https://duklee.net/blog/2026-12-31-hn-frontpage-roundup/">原帖链接</a></p>
+<h3 id="nate-silver-ai">Nate Silver：没人要这个 AI 未来</h3>
+<p>Nate Silver 在 2026 年最后一期 Silver Bulletin 里写道，泡沫之外很少有人想要 AI 实验室正在推的那个世界，并预测 2027 年会出现针对实验室的反弹。这篇被列进年末最值得看的五篇 AI 讨论之一。做产品的人值得读一遍：当供给侧狂欢和需求侧冷淡同时存在，2027 年拼的不是谁模型更大，而是谁先把「用户真的想要」证明出来。<a href="https://malpass.co/top-ai-stories-2026-12-31/">原帖链接</a></p>
+<h2 id="ai">📱 AI 应用新品</h2>
+<h3 id="firecrawl-people-search-chatgpt-claude-25">Firecrawl People Search：在 ChatGPT 和 Claude 里搜 2.5 亿人</h3>
+<p>Firecrawl 把人物搜索做进了 ChatGPT 与 Claude：号称可检索 2.5 亿人以上，12 月 31 日登上 Product Hunt 并被多家当日榜单列为第一。解决的是销售、招聘、BD 找人时在五个网站之间来回跳的问题。免费额度页面未明确标注（截至撰写时），且人物数据的合规边界各国不同，拿来做线索挖掘前先确认用途合规，别把抓取当万能钥匙。<a href="https://kongchang.com/en/articles/podcast-daily_producthunt-2269">链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h3 id="unsloth-creative-studio">Unsloth Creative Studio：本地生成图像、视频和音频</h3>
+<p>Unsloth Creative Studio 主打本地 AI 生成图像、视频与音频，12 月 31 日上 Product Hunt，票数约 100、讨论不多（截至撰写时）。卖点和云端生成工具正相反：素材不出本机、没有按张计费，代价是吃自己的显卡。适合对隐私和成本敏感、又有一台像样 GPU 的创作者；定价页面未明确标注（截至撰写时），先当免费尝鲜看。<a href="https://tools.launchllama.co/launch-news/launches">链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="codex">Codex 额度又重置：说好「今年最后一次」，结果今天还有一次</h3>
+<p>OpenAI Codex 负责人 Tibo 公开道歉：宣布「今年最后一次重置」时，下一次其实已经排好。新一轮重置预计 2027 年 1 月 1 日 08:00 UTC 前后落地（截至撰写时官方未公布确切时间和覆盖档位）。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用领，打开 ChatGPT/Codex 的 Settings &gt; Usage 看额度是否已回满；没到账就等几小时再看，别反复刷。<a href="https://resets.pro/en/events/openai-2026-12-31-d6c24d">直达链接</a></li>
+<li><strong>有效期</strong>：本轮重置一次性清计数，不改变订阅本身的额度规则，过期不候。</li>
+<li><strong>适合谁</strong>：假期被周限额卡住的 Plus/Pro/Business 用户，今天把攒着的大任务跑掉。</li>
+</ul>
+<h3 id="workbuddydeepseek-glm-flash">腾讯 WorkBuddy：DeepSeek 与 GLM 两款 Flash 免费两周</h3>
+<p>腾讯 WorkBuddy 从 12 月 31 日起把 DeepSeek-V4.1-Flash 与 GLM-5.3-Flash 免费开放使用。</p>
+<ul>
+<li><strong>怎么薅</strong>：打开 WorkBuddy 直接选这两款模型开用（截至撰写时活动在列）。<a href="https://www.airedirector.com/en/articles/ai-deals-daily/">直达链接</a></li>
+<li><strong>有效期</strong>：2026 年 12 月 31 日至 2027 年 1 月 14 日，过期不候。</li>
+<li><strong>适合谁</strong>：想横评国产 Flash 模型写代码手感、又不想先充 API 的人，两周够跑一轮真实项目。</li>
+</ul>
+<h3 id="qoder-1150-credits1-6">Qoder 邀请好友：最高 1150 Credits，1 月 6 日截止</h3>
+<p>Qoder 的邀请活动：邀请好友完成注册与体验任务，最高可得 1150 Credits。</p>
+<ul>
+<li><strong>怎么薅</strong>：在 Qoder 活动页生成邀请链接发给朋友，对方完成任务后 credits 到账（截至撰写时页面显示可参加）。<a href="https://www.airedirector.com/en/articles/ai-deals-daily/">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2027 年 1 月 6 日，过期不候。</li>
+<li><strong>适合谁</strong>：已经在用 Qoder、身边有同事想试 AI 编程的人，等于白捡一波额度。</li>
+</ul>
+<h3 id="inferaft-1000-tokendeepseek-v41-flash-1-8">Inferaft 每天 1000 万免费 token：DeepSeek V4.1 Flash 白嫖到 1 月 8 日</h3>
+<p>Inferaft 提供 DeepSeek V4.1 Flash 免费 token，额度每天 10M。</p>
+<ul>
+<li><strong>怎么薅</strong>：去 Inferaft 活动入口领取免费额度后接入使用（截至撰写时活动在列，领取前看清条款）。<a href="https://emergent.fm/perks/all">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2027 年 1 月 8 日，过期不候。</li>
+<li><strong>适合谁</strong>：有批量文本处理、子 agent 流水线要跑的人，每天 1000 万 token 够烧一阵，约省一笔 API 费。</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="bytedancedeer-flow">bytedance/deer-flow</h3>
+<p>字节开源的多 agent 系统：主 agent 把活拆给子 agent 分工，能做研究、写文件、做幻灯片和仪表盘，带记忆与定时任务，模型自选，MIT 许可。解决单 agent 干长活容易丢上下文的问题。⭐ 约 87,814（截至撰写时），本周新增约 958。提醒一句：README 写明运行时工具审批默认关闭，装的时候开审批、隔离部署、别裸奔上公网。适合：想自建多 agent 工作流的团队。<a href="https://github.com/bytedance/deer-flow">项目地址</a></p>
+<h3 id="anthropicssandbox-runtime">anthropics/sandbox-runtime</h3>
+<p>Anthropic 出的 agent 围栏：你指定程序能读写的目录和能访问的域名，其余由操作系统层面拦掉。解决「试一个来路不明的 agent 工具怕它乱动文件」的问题。⭐ 约 8,813（截至撰写时），本周新增约 1,075。还是 beta 研究预览，Windows 支持是 alpha，网络过滤只看域名不看内容——围栏减损，不等于绝对安全。适合：在主力机上试新 agent 的人，今天这期隐私帖看完更该装。<a href="https://github.com/anthropics/sandbox-runtime">项目地址</a></p>
+<h3 id="sergebulaevlinkedin-skills">sergebulaev/linkedin-skills</h3>
+<p>给 Claude Code 和 Codex 的 12 个 LinkedIn 技能：按你的语气写帖子、评论和回复，排七天计划，整理主页，发布前先给草稿等你批准。⭐ 约 9,605（截至撰写时），本周新增约 2,594。注意可选的抓取与自动发帖组件可能违反 LinkedIn 条款，我的建议是只用写作部分、自己粘贴发布。适合：要持续经营个人品牌又写不出帖子的人。<a href="https://github.com/sergebulaev/linkedin-skills">项目地址</a></p>
+<h3 id="jakeschincariolyoutube-agent-skill">Jakeschincariol/youtube-agent-skill</h3>
+<p>11 个 YouTube 向 Claude 技能：脚本、标题封面搭配、从转写出剪辑清单、看观众留存曲线、切 Shorts、生成章节与简介，只准备不发布，上传还是你自己来。⭐ 约 12,634（截至撰写时），本周新增约 1,441。项目成熟度低、代码自 9 月后没怎么更新，先小范围试。适合：有长视频要二次利用的创作者。<a href="https://github.com/Jakeschincariol/youtube-agent-skill">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="openbmbminicpm-o-5_5-gguf">openbmb/MiniCPM-o-5_5-gguf</h3>
+<p>面壁 MiniCPM-o 5.5 的 GGUF 版刚上 HF：16B 参数 any-to-any 模型，打包成 llama.cpp 能直接跑的格式。原版在 trending 榜上下载量约 3,182、点赞约 942（截至撰写时快照），GGUF 版解决的是「想在本地试全模态但不想折腾推理框架」的问题。适合：有本地显卡、想把语音视觉一体的模型塞进自己应用的人。<a href="https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf">模型链接</a></p>
+<h3 id="agnes-aiagnes-31-flash">Agnes-AI/Agnes-3.1-Flash</h3>
+<p>12 月 31 日新建的图文模型卡，登上 HF trending 第 33 位，点赞约 130、下载量快照为 0（截至撰写时）——热度全在围观上，模型本身还没被验证。适合：喜欢第一时间试新模型的人；要上生产的，等社区跑出分数再说，别拿新年第一天的模型卡当选型依据。<a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash">模型链接</a></p>
+<h2 id="left-on-readme">🛠️ 值得一试的工具：Left on README</h2>
+<p>是什么：本地运行的 Claude Code 与 Codex 日志年终分析工具，12 月 31 日上 Product Hunt。它读你本机的 agent 日志，算出你等 agent 的时间、重复发的提示词、没被回答的 agent 提问、闲置的 MCP server，以及按 API 价折算的等效成本。解决什么痛点：额度花在哪、时间耗在哪，多数人心里没数，它给你一张账单。免费额度：发布时免费且开源，本地运行、不上传数据（截至撰写时）。</p>
+<p><strong>verdict：值得试</strong>——年末复盘正当时，本地跑、不上传这两点在今天这期隐私帖的背景下格外加分，跑完你就知道 2027 年该给哪个工具续费。<a href="https://pmer.cn/en/ai/projects/producthunt/">链接</a></p>
+<h2 id="3-agent-checkpoint">🎓 3 分钟小教程：给多轮 agent 任务上 checkpoint 与测试门</h2>
+<p><strong>前置条件</strong>：一个 git 仓库，和你常用的编码 agent（Claude Code、Codex 都行）。背景是今天 RealCodeBench 的结论：多轮需求变更下最强模型完整通过率也只有 22%，回归是悄悄发生的。</p>
+<ol>
+<li>开工前先建隔离分支：<code>git switch -c agent/task-name</code>，保证随时能整段丢弃。</li>
+<li>把任务拆成轮次，每轮只给一个明确需求，并在提示词末尾写死：「改完先跑测试，测试不过不许说完成」。</li>
+<li>每轮验收通过后立刻打 checkpoint：<code>git add -A &amp;&amp; git commit -m "checkpoint: round N"</code>，下一轮需求再进来。</li>
+<li>发现新一轮把旧功能改坏时，不跟 agent 吵，直接 <code>git diff HEAD~1</code> 看它动了什么，必要时 <code>git revert</code> 回到上一个 checkpoint 重来。</li>
+</ol>
+<p><strong>预期效果</strong>：每一轮的成果都被钉住，回归发生在哪一轮一目了然，不再出现「跑了两小时发现第一天的功能没了」。<a href="https://aitoolcn.com/en/news/2026-12-31-realcodebench-coding-agent-multi-turn-gap-spacex-claude-distillation-antigravity-cli">原文链接</a></p>
+<h2 id="top-5">🏆 本周 Top 5</h2>
+<blockquote>
+<p>周五加更：从本周日报里挑 5 条最好的。</p>
+</blockquote>
+<ol>
+<li><strong>Claude Desktop 藏了个加密探针，被拆穿后关停移除</strong>——年末隐私连环帖的开端，今天还在发酵。<a href="https://radar.zsyvoid.com/daily/posts/2026-12-29-daily.html">原文</a></li>
+<li><strong>Gemini 代码圣诞被拷走，Google 报了 SEC</strong>——权重没被动、代码被拷走，这句话的含金量够吵一周。<a href="https://radar.zsyvoid.com/daily/posts/2026-12-30-daily.html">原文</a></li>
+<li><strong>DeepSeek 一周吃掉 OpenRouter 56% 的 token</strong>——便宜就是正义，这条数据比任何跑分都说明市场。<a href="https://radar.zsyvoid.com/daily/posts/2026-12-30-daily.html">原文</a></li>
+<li><strong>SpaceX 收购 xAI，估值 2500 亿美元</strong>——算力野心换了个量级，Grok 的账以后跟火箭一起算。<a href="https://radar.zsyvoid.com/daily/posts/2026-12-31-daily.html">原文</a></li>
+<li><strong>Anthropic 公开 Constitution v2 草案征求意见</strong>——1 月 15 日前能提意见，3 月 1 日变硬规则，用 Claude 做产品的别错过窗口。<a href="https://radar.zsyvoid.com/daily/posts/2026-12-31-daily.html">原文</a></li>
+</ol>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2026-12-31-daily.html">AI 码力日报 · 2026年12月31日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2026-12-31-daily.html">AI 码力日报 · 2026年12月31日</a></li>
+<li><a href="../posts/2026-12-30-daily.html">AI 码力日报 · 2026年12月30日</a></li>
+<li><a href="../posts/2026-12-29-daily.html">AI 码力日报 · 2026年12月29日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
