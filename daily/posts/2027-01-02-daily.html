@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 码力日报 · 2027年1月2日 - AI 码力日报</title>
+<meta name="description" content="Grok 5 beta 杀进前四、beta 期 API 半价，Gemini Flash 与 Copilot Credits 元旦同日涨价，Anthropic 为聊天标题外发道歉，River-1-Base 2.66T 权重直接扔上 Hugging Face。">
+<link rel="canonical" href="https://radar.zsyvoid.com/daily/posts/2027-01-02-daily.html">
+<meta property="og:image" content="https://radar.zsyvoid.com/daily/covers/2027-01-02.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 码力日报 · 2027年1月2日","description":"Grok 5 beta 杀进前四、beta 期 API 半价，Gemini Flash 与 Copilot Credits 元旦同日涨价，Anthropic 为聊天标题外发道歉，River-1-Base 2.66T 权重直接扔上 Hugging Face。","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Sean"},"publisher":{"@type":"Organization","name":"AI 码力日报","url":"https://radar.zsyvoid.com/daily"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.zsyvoid.com/daily/posts/2027-01-02-daily.html"},"inLanguage":"zh-CN","image":["https://radar.zsyvoid.com/daily/covers/2027-01-02.svg"]}</script>
+<link rel="stylesheet" href="/daily/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 码力日报" href="/daily/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1348678575218017"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/daily/">AI 码力日报</a>
+    <nav>
+      <a href="/">雷达首页</a>
+      <a href="/daily/">日报首页</a>
+      <a href="/vps/">VPS 追踪</a>
+      <a href="/guides/">互联网指南</a>
+      <a href="/essay/">每日一文</a>
+      <a href="/jobs/">求职雷达</a>
+      <a href="/daily/archive.html">归档</a>
+      <a href="/daily/about.html">关于</a>
+      <a href="/daily/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+  <header class="post-header">
+    <div class="kicker">AI 码力日报</div>
+    <h1>AI 码力日报 · 2027年1月2日</h1>
+    <div class="meta"><time>2027-01-02</time><a class="tag" href="../tags/日报.html">日报</a></div>
+  </header>
+  <img class="post-cover" src="../covers/2027-01-02.svg" alt="AI 码力日报 · 2027年1月2日">
+  <div class="post-body">
+<section class="glance"><h2 id="_1">⚡ 一句话速览</h2>
+<ul>
+<li><strong>Grok 5 beta 来了</strong>：SpaceXSI（原 xAI）跨年夜开放，Artificial Analysis 指数 60 分排第四，定价 $2/$6、beta 期半价，Ultra 用户和受邀者先用。</li>
+<li><strong>元旦两连涨</strong>：Google Gemini 3.8/3.6 Flash API 价格直接翻倍，Microsoft Copilot Credits 预付包涨 25%，预付折扣正式清零。</li>
+<li><strong>Anthropic 公开道歉</strong>：Claude 聊天标题发给外部风控商 Sift 的事坐实，CTO 承诺全面审计；OpenAI 那边 Codex 误传代码的删除要花约五天。</li>
+<li><strong>River-1-Base 开源权重</strong>：2.66T 参数、52.8B 激活、原生 1M 上下文，权重 5.32 TB 直接挂 Hugging Face——能下，但你大概率跑不动。</li>
+</ul>
+</section><h2 id="ai-coding">🤖 今日 AI Coding 动态</h2>
+<h3 id="grok-5-beta60-opus">Grok 5 beta：60 分杀进前四，价格只有 Opus 的零头</h3>
+<p>跟你有关系的是性价比：Grok 5 跨年夜进入 beta，Ultra（$200/月）用户和受邀测试者可用，API 只对部分企业团队开放。官方称 1.8T 参数、100T token、22 万张 NVIDIA GPU 训了 11 天。跑分先说清口径——下表是厂商公布的 beta 分数，Artificial Analysis 独立测的 Intelligence Index 是 60（上一代 Grok 4.7 只有 34），排在 Opus 5.6（65）、GPT-6.3 Astra（61）之后，知识工作项 AA-Briefcase 拿了第一。</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Grok 5</th>
+<th>Claude Opus 5.6</th>
+<th>GPT-6.3 Astra</th>
+<th>Gemini 4 Neon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA Intelligence Index</td>
+<td>60</td>
+<td>65</td>
+<td>61</td>
+<td>59</td>
+</tr>
+<tr>
+<td>CodeBench 4.1</td>
+<td>67.5%</td>
+<td>63.9%</td>
+<td>67.7%</td>
+<td>65.4%</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>67.7%</td>
+<td>73.7%</td>
+<td>66.2%</td>
+<td>65.2%</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td>60.2%</td>
+<td>75.9%</td>
+<td>73.9%</td>
+<td>71.3%</td>
+</tr>
+</tbody>
+</table>
+<p>定价 $2 输入 / $6 输出（每百万 token，缓存 $0.20），beta 期直接半价；但提示词超过 256K 整单翻倍，正式版 1M 上下文据称要 3 倍价。编码分和 Astra 基本打平、价格便宜一大截，这才是它真正吓人的地方——等 API 全面开放，值得拿自己的仓库实测一轮再下结论。<a href="https://evermx.com/case/grok-5-beta">原文链接</a></p>
+<h3 id="openai-codex">OpenAI Codex 误传代码后续：删除要五天，你拿不到清单</h3>
+<p>昨天说的 Codex 桌面端关了分析还上传本地 Git diff，1 月 1 日有了新进展：负责人 Tibo 把删除时间从「当天完成」改口为约五天，称已分批删除、服务端丢弃新事件，并承诺审计同类遗漏、公布分析开启时到底收什么。更扎心的是，据报道 OpenAI 没法给单个用户一份「到底收了你什么」的清单。我的建议不变：敏感仓库先确认升到修复版，<code>.env</code> 这类文件别只靠 <code>.gitignore</code> 兜底，密钥该轮换的轮换。<a href="https://bertrande.com/en/news/codex-sent-code-analytics-off-openai-deletion-estimate/">原文链接</a></p>
+<h3 id="anthropic-sift">Anthropic 道歉了：聊天标题发给 Sift，持续了两年半</h3>
+<p>Anthropic 这次把话说全了：Claude 网页与桌面端从 2024 年 6 月到 2026 年 12 月把聊天、项目和 artifact 的标题发给了外部反欺诈厂商 Sift，全档位受影响；Claude Code 网页版、桌面版和 Duet 也在不同时段中招，API、终端版 Claude Code、Bedrock 等不受影响。CTO Rahul Patil 公开道歉，承诺公布隐私原则、审计所有第三方厂商、删掉不必要的数据收集。Sift 称未用标题训练、正在删除。动作很简单：刷新 Claude 标签页、重启桌面端、手机 App 升到 1.260709 或更高。<a href="https://worldnowdaily.com/news/anthropic-claude-privacy-sift-chat-titles-location-data-audit-january-2027">原文链接</a></p>
+<h3 id="gemini-flash">Gemini Flash 价格翻倍生效：你的别名模型可能也在涨</h3>
+<p>Google 的入门价到期了：1 月 1 日起 Gemini 3.8 Flash 与 3.6 Flash 标准档从 $0.75/$3.75 涨到 $1.50/$7.50（每百万 token），缓存、Batch、Priority、TTS、机器人模型全线翻倍，免费档不变。这不是偷袭，价格页几个月前就写了双栏；但坑在别名——还写着 <code>gemini-3.7-flash</code> 或 <code>gemini-2.5-pro</code> 的请求会被路由到 3.8 Flash，照样翻倍，而自建 LiteLLM 代理的价格表如果没更新，账单看板会少报一半。1 月 12 日还有一刀：Gemini 4 缓存写入收 1.25 倍费。今天就把线上模型字符串 grep 一遍。<a href="https://ctrlmag.com/blog/google-doubles-gemini-3-8-3-6-flash-api-prices">原文链接</a></p>
+<h3 id="river-1-base266t-532-tb">River-1-Base：2.66T 权重免费下，5.32 TB 你先掂量硬盘</h3>
+<p>前 xAI 联合创始人 Igor Babuschkin 的 River AI 跨年夜扔出 River-1-Base：2.66T 总参数、每 token 只激活 52.8B（50.4 倍稀疏），原生 1M 上下文，15.42T token 训练，权重无门槛挂在 Hugging Face。先泼冷水：它是 base 模型，不是聊天模型，不做后训练没法直接用；BF16 权重 254 个分片共 5.32 TB，压缩后也要约 1.88 TB 显存加 469 GB 内存，参考部署是 16 张卡的机柜活。许可允许商用、微调、蒸馏和再分发，但你对外发布的衍生模型名字里必须带 River。HN 上 991 分吵的正是这个：权重真开放了，可有几家真能跑？<a href="https://digestx.tech/news/river-1-base-2-66-trillion-open-model">原文链接</a></p>
+<h3 id="microsoft-copilot-credits-25">Microsoft Copilot Credits 涨 25%：预付再也不省钱了</h3>
+<p>企业用户注意：1 月 1 日起 25,000 个 Copilot Credits 的容量包从 $200 涨到 $250/租户/月（年付），正好等于按量付费的 $0.01/个——预付的 20% 折扣没了，未用完的额度还月底清零。教育与非营利折扣、预购计划的阶梯折扣同步取消，只影响新购和续约，老合同到期前不变。结论很直接：续约前先算自己每月实际用量，用不满就切按量付费，别为「包」这个字多付钱。<a href="https://modelsatwork.news/article/microsoft-copilot-credit-pack-price-up-25-percent-january-2027-prepaying-no-longer-saves">原文链接</a></p>
+<h3 id="raise-act-72">纽约 RAISE Act 生效：前沿模型出事 72 小时内必须上报</h3>
+<p>政策面一条硬的：纽约 RAISE Act 1 月 1 日正式生效，训练算力超过 10^26 的前沿模型开发者，发生关键安全事件须在 72 小时内向州金融服务厅新设的 DIGIT 办公室报告，有迫在眉睫的人身风险时 24 小时内先报执法部门；年收入超 5 亿美元的大开发者还要注册、公布安全框架，罚款上限首次 $100 万、后续 $300 万。比加州 SB 53 的 15 天快得多。对普通开发者的影响在上游：以后厂商的安全事件披露节奏会被法律推着走，选型时可以把「披露速度」也算进账。<a href="https://vertexagency.in/blog/new-york-raise-act-ai-incident-reporting-72-hours-explained">原文链接</a></p>
+<h3 id="ai">阿里云停售一批预付 AI 产品包：手里有包的赶紧看抵扣</h3>
+<p>阿里云 12 月 31 日通知：百炼 Coding Plan、Qwen 图像与语言资源包、万相、向量、语音等一批预付产品将停售下线，原因是早期模型已退役或将于 2027 年 3 月 1 日退役，资源包基本抵扣不掉了，官方建议迁到新模型和 Token Plan（单一来源转述，以控制台通知为准）。这事和上面 Microsoft 是同一个教训：预付额度最大的风险不是涨价，是模型先没了。手里囤了资源包的，今天登控制台确认可用范围和到期时间，别等 3 月才发现花不出去。<a href="https://ai.zhudong.net/en/2027-01-01.html">原文链接</a></p>
+<h2 id="_2">🔧 工具更新日志</h2>
+<h3 id="qwen-code-0360">Qwen Code 0.36.0：只读命令读到工作区外也要审批了</h3>
+<p>阿里开源编码 agent Qwen Code 元旦发 0.36.0，无破坏性变更。最值得升的是安全收紧：只读 shell 命令只要用了不认识的参数、或读工作区和产品目录之外的路径，就必须走审批——「只读」不再是免检金牌。其他实用的：托管会话能在输入框里直接调推理强度、跨工作区派活，Web Shell 改完权限不用重启会话，外部 Worker 的后台 Shell 能扛重启。提醒一句：无人值守的一次性运行现在会启动仓库里的 MCP server 和 hooks，跑自动化前先审一遍仓库配置。<a href="https://www.gitshortsdaily.com/news/qwen-code-0-36-0-read-only-shell-approval-ask-permissions-reasoning-controls/">更新日志链接</a></p>
+<h3 id="claude-code-advisor-1-5">Claude Code Advisor 1 月 5 日关停：靠它请教强模型的先改流程</h3>
+<p>Claude Code 的 Advisor（干活时向更强的模型请教）要下线了：订阅与 Console 账号 1 月 5 日关停，部分 AWS 与 Google Cloud 客户延到 1 月 20 日。Anthropic 给的替代方案很直白：要么全程用一个强模型，要么用带独立指令的子 agent。我的做法是把原来 Advisor 负责的「卡住时问一句」改成子 agent 评审，只在提交前跑一次，成本反而更可控。还剩三天，脚本里写了 advisor 的先改掉。<a href="https://www.cadb.info/reports/claude-ai-daily-2027-01-01.html">更新日志链接</a></p>
+<h2 id="_3">💬 社区热议</h2>
+<h3 id="ask-hnclaude-440">Ask HN：Claude 的替代品到底选谁？440 分</h3>
+<p>隐私连环帖的直接后果：HN 上「Good alternatives to Claude?」冲到 440 分（截至撰写时）。讨论的共识不是某个单一替代品，而是分工——编码留给终端 agent、敏感仓库走 API 或本地模型、桌面壳能不用就不用。说白了，用户要的不是换个 logo，是把数据面收回自己手里。<a href="https://ricanwarfare.com/news/2027-01-01/">原帖链接</a></p>
+<h3 id="river-1-base">River-1-Base 的许可吵翻了：这算「开放」吗？</h3>
+<p>River 权重发布同日 HN 991 分、252 条评论，焦点从参数量滑到许可：发布当天许可改了两次，现行版要求对外发布的衍生模型带 River 名字，CEO 本人承认许可「一堆问题」。支持派说权重真能下、能商用就够了；反对派说自定义许可加命名条款不配叫开源。我的看法：叫它「开放权重」没问题，叫「开源」就过头了，商用前把 LICENSE 原文读完。<a href="https://medium.com/@sajjadpakdamansavoji/river-1-base-puts-2-66t-open-weights-online-but-few-teams-can-actually-run-them-d9bf661d6cc2">原帖链接</a></p>
+<h3 id="localhost">localhost 的子域名自动解析：一个省事的冷知识火了</h3>
+<p>HN 热帖分享了一个很多人不知道的事实：<code>anything.localhost</code> 这类任意子域名都会自动解析到 127.0.0.1，不用改 hosts 文件。对本地开发很实用——多租户、按子域名分流的项目本地调试可以直接用 <code>tenant1.localhost:3000</code>、<code>tenant2.localhost:3000</code>，cookie 隔离也顺带解决了。帖子 104 分（截至撰写时），评论区补了各浏览器和系统的支持情况。<a href="https://zeli.app/digest/2027-01-01">原帖链接</a></p>
+<h3 id="bryan-cantrill">Bryan Cantrill 回怼「人人失业论」：别把预测当事实</h3>
+<p>Oxide 的 Bryan Cantrill 公开反驳 Anthropic 员工「所有人都会完全失业」的说法，HN 把这场争论推上了首页。他的核心观点是：技术乐观主义和末日论共用同一套话术，都是把不确定的未来说成既定事实。对工程师的实际意义：与其焦虑岗位存亡，不如盯住自己手里活的自动化边界——这两年真正被吃掉的是重复劳动，不是判断力。<a href="https://zeli.app/digest/2027-01-01">原帖链接</a></p>
+<h3 id="travis-ci-2027-6-30">Travis CI 要关了：2027 年 6 月 30 日停在线服务</h3>
+<p>老牌 CI 服务 Travis CI 宣布 2027 年 6 月 30 日后停止在线服务，HN 讨论里满是时代的眼泪。对还在用它的项目，这是半年的迁移窗口：先盘点 <code>.travis.yml</code> 里的矩阵和缓存配置，GitHub Actions 或自建 runner 都能平替，难的是那些多年没人碰的发布脚本。别拖到 6 月，CI 迁移最怕最后一周发现签名证书在旧服务里。<a href="https://zeli.app/digest/2027-01-01">原帖链接</a></p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></p>
+<h2 id="ai_1">📱 AI 应用新品</h2>
+<h3 id="skope-agent">Skope：给编码 agent 装一双设计师的眼睛</h3>
+<p>Product Hunt 元旦榜第一（204 票，截至撰写时）：Skope 是人工精选的设计参考库，网站、App 界面、交互、发布视频都收录，每条都标注作者和原链接；通过 MCP 接进 Claude Code、Codex 或 Cursor，agent 写 UI 前先去库里搜真实作品，而不是对着「做得好看点」瞎猜。免费浏览、不用注册，MCP 的付费档细节还没公布。适合：让 agent 写前端但总被默认审美劝退的人，至少起点是真作品。<a href="https://www.producthunt.com/products/skope-4">链接</a></p>
+<h3 id="claude-live-translation">Claude Live Translation：一部手机变双向翻译机</h3>
+<p>元旦 Product Hunt 热门应用：把一部手机变成双向语音翻译器，面对面跨语言聊天不用两个人轮流传手机。定价和免费额度页面未明确标注（截至撰写时），效果也还没看到独立实测。适合：经常出差、接待外宾的人先收藏，等真实场景评测出来再决定要不要为它付费。<a href="https://orangebot.ai/product-hunt-today">链接</a></p>
+<section class="yaomo-sec"><h2 id="_4">🐑 今日羊毛</h2>
+<h3 id="claude">Claude 假期双倍用量：还剩最后两天多</h3>
+<p>Claude 假期促销期间用量翻倍，北京时间 1 月 4 日 08:00 结束（截至撰写时活动在列）。</p>
+<ul>
+<li><strong>怎么薅</strong>：不用领，登录 Claude 直接用，额度自动按双倍算；攒着的长任务这两天跑掉。<a href="https://www.airedirector.com/en/articles/ai-deals-daily/">直达链接</a></li>
+<li><strong>有效期</strong>：截至 2027 年 1 月 4 日 08:00（北京时间），过期不候。</li>
+<li><strong>适合谁</strong>：被周限额卡着的 Pro/Max 用户，把代码审查、文档整理这类大活排在这两天。</li>
+</ul>
+<h3 id="grok-5-beta-api13">Grok 5 beta 半价 API：$1/$3 先到先得</h3>
+<p>Grok 5 beta 期 API 直接半价：输入 $1、输出 $3（每百万 token），正式价 $2/$6。</p>
+<ul>
+<li><strong>怎么薅</strong>：Ultra 用户直接可用，其他人去申请 beta，API 目前只对部分企业团队开放（截至撰写时）。<a href="https://grokmag.com/grok-5/">直达链接</a></li>
+<li><strong>有效期</strong>：beta 期间有效，正式发布日期未公布，过期不候。</li>
+<li><strong>适合谁</strong>：拿到 beta 资格的团队，趁半价把编码任务的成本账算清楚，记得 256K 以上整单翻倍。</li>
+</ul>
+<h3 id="antigravity-helium-hydrogen">Antigravity 免费周额度：Helium 与 Hydrogen 白用</h3>
+<p>Google Antigravity 免费档和 AI Plus 用户有 Gemini Helium、Hydrogen 的每周 agent 额度，独立 IDE 里 Tab 补全不限量（1 月 1 日核实仍在列）。</p>
+<ul>
+<li><strong>怎么薅</strong>：用 Google 账号登录 Antigravity 即可，不用申请。<a href="https://perq.sh/">直达链接</a></li>
+<li><strong>有效期</strong>：长期免费档政策，额度按周刷新，以官方页面为准。</li>
+<li><strong>适合谁</strong>：想试 Gemini 新模型写代码、又不想先开 Pro 的人——正好对冲今天 Flash 涨价。</li>
+</ul>
+<h3 id="codex-100">Codex 学生 $100 额度：美加在读限定</h3>
+<p>OpenAI 给美加学位制大学在读学生 $100 的 Codex 额度（2,500 credits），SheerID 验证，一人一次，有效期 12 个月（1 月 1 日核实仍在列）。</p>
+<ul>
+<li><strong>怎么薅</strong>：用学校身份完成验证后领取，需要 ChatGPT Free/Go/Plus/Pro 账号。<a href="https://perq.sh/blog/student-ai-pack-explained">直达链接</a></li>
+<li><strong>有效期</strong>：领取后 12 个月内用完，活动截止时间页面未明确标注。</li>
+<li><strong>适合谁</strong>：在美加读书的同学；国内学生不符合资格，别找代领，账号风险不值 $100。</li>
+</ul>
+</section><h2 id="github">⭐ 今日 GitHub 热门项目</h2>
+<h3 id="physicsdolphinnv-uefi-unlocker">physicsdolphin/nv-uefi-unlocker</h3>
+<p>在 UEFI 阶段、驱动加载前解锁 NVIDIA 显卡张量性能的 Rust 工具：U 盘启动、不刷 VBIOS，关机自动还原，支持 Windows/Linux。解决消费级卡算力被锁的问题。⭐ 约 8,633（截至撰写时），单日新增约 1,568。提醒：动固件层的东西先备份、看清支持的卡型，生产机器别乱试。适合：本地跑模型想榨干显卡的玩家。<a href="https://github.com/physicsdolphin/nv-uefi-unlocker">项目地址</a></p>
+<h3 id="googleosv-scanner">google/osv-scanner</h3>
+<p>Google 出的依赖漏洞扫描 CLI：把项目依赖清单和 OSV.dev 漏洞库对表，覆盖多种包管理器。解决「依赖里藏了已知漏洞没人发现」的问题。⭐ 约 12,300（截至撰写时），单日新增约 358。适合：给 CI 加一道供应链安检的团队，一条命令就能进流水线。<a href="https://github.com/google/osv-scanner">项目地址</a></p>
+<h3 id="sunmodzapicgrep">sunmodza/picgrep</h3>
+<p>本地图片版 ripgrep：单个 Rust 二进制、内置 ONNX Runtime，对着照片文件夹用自然语言搜图，MIT 许可，Show HN 202 分。解决「照片太多找不到那一张」的问题，全程本地跑、不上传。⭐ 约 306（截至撰写时）。适合：本地图库大、又不想把照片交给云端相册的人。<a href="https://github.com/sunmodza/picgrep">项目地址</a></p>
+<h2 id="hugging-face">🤗 Hugging Face 热门模型</h2>
+<h3 id="riverai-orgriver-1-base">riverai-org/River-1-Base</h3>
+<p>就是今天动态里那台 2.66T 的大家伙：HF trending 前列，点赞约 369、下载量只有约 15（截至撰写时）——点赞和下载的落差说明一切，围观的人多、能跑的人少。本地跑不现实，API 也没公布价格。适合：做后训练和模型研究的团队当起点，普通用户看个热闹就好。<a href="https://huggingface.co/riverai-org/River-1-Base">模型链接</a></p>
+<h2 id="0security">🛠️ 值得一试的工具：0security</h2>
+<p>是什么：开源的 AI 安全 agent，元旦登上 Product Hunt，Apache 2.0，⭐ 约 2,086（截至撰写时）。它和普通扫描器的区别在闭环：先在 Docker 里真实验证漏洞能不能打穿，确认是真漏洞再自动出补丁，而不是甩给你几百条疑似告警。解决什么痛点：安全扫描误报太多、没人看，它把「验证」这步自动化了。免费额度：开源自部署，成本主要是你自己的模型调用费。</p>
+<p><strong>verdict：值得试</strong>——先在隔离环境对自己的仓库跑一轮，只看它验证通过的那几条，补丁合并前人工过一遍；别直接让它碰生产。<a href="http://school.prizmai.app/articles/e2450e5d">链接</a></p>
+<h2 id="3-gemini">🎓 3 分钟小教程：Gemini 涨价日，三步查清你的账单</h2>
+<p><strong>前置条件</strong>：一个在用 Gemini API 的项目。背景是今天 Flash 价格翻倍，且旧模型名会被别名路由到涨价后的模型。</p>
+<ol>
+<li>找出所有写死的模型名：<code>grep -rn "gemini-" --include="*.py" --include="*.ts" --include="*.yaml" .</code>，重点看 <code>gemini-3.7-flash</code>、<code>gemini-2.5-pro</code> 这类会被路由到 3.8 Flash 的别名。</li>
+<li>如果用了 LiteLLM 之类的代理，升级到 1 月 1 日之后的价格表版本，否则看板会少报一半支出，月底发票才暴雷。</li>
+<li>不急的任务切 Batch 档（半价），对质量不敏感的分类、摘要任务试试 Flash-Lite（$0.30/$2.50，没涨），把 3.8 Flash 留给真正需要它的请求。</li>
+</ol>
+<p><strong>预期效果</strong>：同一套调用量下把涨幅压到最低，且账单看板和真实支出对得上。<a href="http://dev.to/suyue_lab/gemini-jan-1-price-doubling-the-hidden-alias-traps-and-why-pinned-litellm-proxies-underreport-543c">原文链接</a></p>
+<hr />
+<p><em>数据截至撰写时，仅供参考。</em></p>
+  </div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1348678575218017" data-ad-slot="6312566322" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</article>
+<nav class="post-nav">
+  <span class="disabled"></span><a class="next" href="../posts/2027-01-01-daily.html">AI 码力日报 · 2027年1月1日 →</a>
+</nav>
+<section class="related-posts"><h2>相关阅读</h2><ul><li><a href="../posts/2027-01-01-daily.html">AI 码力日报 · 2027年1月1日</a></li>
+<li><a href="../posts/2026-12-31-daily.html">AI 码力日报 · 2026年12月31日</a></li>
+<li><a href="../posts/2026-12-30-daily.html">AI 码力日报 · 2026年12月30日</a></li></ul></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2027 Sean · <a href="/daily/privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3744f7020af94439bdb72ae81b33560f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
